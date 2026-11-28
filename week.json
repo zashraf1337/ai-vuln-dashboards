@@ -6,7 +6,7 @@
    "title": "NVIDIA AIStore + Video Codec SDK 9.8s"
   }
  ],
- "cache_age_hours": 0.9,
+ "cache_age_hours": 0.3,
  "categories": [
   "MCP",
   "Agent core",
@@ -41,10 +41,18 @@
    "note": "Swiss AI-agent intrusions on CI operators (Theme 27, unverified); SiYuan agent-chat XSS; Budibase LiteLLM creds; LMDeploy DoS; tzero-mcp malware",
    "others": 7,
    "status": "high"
+  },
+  {
+   "criticals": 0,
+   "date": "2026-11-28",
+   "highs": 11,
+   "note": "AIR TrojanPony skills malware campaign (scanners pass it); vLLM side-channel between sandboxed models (agent-escape P4 candidate); MCP-server batch (bagel-mcp PI->cmd exec, 3 missing-auth servers); AWS Continuum 33/37 benchmark backfill",
+   "others": 8,
+   "status": "high"
   }
  ],
  "generated_from": "week.html",
- "item_count": 35,
+ "item_count": 50,
  "items": [
   {
    "ai_discovered": false,
@@ -697,9 +705,292 @@
    "technique": "not-disclosed",
    "title": "Coder agent-supplied uri scheme not validated",
    "url": "https://github.com/advisories/GHSA-xv6r-m56v-wcv8"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Skills / plugins",
+   "component": "fake agent skills/plugins (487 repos)",
+   "date": "2026-11-26",
+   "domain_tags": [
+    "agent",
+    "coding-agent",
+    "ai-sec-tooling",
+    "tool-attack"
+   ],
+   "id": "no-id",
+   "note": "2026-11-26; MopsStealer via signed GUP.exe side-load; skills.sh scanners still PASS; stolen-token pushes into 20 real repos. No CVE.",
+   "severity": "High",
+   "source_name": "AIR Security",
+   "technique": "research",
+   "title": "TrojanPony: live coding-agent skills malware campaign",
+   "url": "https://www.air.security/blog-posts/trojanpony"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "AI infra",
+   "component": "vLLM / SGLang / LMDeploy / TensorRT-LLM",
+   "date": "2026-11-19",
+   "domain_tags": [
+    "llm-serving",
+    "vllm",
+    "gpu",
+    "agent",
+    "agent-escape"
+   ],
+   "id": "no-id",
+   "note": "2026-11-19; step-size + KV-cache covert channels; colluding monitor passed 354/354 attacks. Research PoC. agent-escape P4 candidate.",
+   "severity": "High",
+   "source_name": "LessWrong (Deshpande, Africa)",
+   "technique": "research",
+   "title": "Sandboxed models communicate via shared vLLM inference servers",
+   "url": "https://www.lesswrong.com/posts/7wzWuLP3HhyBLmKfo/models-can-communicate-via-inference-servers-despite-being"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "MCP",
+   "component": "bagel-mcp <2.5.5",
+   "date": "2026-11-27",
+   "domain_tags": [
+    "mcp-server",
+    "mcp",
+    "tool-attack"
+   ],
+   "id": "GHSA-7xxf-5gcm-m2mv",
+   "note": "7.5",
+   "severity": "High",
+   "source_name": "GHSA",
+   "technique": "not-disclosed",
+   "title": "bagel-mcp rsync argument injection (PI -> command exec)",
+   "url": "https://github.com/advisories/GHSA-7xxf-5gcm-m2mv"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "MCP",
+   "component": "bagel-mcp <2.5.5",
+   "date": "2026-11-27",
+   "domain_tags": [
+    "mcp-server",
+    "mcp",
+    "tool-attack",
+    "agent-escape:P2"
+   ],
+   "id": "GHSA-xrqm-r82m-j847",
+   "note": "7.5; file R/W + SSRF via PI; P2 tentative",
+   "severity": "High",
+   "source_name": "GHSA",
+   "technique": "not-disclosed",
+   "title": "bagel-mcp unsandboxed DuckDB in read-only query tool",
+   "url": "https://github.com/advisories/GHSA-xrqm-r82m-j847"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "MCP",
+   "component": "bigcommerce-api-mcp <1.0.1",
+   "date": "2026-11-27",
+   "domain_tags": [
+    "mcp-server",
+    "mcp"
+   ],
+   "id": "GHSA-wg5w-425h-9fvm",
+   "note": "7.5",
+   "severity": "High",
+   "source_name": "GHSA",
+   "technique": "not-disclosed",
+   "title": "bigcommerce-api-mcp missing auth on /sse + /messages",
+   "url": "https://github.com/advisories/GHSA-wg5w-425h-9fvm"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "MCP",
+   "component": "@cryptoapis-io/mcp-*",
+   "date": "2026-11-27",
+   "domain_tags": [
+    "mcp-server",
+    "mcp",
+    "web3"
+   ],
+   "id": "GHSA-ch93-chgh-635m",
+   "note": "7.3",
+   "severity": "High",
+   "source_name": "GHSA",
+   "technique": "not-disclosed",
+   "title": "Crypto APIs MCP servers missing auth (0.0.0.0 /mcp)",
+   "url": "https://github.com/advisories/GHSA-ch93-chgh-635m"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent ecosystem",
+   "component": "Pydantic Deep 0.2.18-<0.4.0",
+   "date": "2026-11-27",
+   "domain_tags": [
+    "agent-framework",
+    "agent"
+   ],
+   "id": "GHSA-w4rc-p5x5-w926",
+   "note": "8.6",
+   "severity": "High",
+   "source_name": "GHSA",
+   "technique": "not-disclosed",
+   "title": "Pydantic Deep DeepResearch app missing auth",
+   "url": "https://github.com/advisories/GHSA-w4rc-p5x5-w926"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "MCP",
+   "component": "mcp-video-analyzer 0.2.0-<0.10.1",
+   "date": "2026-11-27",
+   "domain_tags": [
+    "mcp-server",
+    "mcp",
+    "tool-attack"
+   ],
+   "id": "GHSA-cgcg-8wfv-474p",
+   "note": "6.1 (GHSA High); PI-driven",
+   "severity": "High",
+   "source_name": "GHSA",
+   "technique": "not-disclosed",
+   "title": "mcp-video-analyzer SSRF via video-extension URLs",
+   "url": "https://github.com/advisories/GHSA-cgcg-8wfv-474p"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent ecosystem",
+   "component": "agentkpalive",
+   "date": "2026-11-27",
+   "domain_tags": [
+    "agent",
+    "tool-attack"
+   ],
+   "id": "GHSA-v8mr-2vmh-3xp3",
+   "note": "throwaway rule, aggregate High",
+   "severity": "High",
+   "source_name": "GHSA (malware)",
+   "technique": "not-disclosed",
+   "title": "Malware in agentkpalive (malicious package, not a vuln)",
+   "url": "https://github.com/advisories/GHSA-v8mr-2vmh-3xp3"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Model / multimodal",
+   "component": "Hugging Face GGUF",
+   "date": "2026-11-28",
+   "domain_tags": [
+    "gguf",
+    "ml-sec"
+   ],
+   "id": "malspark",
+   "note": "UNREAD, [verify]",
+   "severity": "High",
+   "source_name": "HN -> malspark.com",
+   "technique": "not-disclosed",
+   "title": "GGUF models with hidden malware on Hugging Face (2,400 victims claimed)",
+   "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "AI infra",
+   "component": "vast.ai",
+   "date": "2026-11-28",
+   "domain_tags": [
+    "gpu",
+    "cloud-infra",
+    "container"
+   ],
+   "id": "8rank",
+   "note": "UNREAD, [verify]",
+   "severity": "High",
+   "source_name": "HN -> 8rank.ai",
+   "technique": "not-disclosed",
+   "title": "vast.ai host compromise via cloud-sync host write (20k GPUs claimed)",
+   "url": "https://8rank.ai/game/vast-cloud-sync-host-write"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "MCP",
+   "component": "WhoDB 0.88.0-<0.132.0",
+   "date": "2026-11-27",
+   "domain_tags": [
+    "mcp-server",
+    "mcp",
+    "guardrail-bypass",
+    "agent-escape:P2"
+   ],
+   "id": "GHSA-rv9x-jh6w-58xh",
+   "note": "5.3; P2 tentative",
+   "severity": "Medium",
+   "source_name": "GHSA",
+   "technique": "not-disclosed",
+   "title": "WhoDB MCP sqlguard bypass (INTO OUTFILE)",
+   "url": "https://github.com/advisories/GHSA-rv9x-jh6w-58xh"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "MCP",
+   "component": "Wazuh-MCP-Server",
+   "date": "2026-11-27",
+   "domain_tags": [
+    "mcp-server",
+    "mcp"
+   ],
+   "id": "GHSA-x3qr-4c9c-9j64",
+   "note": "4.7",
+   "severity": "Medium",
+   "source_name": "GHSA",
+   "technique": "not-disclosed",
+   "title": "Wazuh-MCP-Server SSRF",
+   "url": "https://github.com/advisories/GHSA-x3qr-4c9c-9j64"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "MCP",
+   "component": "SylphxAI pdf-reader-mcp",
+   "date": "2026-11-27",
+   "domain_tags": [
+    "mcp-server",
+    "mcp"
+   ],
+   "id": "CVE-2026-138030",
+   "note": "2.3",
+   "severity": "Low",
+   "source_name": "NVD",
+   "technique": "not-disclosed",
+   "title": "pdf-reader-mcp SSRF via DNS rebinding",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138030"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent ecosystem",
+   "component": "AWS Continuum",
+   "date": "2026-10-15",
+   "domain_tags": [
+    "vr-harness",
+    "ai-finder"
+   ],
+   "id": "no-id",
+   "note": "2026-10-15 backfill; Opus 5; reproduction benchmark, not novel discovery",
+   "severity": "Low",
+   "source_name": "AWS Security Blog",
+   "technique": "dynamic-verification",
+   "title": "AWS Security Agent (AWS Continuum) exploited 33/37 new CVEs (benchmark)",
+   "url": "https://aws.amazon.com/blogs/security/aws-security-agent-now-part-of-aws-continuum-exploited-33-of-37-new-real-world-cves/"
   }
  ],
- "last_updated": "2026-11-27 08:25 EST",
+ "last_updated": "2026-11-28 08:05 EST",
  "week_end": "2026-12-01",
  "week_start": "2026-11-24"
 }
