@@ -6,7 +6,7 @@
    "title": "NVIDIA AIStore + Video Codec SDK 9.8s"
   }
  ],
- "cache_age_hours": 0.3,
+ "cache_age_hours": 0.1,
  "categories": [
   "MCP",
   "Agent core",
@@ -49,10 +49,18 @@
    "note": "AIR TrojanPony skills malware campaign (scanners pass it); vLLM side-channel between sandboxed models (agent-escape P4 candidate); MCP-server batch (bagel-mcp PI->cmd exec, 3 missing-auth servers); AWS Continuum 33/37 benchmark backfill",
    "others": 8,
    "status": "high"
+  },
+  {
+   "criticals": 0,
+   "date": "2026-11-29",
+   "highs": 3,
+   "note": "Quiet weekend: agentdock runtime API missing auth; Pentest-Swarm-AI exploit-executor authz (vuln IN an AI pentest harness); skill-themed npm malware (lilith-skill, skilldrop-cli); subagent/approval-hook authz batch (neovate-code, PicoClaw, MassGen, OpenHands SDK).",
+   "others": 6,
+   "status": "high"
   }
  ],
  "generated_from": "week.html",
- "item_count": 50,
+ "item_count": 58,
  "items": [
   {
    "ai_discovered": false,
@@ -988,9 +996,158 @@
    "technique": "dynamic-verification",
    "title": "AWS Security Agent (AWS Continuum) exploited 33/37 new CVEs (benchmark)",
    "url": "https://aws.amazon.com/blogs/security/aws-security-agent-now-part-of-aws-continuum-exploited-33-of-37-new-real-world-cves/"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent ecosystem",
+   "component": "uvwt agentdock <=1.1.1",
+   "date": "2026-11-28",
+   "domain_tags": [
+    "agent",
+    "agent-orchestrator",
+    "tool-attack"
+   ],
+   "id": "GHSA-97wp-2jrj-x99g",
+   "note": "7.3 (VulDB). runtimeAPIHandler unauthenticated, remote. Patch 69cc02f. Published 2026-11-28.",
+   "severity": "High",
+   "source_name": "GHSA",
+   "technique": "not-disclosed",
+   "title": "agentdock runtime management API missing authentication",
+   "url": "https://github.com/advisories/GHSA-97wp-2jrj-x99g"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent ecosystem",
+   "component": "Armur-Ai Pentest-Swarm-AI <=0.3.7",
+   "date": "2026-11-29",
+   "domain_tags": [
+    "vr-harness",
+    "agent",
+    "tool-attack"
+   ],
+   "id": "GHSA-gcgv-wg49-4r9x",
+   "note": "7.3. Vuln IN an AI pentest harness: executeWithVars (internal/agent/exploit/executor.go) reachable remotely without proper authz; public exploit. Patch d978838.",
+   "severity": "High",
+   "source_name": "GHSA",
+   "technique": "not-disclosed",
+   "title": "Pentest-Swarm-AI exploit executor improper authorization",
+   "url": "https://github.com/advisories/GHSA-gcgv-wg49-4r9x"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Skills / plugins",
+   "component": "lilith-skill / skilldrop-cli",
+   "date": "2026-11-28",
+   "domain_tags": [
+    "agent",
+    "coding-agent",
+    "tool-attack"
+   ],
+   "id": "GHSA-7mj6-995p-927j",
+   "note": "High aggregate (throwaway names, no evidence of a legitimate install base). Also GHSA-m84r-3742-mc89. Possible link to the AIR TrojanPony skills campaign (11-28) unverified.",
+   "severity": "High",
+   "source_name": "GHSA (malware)",
+   "technique": "not-disclosed",
+   "title": "Malicious skill-themed packages: lilith-skill, skilldrop-cli (malicious package, not a vuln)",
+   "url": "https://github.com/advisories/GHSA-7mj6-995p-927j"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Coding agent / IDE",
+   "component": "Neovateai neovate-code <=0.28.5",
+   "date": "2026-11-29",
+   "domain_tags": [
+    "coding-agent",
+    "agent",
+    "agent-escape:P2"
+   ],
+   "id": "CVE-2026-138206",
+   "note": "1.9 local. createTaskTool approval callback: subagent path skips the approval guard. agent-escape:P2 tentative (approval gate, not a stated sandbox). Vendor unresponsive.",
+   "severity": "Medium",
+   "source_name": "NVD",
+   "technique": "not-disclosed",
+   "title": "neovate-code subagent tool-approval callback bypass",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138206"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent core",
+   "component": "Sipeed PicoClaw <=0.5.3",
+   "date": "2026-11-29",
+   "domain_tags": [
+    "agent",
+    "agent-escape:P2"
+   ],
+   "id": "CVE-2026-138106",
+   "note": "2.1. ReloadProviderAndConfig drops the approval hook; fixed 0.5.4. agent-escape:P2 tentative.",
+   "severity": "Medium",
+   "source_name": "NVD",
+   "technique": "not-disclosed",
+   "title": "PicoClaw process approval hook improper authorization",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138106"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent ecosystem",
+   "component": "MassGen <=0.1.97",
+   "date": "2026-11-29",
+   "domain_tags": [
+    "agent-framework",
+    "agent",
+    "agent-orchestrator"
+   ],
+   "id": "CVE-2026-138101",
+   "note": "2.1. _generate_subagent_yaml_config. Vendor unresponsive.",
+   "severity": "Low",
+   "source_name": "NVD",
+   "technique": "not-disclosed",
+   "title": "MassGen subagent delegation improper authorization",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138101"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Coding agent / IDE",
+   "component": "OpenHands software-agent-sdk <=1.64.1",
+   "date": "2026-11-29",
+   "domain_tags": [
+    "coding-agent",
+    "agent"
+   ],
+   "id": "CVE-2026-138167",
+   "note": "1.9 local. FileSettingsStore.load.",
+   "severity": "Low",
+   "source_name": "NVD",
+   "technique": "not-disclosed",
+   "title": "OpenHands software-agent-sdk agent_server settings incorrect authorization (local)",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138167"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Coding agent / IDE",
+   "component": "plexand-ai plandex <=2.2.1",
+   "date": "2026-11-29",
+   "domain_tags": [
+    "coding-agent",
+    "agent"
+   ],
+   "id": "GHSA-cm5h-mw29-chgw",
+   "note": "5.3. Vendor unresponsive.",
+   "severity": "Low",
+   "source_name": "GHSA",
+   "technique": "not-disclosed",
+   "title": "plandex server GetPlanSettings not failing securely",
+   "url": "https://github.com/advisories/GHSA-cm5h-mw29-chgw"
   }
  ],
- "last_updated": "2026-11-28 08:05 EST",
+ "last_updated": "2026-11-29 08:22 EST",
  "week_end": "2026-12-01",
  "week_start": "2026-11-24"
 }
