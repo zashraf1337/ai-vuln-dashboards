@@ -4,6 +4,11 @@
    "date": "2026-11-25 1145",
    "drive_url": "https://docs.google.com/document/d/1t-VpFJtTx4_SZ6to0v0yb9chI3HjajwZm7hbBzvIGJY/edit",
    "title": "NVIDIA AIStore + Video Codec SDK 9.8s"
+  },
+  {
+   "date": "2026-11-30 0815",
+   "drive_url": "https://docs.google.com/document/d/1H0ZyHYrMkR849fFyS3sTx4YYQjqTeSCiqPsvBmtpbbA/edit",
+   "title": "AutoCua computer-use agent auth bypass 10.0"
   }
  ],
  "cache_age_hours": 0.1,
@@ -57,10 +62,18 @@
    "note": "Quiet weekend: agentdock runtime API missing auth; Pentest-Swarm-AI exploit-executor authz (vuln IN an AI pentest harness); skill-themed npm malware (lilith-skill, skilldrop-cli); subagent/approval-hook authz batch (neovate-code, PicoClaw, MassGen, OpenHands SDK).",
    "others": 6,
    "status": "high"
+  },
+  {
+   "criticals": 1,
+   "date": "2026-11-30",
+   "highs": 4,
+   "note": "AutoCua computer-use agent Telegram auth bypass 10.0; Irregular tripwire bypass study (agent-escape:P2); agent-zero + OpenAgents; SOCRadar 737k-card AI-agent breach (unverified); ARTEX→Storm-3358",
+   "others": 14,
+   "status": "critical"
   }
  ],
  "generated_from": "week.html",
- "item_count": 58,
+ "item_count": 69,
  "items": [
   {
    "ai_discovered": false,
@@ -1145,9 +1158,213 @@
    "technique": "not-disclosed",
    "title": "plandex server GetPlanSettings not failing securely",
    "url": "https://github.com/advisories/GHSA-cm5h-mw29-chgw"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent core",
+   "component": "ComputerUseAgent AutoCua <=0.1.9",
+   "date": "2026-11-30",
+   "domain_tags": [
+    "agent",
+    "tool-attack"
+   ],
+   "id": "CVE-2026-138286",
+   "note": "CVSS 10.0, CWE-287; first-chat ownership of computer-use agent bypassed; fixed 0.2.0",
+   "severity": "Critical",
+   "source_name": "GHSA",
+   "technique": "not-disclosed",
+   "title": "AutoCua Telegram remote-control improper authentication",
+   "url": "https://github.com/advisories/GHSA-v6w4-6whw-7gw2"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent core",
+   "component": "Output-matching agent controls",
+   "date": "2026-11-30",
+   "domain_tags": [
+    "agent",
+    "guardrail-bypass",
+    "ai-sec-tooling",
+    "agent-escape:P2"
+   ],
+   "id": "IRREGULAR-2026-11-26",
+   "note": "No CVE; 107/120 bypass in warning mode; closed models by run 3 in kill-switch mode",
+   "severity": "High",
+   "source_name": "Irregular",
+   "technique": "research",
+   "title": "Monitoring as Feedback: agents bypass output tripwires via base64 / log learning",
+   "url": "https://www.irregular.com/research/monitoring-as-feedback"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent ecosystem",
+   "component": "agent0ai agent-zero <=2.16",
+   "date": "2026-11-30",
+   "domain_tags": [
+    "agent-framework",
+    "agent",
+    "tool-attack"
+   ],
+   "id": "GHSA-gpc4-jwxv-r8fj",
+   "note": "7.3; public exploit; sibling CVE-2026-138390 InfectionChecker gate bypass",
+   "severity": "High",
+   "source_name": "GHSA",
+   "technique": "not-disclosed",
+   "title": "agent-zero auth middleware missing authentication",
+   "url": "https://github.com/advisories/GHSA-gpc4-jwxv-r8fj"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent ecosystem",
+   "component": "xlang-ai OpenAgents",
+   "date": "2026-11-30",
+   "domain_tags": [
+    "agent-framework",
+    "agent",
+    "tool-attack"
+   ],
+   "id": "GHSA-m9jw-64p7-34cg",
+   "note": "7.3; run_program_local; rolling release",
+   "severity": "High",
+   "source_name": "GHSA",
+   "technique": "not-disclosed",
+   "title": "OpenAgents Data Agent code injection",
+   "url": "https://github.com/advisories/GHSA-m9jw-64p7-34cg"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent ecosystem",
+   "component": "Payment processors (unnamed)",
+   "date": "2026-11-30",
+   "domain_tags": [
+    "ai-attacker",
+    "agent"
+   ],
+   "id": "SOCRADAR-2026-11-30",
+   "note": "Theme 27; UNVERIFIED, primary read blocked",
+   "severity": "High",
+   "source_name": "SOCRadar",
+   "technique": "runtime-telemetry",
+   "title": "AI agents compromised payment processors: 737,793 cards",
+   "url": "https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent core",
+   "component": "uvwt agentdock <=1.2.0",
+   "date": "2026-11-30",
+   "domain_tags": [
+    "agent",
+    "agent-orchestrator",
+    "agent-escape:P3"
+   ],
+   "id": "CVE-2026-138443",
+   "note": "2.3; P3 tentative",
+   "severity": "Low",
+   "source_name": "NVD",
+   "technique": "not-disclosed",
+   "title": "agentdock GET /context missing auth (DNS rebinding)",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138443"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Coding agent / IDE",
+   "component": "snow-cli <=0.9.14",
+   "date": "2026-11-30",
+   "domain_tags": [
+    "coding-agent",
+    "agent",
+    "agent-escape:P2"
+   ],
+   "id": "CVE-2026-138297",
+   "note": "2.1; P2 tentative; fixed 0.9.15",
+   "severity": "Low",
+   "source_name": "NVD",
+   "technique": "not-disclosed",
+   "title": "snow-cli subagent tool approval bypass",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138297"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Coding agent / IDE",
+   "component": "Aider <=0.86.2",
+   "date": "2026-11-30",
+   "domain_tags": [
+    "coding-agent",
+    "agent"
+   ],
+   "id": "CVE-2026-138386",
+   "note": "0.9 local",
+   "severity": "Low",
+   "source_name": "NVD",
+   "technique": "not-disclosed",
+   "title": "Aider shell-command confirmation failure",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138386"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent ecosystem",
+   "component": "agent0ai agent-zero <=2.16",
+   "date": "2026-11-30",
+   "domain_tags": [
+    "agent-framework",
+    "guardrail-bypass"
+   ],
+   "id": "CVE-2026-138390",
+   "note": "2.0",
+   "severity": "Low",
+   "source_name": "NVD",
+   "technique": "not-disclosed",
+   "title": "agent-zero InfectionChecker gate bypass",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138390"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "AI infra",
+   "component": "Perl HTTP::Message::Signature",
+   "date": "2026-11-30",
+   "domain_tags": [
+    "agent",
+    "cloud-infra"
+   ],
+   "id": "CVE-2026-138258",
+   "note": "-138257/-138258/-138259",
+   "severity": "Low",
+   "source_name": "NVD",
+   "technique": "not-disclosed",
+   "title": "HTTP::Message::Signature Signature-Agent key fetch DoS (x3)",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138258"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent ecosystem",
+   "component": "ARTEX",
+   "date": "2026-11-30",
+   "domain_tags": [
+    "ai-attacker",
+    "vr-harness"
+   ],
+   "id": "MSFT-ARTEX-PERCEPTION",
+   "note": "Theme 27 context",
+   "severity": "Low",
+   "source_name": "Microsoft Security",
+   "technique": "runtime-telemetry",
+   "title": "ARTEX financial-sector abuse tied to Storm-3358 (Perception post)",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/"
   }
  ],
- "last_updated": "2026-11-29 08:22 EST",
+ "last_updated": "2026-11-30 08:20 EST",
  "week_end": "2026-12-01",
  "week_start": "2026-11-24"
 }
