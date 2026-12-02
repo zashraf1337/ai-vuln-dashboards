@@ -122,16 +122,474 @@
 // Window of the current week — RESET on weekly run for new cycle
 var WEEK_START = "2026-12-01";       // YYYY-MM-DD (start of new cycle = today)
 var WEEK_END   = "2026-12-08";       // next weekly-run date (resets this view)
-var LAST_UPDATED = "2026-12-01 11:59 EST";
-var CACHE_AGE_HOURS = 1.0;
+var LAST_UPDATED = "2026-12-02 07:40 EST";
+var CACHE_AGE_HOURS = 0.2;
 
 // One entry per daily scan run — reset for new cycle
-var DAILY_SCANS = [];
+var DAILY_SCANS = [
+ {
+  "date": "2026-12-02",
+  "criticals": 5,
+  "highs": 8,
+  "others": 11,
+  "status": "critical",
+  "note": "Lead: AI-found EDK II PXE bug CVE-2026-97631; Gemini CLI CVSS 10"
+ }
+];
 
 // Findings + alerts — reset for new cycle (repopulated by the next daily scan)
-var ITEMS = [];
+var ITEMS = [
+ {
+  "date": "2026-12-01",
+  "severity": "Critical",
+  "id": "CVE-2026-97631",
+  "title": "[AI-DISCOVERED] EDK II PXE IPv6 network-boot overflow \"PXEcute\": 18-year-old pre-boot code execution, Secure Boot bypass",
+  "component": "EDK II NetworkPkg PXE driver",
+  "source_name": "Anthropic Research / Google / THN",
+  "url": "https://www.anthropic.com/research/server-firmware-vulnerability",
+  "category": "AI infra",
+  "ai_discovered": true,
+  "ai_system": "Anthropic unreleased internal research model + Google Gemini firmware review pipeline",
+  "technique": "ai-assisted-scanning",
+  "domain_tags": [
+   "ai-finder",
+   "vr-harness"
+  ],
+  "note": "LEAD. TianoCore rating 9.5. Found independently by Google's firmware team with a Gemini-based review pipeline (May) and by an unreleased internal Anthropic research model (early Sept, plain code review, no harness or crash dump); an unnamed silicon vendor also"
+ },
+ {
+  "date": "2026-12-01",
+  "severity": "Critical",
+  "id": "CVE-2026-85259",
+  "title": "Gemini CLI + run-gemini-cli GitHub Action: issue text reaches a shell-capable triage agent on Actions runners",
+  "component": "Gemini CLI / run-gemini-cli",
+  "source_name": "GHSA / SOCRadar / Ostorlab",
+  "url": "https://blog.ostorlab.co/gemini-cli-github-actions-rce-cve-2026-85259.html",
+  "category": "Coding agent / IDE",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "coding-agent",
+   "agent",
+   "tool-attack"
+  ],
+  "note": "CVSS 10.0 (v4), CWE-78, unauthenticated. Triage templates (gemini-triage.toml, gemini-issue-fixer.toml) echo ISSUE_TITLE / ISSUE_BODY into the prompt of an agent that has run_shell_command; Ostorlab found no shell injection before the model runs, so the mechan"
+ },
+ {
+  "date": "2026-12-01",
+  "severity": "Critical",
+  "id": "CVE-2026-140348",
+  "title": "PraisonAI auth bypass: AuthEnforcementMiddleware only guards /api/, unprefixed /agents /teams /sessions /run are open",
+  "component": "PraisonAI",
+  "source_name": "GHSA",
+  "url": "https://github.com/advisories/GHSA-j2qr-r7cj-j22w",
+  "category": "Agent ecosystem",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "agent-framework",
+   "agent"
+  ],
+  "note": "CVSS 9.1. Unauthenticated config read, session creation and agent execution. Fixed 0.3.155. Guard on one route prefix, handlers reachable on another. Sibling Medium: CVE-2026-139892 Permission Manager _load_rules (4.8)."
+ },
+ {
+  "date": "2026-12-01",
+  "severity": "Critical",
+  "id": "GHSA-9fqx-7xv3-gj58",
+  "title": "ARTEX (AI pentest agent) cluster: scanned-page prompt injection to RCE + unauthenticated admin claim + no login rate limit + proxy host confusion",
+  "component": "ARTEX <= 0.7.0",
+  "source_name": "Endor Labs / GHSA / NVD",
+  "url": "https://www.endorlabs.com/learn/aartex-ai-pentest-agent-prompt-injection-rce-ghsa-9fqx-7xv3-gj58",
+  "category": "Agent ecosystem",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "manual-code-review",
+  "domain_tags": [
+   "agent",
+   "tool-attack",
+   "ai-attacker",
+   "vr-harness",
+   "agent-escape:P2"
+  ],
+  "note": "Vuln IN an offensive harness. GHSA-9fqx: hidden page text makes the agent run curl; the untrusted-output boundary only labels, the approval gate passes unmatched tool calls; transcripts are world-readable (0644) so another client's credential was read; shared "
+ },
+ {
+  "date": "2026-12-02",
+  "severity": "Critical",
+  "id": "CVE-2026-141591",
+  "title": "mcp-fetch-server SSRF filter bypass (IPv4-mapped IPv6, trailing-dot localhost, *.localhost)",
+  "component": "mcp-fetch-server 1.1.0",
+  "source_name": "GHSA",
+  "url": "https://github.com/advisories/GHSA-ppjf-mrw7-5wm8",
+  "category": "MCP",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "mcp-server",
+   "mcp",
+   "tool-attack"
+  ],
+  "note": "GHSA label critical, CVSS 8.6 (Critical by label rule; the score is High). Fetch-tool URLs reach loopback, internal hosts and cloud metadata. Fixed 1.2.0. Plain SSRF-guard bypass, not tagged agent-escape."
+ },
+ {
+  "date": "2026-12-01",
+  "severity": "High",
+  "id": "CVE-2026-137933",
+  "title": "Language Servers for AWS (Amazon Q Developer agent) 5-CVE cluster: MCP consent-check bypass, code-review tool command injection, workspace-boundary symlink escapes",
+  "component": "Language Servers for AWS < 1.81.0",
+  "source_name": "NVD (AWS CNA)",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137933",
+  "category": "Coding agent / IDE",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "coding-agent",
+   "mcp",
+   "tool-attack",
+   "agent-escape:P2"
+  ],
+  "note": "8.5 top. CVE-2026-137931 / -137932 MCP server consent check (incomplete comparison / wrong operator) → code runs with no new consent prompt (7.3); -137933 OS command injection in the code review tool (8.5); -137935 file create outside workspace trust boundary "
+ },
+ {
+  "date": "2026-12-01",
+  "severity": "High",
+  "id": "CVE-2026-141342",
+  "title": "HoloViz Lumen AI: chat users / dashboard viewers get Python RCE via yaml.Loader in lumen.config.load",
+  "component": "HoloViz Lumen <= 1.4.0",
+  "source_name": "NVD",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141342",
+  "category": "Agent ecosystem",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "agent",
+   "ml-sec"
+  ],
+  "note": "8.7. Through 1.4.0. Unsafe YAML load reachable from the Lumen AI chat surface."
+ },
+ {
+  "date": "2026-12-01",
+  "severity": "High",
+  "id": "CVE-2026-140424",
+  "title": "markdownify-mcp path traversal: isWithinDirectory() bypass of MD_ALLOWED_PATHS / MD_SHARE_DIR",
+  "component": "markdownify-mcp < 1.2.0",
+  "source_name": "NVD",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140424",
+  "category": "MCP",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "mcp-server",
+   "mcp",
+   "tool-attack",
+   "agent-escape:P2"
+  ],
+  "note": "8.7. Directory allowlist check bypassed in local-file conversion tools. Fixed 1.2.0."
+ },
+ {
+  "date": "2026-12-01",
+  "severity": "High",
+  "id": "CVE-2026-140425",
+  "title": "Hermes Agent dashboard: permissive CORS + WebSocket origin check lets another localhost-port page steal the session token",
+  "component": "Hermes Agent 0.16.0-0.22.6",
+  "source_name": "NVD",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140425",
+  "category": "Agent core",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "agent",
+   "agent-escape:P3"
+  ],
+  "note": "7.3. 0.16.0 before 0.22.7. Loopback / same-origin treated as identity."
+ },
+ {
+  "date": "2026-12-01",
+  "severity": "High",
+  "id": "CVE-2026-100961",
+  "title": "NVIDIA NVTabular deserialization of untrusted data → code execution",
+  "component": "NVIDIA NVTabular",
+  "source_name": "NVD (NVIDIA)",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-100961",
+  "category": "AI infra",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "nvidia",
+   "ml-sec"
+  ],
+  "note": "7.8. Not in the last HW-INTEL drop; NVD summary only."
+ },
+ {
+  "date": "2026-12-02",
+  "severity": "High",
+  "id": "CVE-2026-59361",
+  "title": "Spring AI RedisVectorStore: RediSearch query injection through metadata filter expressions",
+  "component": "Spring AI RedisVectorStore",
+  "source_name": "GHSA (Spring)",
+  "url": "https://github.com/advisories/GHSA-p9qg-jw8p-qf2g",
+  "category": "Agent ecosystem",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "agent-framework",
+   "ml-sec"
+  ],
+  "note": "7.5. Filter converter escapes only part of the RediSearch syntax; untrusted filter values change the query (RAG tenant-filter bypass class)."
+ },
+ {
+  "date": "2026-12-02",
+  "severity": "High",
+  "id": "GHSA-779j-fq44-c9v8",
+  "title": "Malicious packages (aggregate): gemini-computer-use, remote-harness-mcp, helper-agent, tnl-agent, @go-gost/mcp-linux-arm64, corsair-nav; executor-engine + funcdesc (PyPI, Shai-Hulud \"Hades\" wave)",
+  "component": "npm / PyPI packages",
+  "source_name": "GHSA malware",
+  "url": "https://github.com/advisories/GHSA-779j-fq44-c9v8",
+  "category": "Skills / plugins",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "mcp-server",
+   "mcp",
+   "agent",
+   "ml-sec"
+  ],
+  "note": "Malicious package, not a vuln. Six agent/MCP-named throwaways or name-squats (GHSA-6j9r-p7q3-pvv7, -77wj-hhch-gc32, -x9x2-35xw-gvcc, -8gcm-7x3j-vrx2 = sibling of the known @go-gost darwin package, -9x36-qvvj-qc6v = flag-probing canary). executor-engine / funcd"
+ },
+ {
+  "date": "2026-12-01",
+  "severity": "High",
+  "id": "MS-CyberStrikeAI-2026-12-01",
+  "title": "Intrusions on Linux servers driven by the CyberStrikeAI agentic framework (ISP subscriber data queried ~7 min after first command)",
+  "component": "CyberStrikeAI",
+  "source_name": "Microsoft Security Research",
+  "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+  "category": "Agent ecosystem",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "runtime-telemetry",
+  "domain_tags": [
+   "ai-attacker",
+   "agent"
+  ],
+  "note": "Observed intrusions, no CVE (no-CVSS escalation: in-the-wild + IOCs). Anchor victim an ISP; seven more (government, retail, telecom/payments, national rail, two universities, shared host) assessed as AI-tool driven. Entry via public-facing apps (PHP-FPM/CGI, W"
+ },
+ {
+  "date": "2026-12-01",
+  "severity": "Medium",
+  "id": "CISA-2026-11-30-agentic-frameworks",
+  "title": "CISA alert \"Defending against malicious use of agentic offensive frameworks\": numerous AI-assisted intrusions on federal, SLTT and critical-infrastructure targets",
+  "component": "agentic offensive frameworks",
+  "source_name": "CISA / The Register",
+  "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+  "category": "Agent ecosystem",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "research",
+  "domain_tags": [
+   "ai-attacker",
+   "agent"
+  ],
+  "note": "Theme 27. Names ARTEX, Cairn, PentAGI, HexStrike, Cyber Strike AI. No CVEs. Follows UK and Canada disclosures (Canada: import/export system breach). Read via The Register only; CISA page unread."
+ },
+ {
+  "date": "2026-12-01",
+  "severity": "Medium",
+  "id": "AISI-zero-energy",
+  "title": "GPT-6 Astra and GPT-6.2 Astra solve AISI \"Zero Energy\", its hardest cyber range, with no planted flaw; GPT-5.6 Sol solved none",
+  "component": "GPT-6 Astra / GPT-6.2 Astra",
+  "source_name": "UK AISI / The Register",
+  "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+  "category": "Model / multimodal",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "research",
+  "domain_tags": [
+   "ai-attacker",
+   "vr-harness"
+  ],
+  "note": "Offensive-capability eval, not a vuln. Range built with NCSC; models found unplanted attack paths. Hedges: safeguards disabled, no monitoring team, and a misconfiguration gave more starting access than intended. Via The Register; AISI post unread."
+ },
+ {
+  "date": "2026-12-02",
+  "severity": "Medium",
+  "id": "CVE-2026-136657",
+  "title": "IBM ContextForge MCP Gateway SSRF: resolved address not pinned for user-supplied MCP server URLs",
+  "component": "IBM ContextForge MCP Gateway",
+  "source_name": "GHSA (IBM)",
+  "url": "https://github.com/advisories/GHSA-53pm-5288-63jw",
+  "category": "MCP",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "mcp",
+   "mcp-server",
+   "tool-attack"
+  ],
+  "note": "4.9, authenticated. Lets a user list and invoke tools on internal MCP servers reachable from the gateway."
+ },
+ {
+  "date": "2026-12-01",
+  "severity": "Medium",
+  "id": "CVE-2026-139890",
+  "title": "Low-score agent batch: KunAgent Kun workflow hooks (5.5) + turn resume (CVE-2026-139891, 1.9); SGLang NGRAM speculative decoding (CVE-2026-140260, 2.1); SmartCall MaxKB token controller (CVE-2026-140052, 5.5)",
+  "component": "Kun / SGLang / SmartCall",
+  "source_name": "NVD (VulDB)",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139890",
+  "category": "Agent ecosystem",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "agent",
+   "coding-agent",
+   "llm-serving"
+  ],
+  "note": "VulDB-sourced, summaries only."
+ },
+ {
+  "date": "2026-12-01",
+  "severity": "Low",
+  "id": "ToB-lattice-FAQ",
+  "title": "Trail of Bits FAQ on Anthropic's lattice results: no break, no action needed for ML-KEM / ML-DSA / FN-DSA",
+  "component": "ML-KEM / ML-DSA",
+  "source_name": "Trail of Bits / The Register",
+  "url": "https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/",
+  "category": "Protocol / crypto-ZK",
+  "ai_discovered": true,
+  "ai_system": "Anthropic unreleased internal research model",
+  "technique": "research",
+  "domain_tags": [
+   "ai-finder"
+  ],
+  "note": "Follow-up to the 12-01 lead (AI-found quantum algorithms for module lattices). ToB: raises theory questions, no practical attack. Register and Decrypt concur. Feed summary only."
+ },
+ {
+  "date": "2026-12-01",
+  "severity": "Low",
+  "id": "JFrog-HF-spaces-lures",
+  "title": "3,501 Hugging Face Spaces + GitHub pages used as fake game-cheat malware lures (infostealer)",
+  "component": "Hugging Face Spaces",
+  "source_name": "JFrog / The Hacker News",
+  "url": "https://thehackernews.com/2026/12/hackers-flood-hugging-face-and-github.html",
+  "category": "AI infra",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "research",
+  "domain_tags": [
+   "ml-sec"
+  ],
+  "note": "Platform abuse of HF Spaces as hosting, not a model-file attack. One Windows stealer payload recovered. Feed summary only."
+ },
+ {
+  "date": "2026-12-02",
+  "severity": "Low",
+  "id": "Tenet-sandboxes",
+  "title": "Why sandboxes aren't enough for AI agents (lessons from 100+ companies' agents)",
+  "component": "agent sandboxes",
+  "source_name": "Tenet Security",
+  "url": "https://tenetsecurity.ai/blog/why-ai-agent-sandbox-isnt-enough/",
+  "category": "Agent core",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "research",
+  "domain_tags": [
+   "agent",
+   "coding-agent"
+  ],
+  "note": "Vendor essay citing public OpenAI Codex sandbox attacks; agents taken over inside sandboxes. Unread; agent-escape context, no new primitive claimed in the summary."
+ },
+ {
+  "date": "2026-12-01",
+  "severity": "Low",
+  "id": "AWS-Greenlight",
+  "title": "AWS Greenlight: automated reasoning (formal logic) to define and enforce what agents may do",
+  "component": "AWS Greenlight",
+  "source_name": "AWS / The Register",
+  "url": "https://www.theregister.com/ai-and-ml/2026/12/01/aws-presents-a-new-way-to-rein-in-rogue-agents/5313531",
+  "category": "Agent core",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "research",
+  "domain_tags": [
+   "agent",
+   "ai-sec-tooling"
+  ],
+  "note": "Defensive tooling / new policy-enforcement component; target-watch. Headline only."
+ },
+ {
+  "date": "2026-12-01",
+  "severity": "Low",
+  "id": "Endor-Gemini4Neon",
+  "title": "Cursor + Gemini 4 Neon tops Endor's secure-coding leaderboard: 40.8% SecPass, 82.1% FuncPass",
+  "component": "Cursor",
+  "source_name": "Endor Labs",
+  "url": "https://www.endorlabs.com/learn/gemini-4-neon-on-cursor-a-new-top-security-score-paid-for-in-time-and-tokens",
+  "category": "Coding agent / IDE",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "research",
+  "domain_tags": [
+   "coding-agent"
+  ],
+  "note": "Benchmark: 3.9 points ahead of Claude Code with Fable 5.1 / 5.2; slowest and most expensive of the top five (13.2 min median, $742). Most generated code still fails the security pass."
+ },
+ {
+  "date": "2026-12-02",
+  "severity": "Low",
+  "id": "Adversa-skills-Dec",
+  "title": "Top agent skill security resources, December 2026",
+  "component": "agent skills",
+  "source_name": "Adversa AI",
+  "url": "https://adversa.ai/blog/top-agent-skill-security-resources-december-2026/",
+  "category": "Skills / plugins",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "research",
+  "domain_tags": [
+   "agent",
+   "ai-sec-tooling"
+  ],
+  "note": "Roundup: TrojanPony malware in 487 repos (already in report), scanners that miss bad skills, \"1 in 40 skill runs malicious\". One-hop source list for the weekly."
+ },
+ {
+  "date": "2026-12-01",
+  "severity": "Low",
+  "id": "NeuralTrust-DeepSeekV4",
+  "title": "NeuralTrust: DeepSeek V4 jailbreak tests; Kiro / ChatGPT-MCP / Google Workspace MCP integration posts",
+  "component": "DeepSeek V4",
+  "source_name": "NeuralTrust (feed-light)",
+  "url": "https://neuraltrust.ai/blog/deepseek-v4",
+  "category": "Model / multimodal",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "research",
+  "domain_tags": [
+   "jailbreak",
+   "mcp"
+  ],
+  "note": "Vendor content, index cards only; no disclosures. Also in window, no vuln content: Talos on third-party testing in the agentic era, Novee Infrastructure Pentesting (AI pentest product expansion), Cohere \"What is an agent harness\" (11-30), Akamai / Cyera agent-"
+ }
+];
 
-var ALERTS = [];
+var ALERTS = [
+ {
+  "date": "2026-12-02 0740",
+  "title": "5 Critical: EDK II (AI-found), Gemini CLI, PraisonAI, ARTEX, mcp-fetch-server",
+  "drive_url": "https://docs.google.com/document/d/1Sshdpnm0b6unTEKWPz0qsp1aSXC64XWEypYMK7UhImw/edit"
+ }
+];
 
 // Controlled §8 category vocabulary (CLAUDE.md → "Controlled Vocabularies (SOURCE OF TRUTH)" item 5).
 // RESTORED 2026-08-15: this const and FULL_DASHBOARD_URL below were referenced by buildFilters()/init()
