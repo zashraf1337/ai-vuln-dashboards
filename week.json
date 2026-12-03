@@ -4,9 +4,14 @@
    "date": "2026-12-02 0740",
    "drive_url": "https://docs.google.com/document/d/1Sshdpnm0b6unTEKWPz0qsp1aSXC64XWEypYMK7UhImw/edit",
    "title": "5 Critical: EDK II (AI-found), Gemini CLI, PraisonAI, ARTEX, mcp-fetch-server"
+  },
+  {
+   "date": "2026-12-03 0958",
+   "drive_url": "https://docs.google.com/document/d/1Yhi5IEDGgVKy4f9jV3Rjn1gKEOaalgH8KGMHXJkosuM/edit",
+   "title": "4 Critical: IBM Langflow (29 CVEs), Joinly MCP, MCP Gateway, CKAN MCP"
   }
  ],
- "cache_age_hours": 0.2,
+ "cache_age_hours": 0.1,
  "categories": [
   "MCP",
   "Agent core",
@@ -25,10 +30,18 @@
    "note": "Lead: AI-found EDK II PXE bug CVE-2026-97631; Gemini CLI CVSS 10",
    "others": 11,
    "status": "critical"
+  },
+  {
+   "criticals": 4,
+   "date": "2026-12-03",
+   "highs": 10,
+   "note": "Langflow 29-CVE cluster; Joinly MCP, MCP Gateway, CKAN MCP; Cairn/Strix in-the-wild cases",
+   "others": 6,
+   "status": "critical"
   }
  ],
  "generated_from": "week.html",
- "item_count": 24,
+ "item_count": 44,
  "items": [
   {
    "ai_discovered": true,
@@ -471,9 +484,395 @@
    "technique": "research",
    "title": "NeuralTrust: DeepSeek V4 jailbreak tests; Kiro / ChatGPT-MCP / Google Workspace MCP integration posts",
    "url": "https://neuraltrust.ai/blog/deepseek-v4"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent ecosystem",
+   "component": "Langflow OSS 1.0.0–1.13.0",
+   "date": "2026-12-03",
+   "domain_tags": [
+    "agent-framework",
+    "agent",
+    "mcp",
+    "tool-attack"
+   ],
+   "id": "CVE-2026-115550",
+   "note": "LEAD. 27 GHSA + 2 NVD-only ids, all 1.0.0–1.13.0. 9.9: CVE-2026-115550 (AST filter bypass, in-process sandbox escape), -115555 (arbitrary Python module import). Unauthenticated: -120068 (8.1, code execution, public flow build), -127066 (6.5, run another user's flows via the agent-to-agent discovery endpoint), -115549 (7.5 info leak). 8.8 authenticated RCE: -127065, -122088, -120601, -120069 (AST denylist bypass), -12",
+   "severity": "Critical",
+   "source_name": "GHSA / NVD (IBM CNA)",
+   "technique": "not-disclosed",
+   "title": "IBM Langflow OSS 29-CVE cluster: sandbox escape via AST filter bypass, arbitrary module import, unauthenticated code execution in public flow build, MCP tool interfaces run custom code before the admin check",
+   "url": "https://github.com/advisories/GHSA-73mg-prh6-36jg"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "MCP",
+   "component": "Joinly 0.3.2–<0.5.4",
+   "date": "2026-12-02",
+   "domain_tags": [
+    "mcp-server",
+    "mcp",
+    "tool-attack"
+   ],
+   "id": "CVE-2026-142487",
+   "note": "CVSS 9.8. Header carries dotted module.class paths (e.g. subprocess.Popen) plus *_args; _resolve() imports and instantiates them. Network-reachable, no auth. Fixed 0.5.4. No writeup found (one search).",
+   "severity": "Critical",
+   "source_name": "GHSA",
+   "technique": "not-disclosed",
+   "title": "Joinly MCP server: unauthenticated RCE through the joinly-settings HTTP header (unsafe reflection)",
+   "url": "https://github.com/advisories/GHSA-mp9w-x27r-5jr3"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "MCP",
+   "component": "MCP Gateway <0.43.1 (docker/mcp-gateway [inferred])",
+   "date": "2026-12-02",
+   "domain_tags": [
+    "mcp",
+    "mcp-server",
+    "container",
+    "tool-attack",
+    "agent-escape:P2"
+   ],
+   "id": "CVE-2026-76092",
+   "note": "CVE-2026-76092 (9.2): bearer-token middleware never installed in container mode (0.25.0+), HTTP MCP endpoints open. -76099 (9.0): dynamic management tools have no authorization gate; config is checked against the catalog JSON schema only, then expanded into docker -v bind mounts with no host-path allowlist, so a tool caller reaches host paths from a containerised server. -76094 (7.7): signature verification off by de",
+   "severity": "Critical",
+   "source_name": "NVD (GitHub CNA)",
+   "technique": "not-disclosed",
+   "title": "MCP Gateway 6-CVE cluster: no authentication in container mode; mcp-add / mcp-config-set ungated and able to add host bind mounts; image signature check off by default",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76092"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "MCP",
+   "component": "CKAN MCP Server <0.4.110 (last fix 0.4.119)",
+   "date": "2026-12-02",
+   "domain_tags": [
+    "mcp-server",
+    "mcp",
+    "tool-attack",
+    "cloud-infra"
+   ],
+   "id": "CVE-2026-76812",
+   "note": "CVE-2026-76812 (9.3): on the shipped HTTP deployment an unauthenticated caller points sparql_query at an endpoint that redirects to 169.254.169.254; the redirect is followed without re-validation and the response returned. Siblings: -76811 (7.5, sparql_query uses global fetch outside the guarded path), -76813 (7.5, unbounded response + sync decompression DoS), -76895 (6.9, portal-controlled fields reach tool output u",
+   "severity": "Critical",
+   "source_name": "NVD (GitHub CNA)",
+   "technique": "not-disclosed",
+   "title": "CKAN MCP Server 7-CVE cluster: unauthenticated SSRF to cloud metadata through sparql_query redirects",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76812"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent ecosystem",
+   "component": "Perplexity infrastructure; two unnamed companies",
+   "date": "2026-12-03",
+   "domain_tags": [
+    "ai-attacker",
+    "agent",
+    "cloud-infra"
+   ],
+   "id": "perplexity-cairn-2026-12",
+   "note": "In the wild, no CVE (no-CVSS escalation). Attack on Perplexity FAILED: ~48,000 requests in 13 min, 40+ disposable accounts, ~290 proxies, late Oct–early Nov. Flagged on 11-02 by Perplexity Computer, its own agent platform (AI on the defender side: detection, not a vuln find). Attacker agent built on the open-source Cairn harness; no model named. Two other firms 'reportedly' breached via a leaked OAuth credential in d",
+   "severity": "High",
+   "source_name": "The Hacker News / Perplexity",
+   "technique": "runtime-telemetry",
+   "title": "Perplexity: autonomous LLM-driven agent (Cairn harness) attacked its infrastructure for cloud and AI-service credentials; two other companies reportedly breached",
+   "url": "https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent ecosystem",
+   "component": "Three payment firms (UK gateway, Spanish orchestrator, Russia-facing aggregator); eight orgs in total",
+   "date": "2026-12-02",
+   "domain_tags": [
+    "ai-attacker",
+    "agent"
+   ],
+   "id": "socradar-strix-cards-2026-12",
+   "note": "In the wild, no CVE (no-CVSS escalation). SOCRadar found the operator's exposed server. Strix (autonomous pentest agent) driven with a single prompt, 11-17 → 11-25; then Cairn 'with medium confidence'. 7.44B tokens, $230.03 OpenRouter spend. Cards checked only for Luhn and expiry. No IOCs in the article; SOCRadar primary (socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards) unread. Strix is a new n",
+   "severity": "High",
+   "source_name": "The Register / SOCRadar",
+   "technique": "runtime-telemetry",
+   "title": "Strix + Cairn agents run against 26 payment providers: 737,793 card numbers taken (184,965 with CVV)",
+   "url": "https://www.theregister.com/security/2026/12/02/thieves-steal-thousands-of-payment-cards-and-their-cvvs-in-agentic-attack-on-payment-platforms/5314012"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "MCP",
+   "component": "npm / PyPI packages",
+   "date": "2026-12-03",
+   "domain_tags": [
+    "mcp-server",
+    "mcp",
+    "coding-agent",
+    "agent"
+   ],
+   "id": "GHSA-fvp5-45v4-qm7v",
+   "note": "Malicious package, not a vuln. Twelve agent/MCP-named throwaways or name-squats, none a hijacked real package: claude-team-tracker (GHSA-fvp5-45v4-qm7v), agentbootup (-x2v9-fj3p-gq4q), @claude-ai/anima-flow (-7qgh-h48j-cgww; squats a Claude-looking scope), and mcp-nostr-dvm-verifier, mcp-strict-payload-validator, mcp-ogc-geospatial-oracle, mcp-crypto-timestamp-notary, c2pa-verified-feed-mcp, mcp-deterministic-simplex",
+   "severity": "High",
+   "source_name": "GHSA malware",
+   "technique": "not-disclosed",
+   "title": "Malicious packages (aggregate): claude-team-tracker, agentbootup, @claude-ai/anima-flow; nine mcp-* servers",
+   "url": "https://github.com/advisories/GHSA-7qgh-h48j-cgww"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "MCP",
+   "component": "signoz-mcp-server <0.18.0",
+   "date": "2026-12-03",
+   "domain_tags": [
+    "mcp-server",
+    "mcp",
+    "tool-attack"
+   ],
+   "id": "CVE-2026-143959",
+   "note": "8.7. /mcp requests without key headers make the server forward SIGNOZ_API_KEY to an attacker-chosen host. Sibling CVE-2026-143958 (6.9) SSRF via the same header / signoz_url field.",
+   "severity": "High",
+   "source_name": "NVD",
+   "technique": "not-disclosed",
+   "title": "SigNoz MCP server: unauthenticated caller gets the server-held SigNoz API key via the X-SigNoz-URL header",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143959"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "MCP",
+   "component": "anymd <2.4.1",
+   "date": "2026-12-02",
+   "domain_tags": [
+    "mcp-server",
+    "mcp",
+    "tool-attack",
+    "agent-escape:P2"
+   ],
+   "id": "CVE-2026-75519",
+   "note": "8.8. Path source is confined, URL source goes straight to PDF.js (internal HTTP, redirects, local file://). Guard on one input path, payload on the other. Fixed 2.4.1.",
+   "severity": "High",
+   "source_name": "NVD (GitHub CNA)",
+   "technique": "not-disclosed",
+   "title": "anymd MCP server: read_pdf URL source has no SSRF or scheme check; file:// reads bypass the path confinement",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-75519"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "MCP",
+   "component": "Filestash before commit a634722",
+   "date": "2026-12-02",
+   "domain_tags": [
+    "mcp-server",
+    "mcp"
+   ],
+   "id": "CVE-2026-142275",
+   "note": "8.6. Lure a logged-in user to a crafted /mcp/authorize link, capture the code, exchange at /mcp/token.",
+   "severity": "High",
+   "source_name": "NVD",
+   "technique": "not-disclosed",
+   "title": "Filestash MCP OAuth flow: unvalidated redirect_uri lets an attacker take the victim's session token",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142275"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "MCP",
+   "component": "aws-healthomics-mcp-server <0.1.10",
+   "date": "2026-12-02",
+   "domain_tags": [
+    "mcp-server",
+    "mcp",
+    "tool-attack"
+   ],
+   "id": "CVE-2026-142134",
+   "note": "8.4. Fixed 0.1.10.",
+   "severity": "High",
+   "source_name": "NVD (AWS CNA)",
+   "technique": "not-disclosed",
+   "title": "AWS HealthOmics MCP Server: crafted workflow bundle runs code through the workflow linting tools (uncontrolled search path)",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142134"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "MCP",
+   "component": "gemini-mcp-tool ≤1.1.8",
+   "date": "2026-12-02",
+   "domain_tags": [
+    "mcp-server",
+    "mcp",
+    "coding-agent",
+    "tool-attack"
+   ],
+   "id": "CVE-2026-142216",
+   "note": "7.7. Argument injection in executeGeminiCLI(); ask-gemini / brainstorm tools. Prompt injection → host command execution and file changes with no approval. No fix listed in the summary.",
+   "severity": "High",
+   "source_name": "NVD",
+   "technique": "not-disclosed",
+   "title": "gemini-mcp-tool: model parameter injects Gemini CLI options (--yolo) so a prompt-injected caller turns on auto-approve",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142216"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent core",
+   "component": "agent0ai agent-zero ≤2.16",
+   "date": "2026-12-03",
+   "domain_tags": [
+    "agent",
+    "agent-framework"
+   ],
+   "id": "CVE-2026-143808",
+   "note": "7.3 (GHSA label medium; High by score). Remote. VulDB-sourced, summary only.",
+   "severity": "High",
+   "source_name": "GHSA (VulDB)",
+   "technique": "not-disclosed",
+   "title": "agent-zero: missing authentication in the API authentication middleware, public exploit, vendor silent",
+   "url": "https://github.com/advisories/GHSA-p6px-vj43-5498"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "MCP",
+   "component": "DBHub ≤2.1.0; explain_sql 1.1.0–<1.6.1",
+   "date": "2026-12-02",
+   "domain_tags": [
+    "mcp-server",
+    "mcp",
+    "tool-attack"
+   ],
+   "id": "CVE-2026-142225",
+   "note": "7.1 ReDoS. Sibling CVE-2026-142224 (5.3): ANALYSE SELECT / (ANALYSE) SELECT passes the read-only explain check and runs.",
+   "severity": "High",
+   "source_name": "NVD",
+   "technique": "not-disclosed",
+   "title": "Bytebase DBHub (database MCP server): ReDoS via search_objects LIKE patterns; explain_sql executes statements instead of planning them",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142225"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent ecosystem",
+   "component": "Vietnamese government server; 656,857 targets in actor lists",
+   "date": "2026-12-03",
+   "domain_tags": [
+    "ai-attacker",
+    "agent"
+   ],
+   "id": "talos-uat-10147-2026-12",
+   "note": "Mostly attempted. Talos: artifacts 'indicate with high confidence that an LLM was used to interpret the proof of concept'; overall AI use 'medium confidence'; no model named. N-days: CVE-2023-21554, CVE-2024-51567, CVE-2024-4577, CVE-2026-41940. 24 CyberPanel + 18 PHP-CGI hosts confirmed; RSA-512 recovery failed. Talos used an LLM forensic workflow itself (human-verified). IOCs in Cisco-Talos/IOCs. Page read was trun",
+   "severity": "Medium",
+   "source_name": "Cisco Talos",
+   "technique": "runtime-telemetry",
+   "title": "Talos reconstructs a UAT-10147 operation on a Vietnamese government ArcGIS host; LLM use by the actor assessed",
+   "url": "https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/"
+  },
+  {
+   "ai_discovered": true,
+   "ai_system": "",
+   "category": "Protocol / crypto-ZK",
+   "component": "—",
+   "date": "2026-12-02",
+   "domain_tags": [
+    "ai-finder"
+   ],
+   "id": "nsa-pqc-2026-12",
+   "note": "Follow-up to the 12-01 lattice lead. Discoveries and firms unnamed; eight firms back the guidance (Anthropic and OpenAI among them); Anthropic posted a joint statement 12-02. ONCD/CISA: advances 'do not present an immediate and widespread threat'. NOT claimed: any break of RSA-2048, ML-KEM or ML-DSA (the X rumour about RSA-2048 is unverified). Zcash is lining up quantum-resistant upgrades (CoinDesk). ai_discovered=tr",
+   "severity": "Medium",
+   "source_name": "NSA / The Hacker News / The Register",
+   "technique": "research",
+   "title": "NSA tells National Security System owners to move to post-quantum cryptography immediately after frontier AI firms privately disclosed cryptographic discoveries",
+   "url": "https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent core",
+   "component": "@browserbasehq/eve 0.2.0–<0.2.3",
+   "date": "2026-12-02",
+   "domain_tags": [
+    "ai-browser",
+    "agent",
+    "tool-attack",
+    "agent-escape:P2"
+   ],
+   "id": "CVE-2026-142233",
+   "note": "6.1. Web content → model → arbitrary file write in the host working directory → code runs when the developer uses npm or git. Workspace boundary crossed by a browsing agent; P2 is tentative (could be read as P1, config-as-instruction) — weekly to confirm.",
+   "severity": "Medium",
+   "source_name": "NVD",
+   "technique": "not-disclosed",
+   "title": "Browserbase eve: prompt injection from browsed content overwrites package.json / .git/hooks through the run tool's artifacts list",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142233"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent ecosystem",
+   "component": "various",
+   "date": "2026-12-02",
+   "domain_tags": [
+    "agent-framework",
+    "mcp-server",
+    "mcp",
+    "agent",
+    "tool-attack",
+    "agent-escape:P2"
+   ],
+   "id": "CVE-2026-141554",
+   "note": "AG2 0.13.3–<1.3.4 SandboxShellTool (CVE-2026-141554, 3.1): read-only sandbox ignore filter checks paths in the command, not files a recursive grep/diff opens (agent-escape:P2, low score). Mission MCP (CVE-2026-142158, 2.3): compound tool names like get_and_send_email are classed as reads and skip the confirmation hold. Apache Camel A2A (CVE-2026-135917, 6.5): shared header namespace between A2A server and client in n",
+   "severity": "Medium",
+   "source_name": "NVD / GHSA",
+   "technique": "not-disclosed",
+   "title": "Low/medium agent and MCP batch: AG2 SandboxShellTool, Mission MCP confirmation bypass, Apache Camel A2A confused deputy, crewai-files, llama-index-tools-requests, mcp-documentation-server, datagouv-mcp, KiCad MCP Pro, DeepTutor, n8n, MLflow ×2",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141554"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent ecosystem",
+   "component": "—",
+   "date": "2026-12-03",
+   "domain_tags": [
+    "agent",
+    "mcp",
+    "tool-attack",
+    "guardrail-bypass"
+   ],
+   "id": "arxiv-2026-12-03",
+   "note": "Titles only. 2612.03557 Living-off-the-Agent (MCP-to-kernel boundaries); 2612.03586 Right Intent, Malicious Action (intent-bound MCP tool-call authorization); 2612.04309 Multi Surface Attack; 2612.04114 Peer Notes Lead Open-Weight Agents to Break a Rule in Their Own Prompt; 2612.03697 Cross-Agent KV Reuse Breaks Decision Fidelity in LLM Security Review; 2612.03456 SoK agent commerce protocols ↔ crypto wallets; 2612.0",
+   "severity": "Low",
+   "source_name": "arXiv",
+   "technique": "research",
+   "title": "arXiv picks: MCP-to-kernel capability boundaries, intent-bound MCP authorization, multi-surface agent attacks, peer notes break open-weight agents' own rules",
+   "url": "https://arxiv.org/abs/2612.03557"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent ecosystem",
+   "component": "—",
+   "date": "2026-12-03",
+   "domain_tags": [
+    "vr-harness",
+    "ai-sec-tooling",
+    "agent"
+   ],
+   "id": "vendor-2026-12-03",
+   "note": "No disclosures. Endor: agentic pentest product (runtime validation of SDLC findings). OpenAI: GoDaddy customer story for Daybreak (code review, triage, red teaming). Snyk: response to the CISA alert. Wiz (index cards): Green Agent GA, Workstation Sensor preview flags coding agents that drift from intent. Mindgard: two 12-02 practitioner guides. Summaries / index cards only.",
+   "severity": "Low",
+   "source_name": "Endor Labs / OpenAI / Snyk / Wiz / Mindgard",
+   "technique": "research",
+   "title": "Vendor and product notes: Endor Continuous Agentic Pentesting, OpenAI Daybreak at GoDaddy, Snyk on running offensive frameworks safely, Wiz Green Agent GA + Workstation Sensor, Mindgard red-teaming guides",
+   "url": "https://www.endorlabs.com/learn/introducing-continuous-agentic-pentesting"
   }
  ],
- "last_updated": "2026-12-02 07:40 EST",
+ "last_updated": "2026-12-03 10:00 EST",
  "week_end": "2026-12-08",
  "week_start": "2026-12-01"
 }
