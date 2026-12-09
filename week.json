@@ -4,9 +4,14 @@
    "date": "2026-12-09 1236",
    "drive_url": "https://docs.google.com/document/d/1KFEOZp-tVA1rR2i0ugjh-cQ5Pkd_NMej9MXbDJU37eM/edit",
    "title": "enclave-vm sandbox escapes, CUDA-Quantum, SQLite MCP"
+  },
+  {
+   "date": "2026-12-09 1345",
+   "drive_url": "https://docs.google.com/document/d/1CwqKO8QRGyIlIrkGVOnf9T4IcQH-_qbgfIZjvJ67WRA/edit",
+   "title": "gVisor four-bug chain to host root (Xint)"
   }
  ],
- "cache_age_hours": 0.7,
+ "cache_age_hours": 0.2,
  "categories": [
   "MCP",
   "Agent core",
@@ -19,16 +24,16 @@
  ],
  "daily_scans": [
   {
-   "criticals": 3,
+   "criticals": 4,
    "date": "2026-12-09",
-   "highs": 16,
-   "note": "enclave-vm 4x CVSS 10 sandbox escapes; CUDA-Quantum 9.8; SQLite MCP 9.3",
-   "others": 8,
+   "highs": 17,
+   "note": "enclave-vm 4x CVSS 10 sandbox escapes; CUDA-Quantum 9.8; SQLite MCP 9.3; 13:25 re-run added gVisor host-root chain (Xint) + Novee Comment2Shell",
+   "others": 11,
    "status": "critical"
   }
  ],
  "generated_from": "week.html",
- "item_count": 27,
+ "item_count": 32,
  "items": [
   {
    "ai_discovered": false,
@@ -523,9 +528,99 @@
    "technique": "not-disclosed",
    "title": "Zcash holders back post-quantum upgrades and shielded-pool safeguards (near-unanimous)",
    "url": "https://www.theblock.co/news/ecosystems/2026-12-08-zcash-holders-back-post-quantum-upgrades-shielded-pool-safeguards-near-unanimous-vote-451502"
+  },
+  {
+   "ai_discovered": true,
+   "ai_system": "Xint",
+   "category": "AI infra",
+   "component": "gVisor (systrap, DirectFS)",
+   "date": "2026-12-08",
+   "domain_tags": [
+    "container",
+    "cloud-infra",
+    "vr-harness",
+    "ai-finder"
+   ],
+   "id": "gVisor-Xint-4bug-2026-12",
+   "note": "No CVE/CVSS. release-20261019.0 to -20261109.0; fixed release-20261116.0 + release-20261130.0 (Dec 2); bypass of the bug-4 fix under vendor review. Finder Taisic Yun using Xint; attribution claimed, AI role undisclosed. P4 substrate signal, not agent-escape.",
+   "severity": "Critical",
+   "source_name": "Xint (Theori)",
+   "technique": "ai-assisted-scanning",
+   "title": "gVisor: four-bug chain from a malicious container image to host root (default config)",
+   "url": "https://xint.io/blog/4-vulnerabilities-that-enabled-a-gvisor-escape"
+  },
+  {
+   "ai_discovered": true,
+   "ai_system": "Novee AI agent",
+   "category": "AI infra",
+   "component": "GitHub Actions workflows (Apache Doris and others)",
+   "date": "2026-12-09",
+   "domain_tags": [
+    "cloud-infra",
+    "vr-harness",
+    "ai-finder"
+   ],
+   "id": "Novee-Comment2Shell-2026-12",
+   "note": "No CVE; apache/doris#63486 fixed. 30,000 repos scanned; vendor figures. Attribution claimed; system name not in the controlled list. Category AI infra is the closest fit (CI/CD, not an AI product). Black Hat Europe talk.",
+   "severity": "High",
+   "source_name": "Novee",
+   "technique": "ai-assisted-scanning",
+   "title": "Comment2Shell: 300+ exploitable GitHub Actions attack paths that survive GitHub's new defenses",
+   "url": "https://novee.security/blog/comment2shell-github-actions/"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "AI infra",
+   "component": "Firefox / Thunderbird 162",
+   "date": "2026-12-08",
+   "domain_tags": [
+    "gpu"
+   ],
+   "id": "CVE-2026-147098",
+   "note": "No CVSS. Browser sandbox escape via the GPU path; not agent-escape.",
+   "severity": "Medium",
+   "source_name": "NVD",
+   "technique": "not-disclosed",
+   "title": "Firefox 162: sandbox escape in Graphics: WebGPU",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147098"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "MCP",
+   "component": "MCP authorization",
+   "date": "2026-12-08",
+   "domain_tags": [
+    "mcp"
+   ],
+   "id": "Cyera-MCP-interop-2026-12",
+   "note": "Vendor post; feed summary only.",
+   "severity": "Low",
+   "source_name": "Cyera",
+   "technique": "research",
+   "title": "MCP authorization interop test (OpenID Foundation / Gartner)",
+   "url": "https://www.cyera.com/blog/after-the-handshake-how-cyera-is-helping-advance-mcp-standards-and-secure-what-agents-do-next"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent ecosystem",
+   "component": "Amazon Bedrock AgentCore",
+   "date": "2026-12-08",
+   "domain_tags": [
+    "agent"
+   ],
+   "id": "Trust3-AgentDOS-2026-12",
+   "note": "Product post; feed summary only.",
+   "severity": "Low",
+   "source_name": "Trust3",
+   "technique": "research",
+   "title": "Intent-based authorization on Amazon Bedrock AgentCore (Agent DOS)",
+   "url": "https://trust3.ai/blog/intent-based-authorization-aws-agents-bedrock-agentcore/"
   }
  ],
- "last_updated": "2026-12-09 12:40 UTC",
+ "last_updated": "2026-12-09 13:30 UTC",
  "week_end": "2026-12-15",
  "week_start": "2026-12-08"
 }
