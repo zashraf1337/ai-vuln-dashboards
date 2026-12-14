@@ -19,9 +19,14 @@
    "date": "2026-12-11 1237",
    "drive_url": "https://docs.google.com/document/d/1fzDhrPeXJHYLm4Pg0wJ5yOqpHieiDv5PbT_X4bhBTSY/edit",
    "title": "zotero-mcp-server hijack, Kubeflow Model Registry, LiteLLM 10.0"
+  },
+  {
+   "date": "2026-12-14 1445",
+   "drive_url": "https://docs.google.com/document/d/1mp-8lRBL39xvK97AxlR6TOtoF5YOePrDEegIunUivxA/edit",
+   "title": "Letta default DB superuser (9.8); Incus host-root cluster"
   }
  ],
- "cache_age_hours": 8.5,
+ "cache_age_hours": 82.5,
  "categories": [
   "MCP",
   "Agent core",
@@ -56,10 +61,26 @@
    "note": "zotero-mcp-server 0.18.1 hijacked (official package); Kubeflow Model Registry cross-tenant 9.9; LiteLLM 10.0 file read; HW-INTEL drop merged (16 rows); feed cache stale 8.5h (populator down)",
    "others": 14,
    "status": "critical"
+  },
+  {
+   "criticals": 0,
+   "date": "2026-12-12",
+   "highs": 0,
+   "note": "RUN DIED mid-research (stub only); 12-13 slot did not run. Window re-covered on 12-14.",
+   "others": 0,
+   "status": "clean"
+  },
+  {
+   "criticals": 2,
+   "date": "2026-12-14",
+   "highs": 8,
+   "note": "Catch-up 12-11 to 12-14, live GHSA only (feed cache frozen 82h, populator down; NVD + RSS not covered). Letta default DB superuser 9.8; Incus 8-advisory host-root cluster; 5 MCP-server auth/traversal bugs; anthropic-utils / claude-utils PyPI infostealers; Kong MCP late fold",
+   "others": 4,
+   "status": "critical"
   }
  ],
  "generated_from": "week.html",
- "item_count": 99,
+ "item_count": 113,
  "items": [
   {
    "ai_discovered": false,
@@ -1894,9 +1915,266 @@
    "technique": "research",
    "title": "arXiv: When the Gate Fails: limits of pre-tool mediation in AI agents (2612.16477); SnapClaw stepwise least privilege (2612.16134); PicoVMs deterministic agent environments (2612.16603); LLM agent cartels (2612.16607); SoK Shadow AI (2612.16546)",
    "url": "https://arxiv.org/abs/2612.16477v1"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent ecosystem",
+   "component": "Letta",
+   "date": "2026-12-12",
+   "domain_tags": [
+    "agent-framework",
+    "agent",
+    "cloud-infra"
+   ],
+   "id": "CVE-2026-150649",
+   "note": "CVSS 9.8 (GHSA) / 9.3 v4 (VulnCheck), CWE-1392. Unauthenticated remote login reads and modifies every tenant's agents, messages and secrets; OS commands via COPY FROM PROGRAM. No fixed version stated. Finders: Noy Pearl, Michael Sromin, Ophir Dror; no AI tool credited. No in-the-wild statement. VulnCheck references sibling CVE-2026-77936 (Lasso; not in our logs). GHSA-fq5f-jfwg-3452.",
+   "severity": "Critical",
+   "source_name": "GHSA / VulnCheck",
+   "technique": "not-disclosed",
+   "title": "Letta <= 0.16.8: compose.yaml exposes the PostgreSQL superuser on 5432 with default letta/letta credentials",
+   "url": "https://www.vulncheck.com/advisories/letta-through-0.16.8-default-postgresql-superuser-credentials-exposed-via-compose-yaml"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "AI infra",
+   "component": "Incus",
+   "date": "2026-12-11",
+   "domain_tags": [
+    "container",
+    "cloud-infra"
+   ],
+   "id": "CVE-2026-150314 (+7)",
+   "note": "Seven at CVSS 9.9, one 8.5: env injection into the privileged container start helper (-150314), ZFS mount overlay (-150319), device nodes via file transfer (-150320), symlink / path traversal (-150340), block.create_options (-150346), authz bypasses incl. CRIU restore (-150333), CA-mode trust bypass (-150684). Fix 7.7.0. Scope-adjacent: isolation substrate under agent sandboxes; no agent containme",
+   "severity": "Critical",
+   "source_name": "GHSA",
+   "technique": "not-disclosed",
+   "title": "Incus < 7.7.0: 8 advisories, restricted project users / clients / OCI image authors to host root or host file read-write",
+   "url": "https://github.com/advisories/GHSA-r5fg-cjp9-m8p7"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent ecosystem",
+   "component": "PyPI / npm",
+   "date": "2026-12-13",
+   "domain_tags": [
+    "mcp-server",
+    "mcp",
+    "agent",
+    "tool-attack"
+   ],
+   "id": "GHSA-qxxf-4692-6m35 (+2)",
+   "note": "Malicious packages, not vulns. anthropic-utils 'is intended overwrite the real anthropic package and trigger during installation of the official SDK'; claude-utils 'pretends to activate the Anthropic API'; both exfiltrate browser data, wallets, SSH keys (campaign 2026-12-anthropic-utils, source kam193). hacktricks-mcp: GHSA-pwmf-wpm2-3jgm, boilerplate body. Name-squats, so High aggregate; the offi",
+   "severity": "High",
+   "source_name": "GHSA (malware)",
+   "technique": "not-disclosed",
+   "title": "Malicious packages aggregate: anthropic-utils + claude-utils (PyPI infostealers), @zebbern/hacktricks-mcp (npm)",
+   "url": "https://github.com/advisories/GHSA-qxxf-4692-6m35"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "MCP",
+   "component": "gsd-mcp-server",
+   "date": "2026-12-14",
+   "domain_tags": [
+    "mcp-server",
+    "mcp",
+    "tool-attack"
+   ],
+   "id": "CVE-2026-150804",
+   "note": "Remote, public exploit, patch 96844df. Feed CVSS 9.9 but GHSA severity High; rated High (tool-param traversal in an MCP server, VulDB-style record, score unverified).",
+   "severity": "High",
+   "source_name": "GHSA",
+   "technique": "not-disclosed",
+   "title": "open-gsd gsd-core <= 1.24.0: path traversal in gsd-mcp-server createStateIO (path argument)",
+   "url": "https://github.com/advisories/GHSA-gpgh-gj6x-w5cg"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "MCP",
+   "component": "miniorange-secure-mcp-server",
+   "date": "2026-12-13",
+   "domain_tags": [
+    "mcp-server",
+    "mcp"
+   ],
+   "id": "CVE-2026-148796",
+   "note": "CVSS 8.8. No detail beyond the CSRF class. Fix 1.5.13.",
+   "severity": "High",
+   "source_name": "GHSA",
+   "technique": "not-disclosed",
+   "title": "miniOrange Secure MCP Server for Claude, ChatGPT, Gemini (WordPress) < 1.5.13: CSRF",
+   "url": "https://github.com/advisories/GHSA-pc3r-p96q-hvjg"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Skills / plugins",
+   "component": "OpenIDEA",
+   "date": "2026-12-13",
+   "domain_tags": [
+    "coding-agent",
+    "agent",
+    "tool-attack"
+   ],
+   "id": "CVE-2026-151061",
+   "note": "CVSS 7.8. Plugins with .lsp.json / lsp.json / manifest lspServers launch attacker-chosen commands when the agent reads or edits mapped files. Fix 0.1.58. Consent-prompt bypass, not a sandbox / workspace / origin / tenancy boundary, so not tagged agent-escape (shape resembles P2).",
+   "severity": "High",
+   "source_name": "GHSA",
+   "technique": "not-disclosed",
+   "title": "OpenIDEA 0.1.57: Agent Plugins hub plugins run commands via LSP server definitions without the executable-capability approval prompt",
+   "url": "https://github.com/advisories/GHSA-jpmf-7mv8-3wg7"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "MCP",
+   "component": "mcp-memory-service",
+   "date": "2026-12-14",
+   "domain_tags": [
+    "mcp-server",
+    "mcp",
+    "tool-attack"
+   ],
+   "id": "CVE-2026-151186",
+   "note": "CVSS 7.1. memory_store with auto_extract=true inserts into the default store or supersedes existing memories (memory poisoning across stores). Fix 12.11.0.",
+   "severity": "High",
+   "source_name": "GHSA",
+   "technique": "not-disclosed",
+   "title": "mcp-memory-service 12.4.0 to < 12.11.0: store-scoped write clients modify memories in ungranted stores via auto_extract",
+   "url": "https://github.com/advisories/GHSA-2p6f-ff63-8r94"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "MCP",
+   "component": "MCPHub",
+   "date": "2026-12-14",
+   "domain_tags": [
+    "mcp-server",
+    "mcp"
+   ],
+   "id": "CVE-2026-150769",
+   "note": "CVSS 7.3 (GHSA medium); escalated to High by the missing-auth-on-MCP-transport pattern. Public exploit. Fix 1.3.2.",
+   "severity": "High",
+   "source_name": "GHSA",
+   "technique": "not-disclosed",
+   "title": "samanhappy MCPHub <= 1.3.1: improper authentication in Better Auth SSO session resolution",
+   "url": "https://github.com/advisories/GHSA-mv2m-38vx-f45r"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "MCP",
+   "component": "mcp-tinybird",
+   "date": "2026-12-13",
+   "domain_tags": [
+    "mcp-server",
+    "mcp"
+   ],
+   "id": "CVE-2026-150741",
+   "note": "CVSS 7.3 (GHSA medium); High by the missing-auth pattern. Publicly disclosed; product no longer supported, so no fix.",
+   "severity": "High",
+   "source_name": "GHSA",
+   "technique": "not-disclosed",
+   "title": "tinybirdco mcp-tinybird 1.0.0 to 1.0.3: SSE transport has no authentication",
+   "url": "https://github.com/advisories/GHSA-rq64-wpxx-749p"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "MCP",
+   "component": "Kong MCP Server",
+   "date": "2026-12-09",
+   "domain_tags": [
+    "mcp-server",
+    "mcp",
+    "coding-agent",
+    "tool-attack"
+   ],
+   "id": "CVE-2026-13341",
+   "note": "LATE FOLD (disclosed 12-09, missed by the 12-09 to 12-11 runs). Unauthenticated attacker text flows from Kong analytics to the coding agent, which is induced to embed secrets in a markdown image link. Finder: Noma Security / Noma Labs (no AI tool credited). Not seen in the wild; about 74,000 exposed deployments per Noma (Shodan) [verify]. Fixed in 1.0.0 (May 2026); server since archived. Noma prim",
+   "severity": "High",
+   "source_name": "Noma Labs via Mallory / Infosecurity",
+   "technique": "research",
+   "title": "Kong Konnect MCP Server < 1.0.0: prompt injection through analytics fields (e.g. User-Agent) leaks gateway secrets into Cursor / Claude Code / Windsurf",
+   "url": "https://mallory.ai/stories/01a25b90-0ab9-730e-a486-8446f245eb9c"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent ecosystem",
+   "component": "fastapi-langgraph template",
+   "date": "2026-12-14",
+   "domain_tags": [
+    "agent-framework",
+    "agent"
+   ],
+   "id": "CVE-2026-150812",
+   "note": "CVSS 7.3, GHSA medium. Template repo, rolling release, public exploit.",
+   "severity": "Medium",
+   "source_name": "GHSA",
+   "technique": "not-disclosed",
+   "title": "fastapi-langgraph-agent-production-ready-template: hard-coded JWT key in docker-compose.yml",
+   "url": "https://github.com/advisories/GHSA-4rp6-vqjg-j553"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "AI infra",
+   "component": "Chrome",
+   "date": "2026-12-14",
+   "domain_tags": [
+    "gpu"
+   ],
+   "id": "GHSA-chrome-gpu-159",
+   "note": "CVSS 6.1. Browser GPU process; no agent angle.",
+   "severity": "Medium",
+   "source_name": "GHSA",
+   "technique": "not-disclosed",
+   "title": "Google Chrome < 159.0.8154.58: uninitialized resource in GPU",
+   "url": "https://github.com/advisories"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "AI infra",
+   "component": "ASP.NET",
+   "date": "2026-12-11",
+   "domain_tags": [
+    "cloud-infra"
+   ],
+   "id": "CVE-2026-142748",
+   "note": "Out of project scope; logged because it is actively exploited with cloud pivots in ~15 minutes per Wiz. Same day: Wiz Supply Chain Gateway (blocks malicious npm / PyPI installs by coding agents) and GitGuardian MCP Server post, both product posts.",
+   "severity": "Low",
+   "source_name": "Wiz",
+   "technique": "research",
+   "title": "Wiz: NemesIIS ASP.NET pre-auth RCE exploited in the wild (context only, not AI / MCP)",
+   "url": "https://www.wiz.io/blog/blocking-active-nemesiis-exploitation-with-the-wiz-sensor"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Model / multimodal",
+   "component": "policy",
+   "date": "2026-12-14",
+   "domain_tags": [
+    "ml-sec"
+   ],
+   "id": "Anthropic-2026-12-14-untitled",
+   "note": "Unresolved; carried over. The 'December 11' heading reported on 12-11 was not on the page this run.",
+   "severity": "Low",
+   "source_name": "Anthropic",
+   "technique": "research",
+   "title": "anthropic.com/news shows an 'Announcements' entry dated Dec 14, 2026 with no title in the fetched copy",
+   "url": "https://www.anthropic.com/news"
   }
  ],
- "last_updated": "2026-12-11 12:45 UTC",
+ "last_updated": "2026-12-14 14:45 UTC",
  "week_end": "2026-12-15",
  "week_start": "2026-12-08"
 }
