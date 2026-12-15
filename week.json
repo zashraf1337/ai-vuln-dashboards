@@ -24,9 +24,14 @@
    "date": "2026-12-14 1445",
    "drive_url": "https://docs.google.com/document/d/1mp-8lRBL39xvK97AxlR6TOtoF5YOePrDEegIunUivxA/edit",
    "title": "Letta default DB superuser (9.8); Incus host-root cluster"
+  },
+  {
+   "date": "2026-12-15 0834",
+   "drive_url": "https://docs.google.com/document/d/1JVja1pkC0wEZOv0rV9c90tBV9p_P8TL2q-vpfoo8zhM/edit",
+   "title": "BaaRai ARTEX ~24-CVE cluster; Google MCP Toolbox missing auth"
   }
  ],
- "cache_age_hours": 82.5,
+ "cache_age_hours": 104,
  "categories": [
   "MCP",
   "Agent core",
@@ -77,10 +82,18 @@
    "note": "Catch-up 12-11 to 12-14, live GHSA only (feed cache frozen 82h, populator down; NVD + RSS not covered). Letta default DB superuser 9.8; Incus 8-advisory host-root cluster; 5 MCP-server auth/traversal bugs; anthropic-utils / claude-utils PyPI infostealers; Kong MCP late fold",
    "others": 4,
    "status": "critical"
+  },
+  {
+   "criticals": 2,
+   "date": "2026-12-15",
+   "highs": 4,
+   "note": "BaaRai ARTEX ~24-CVE cluster (7 at 9.8; PI->shell); Google MCP Toolbox missing auth 9.5; CountBot loopback MCP exec; 3 MCP/Claude malware pkgs. Cache frozen 4.4d, live GHSA only, NVD+RSS uncovered",
+   "others": 3,
+   "status": "critical"
   }
  ],
  "generated_from": "week.html",
- "item_count": 113,
+ "item_count": 118,
  "items": [
   {
    "ai_discovered": false,
@@ -2172,9 +2185,109 @@
    "technique": "research",
    "title": "anthropic.com/news shows an 'Announcements' entry dated Dec 14, 2026 with no title in the fetched copy",
    "url": "https://www.anthropic.com/news"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent ecosystem",
+   "component": "BaaRai ARTEX",
+   "date": "2026-12-15",
+   "domain_tags": [
+    "agent-framework",
+    "agent",
+    "tool-attack",
+    "coding-agent",
+    "ai-attacker",
+    "agent-escape:P2"
+   ],
+   "id": "ARTEX-cluster-2026-12-15",
+   "note": "CVE-2026-151883..151928; AI pentest agent abused by threat actors (TrendAI 12-10); earlier 0.7.0 cluster by Endor Labs' Kennedy; fixed 0.7.1/0.7.2",
+   "severity": "Critical",
+   "source_name": "GitHub Security Advisories",
+   "technique": "not-disclosed",
+   "title": "BaaRai ARTEX 0.7.1/0.7.2: ~24 advisories (7 at CVSS 9.8; PI via WebFetch -> shell, TOCTOU symlink writes, secret exfil via redirects)",
+   "url": "https://github.com/advisories/GHSA-x8pr-m63j-63q3"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "MCP",
+   "component": "genai-toolbox",
+   "date": "2026-12-15",
+   "domain_tags": [
+    "mcp-server",
+    "mcp",
+    "tool-attack",
+    "cloud-infra"
+   ],
+   "id": "CVE-2026-115487",
+   "note": "CVSS 4.0 9.5, CWE-306, published 2026-12-14; no credits",
+   "severity": "Critical",
+   "source_name": "GitHub Security Advisories",
+   "technique": "not-disclosed",
+   "title": "Google MCP Toolbox (genai-toolbox) 0.26.0-1.14.0 missing auth: unauthenticated privileged tool execution when UseClientOAuth disabled",
+   "url": "https://github.com/advisories/GHSA-9fp9-43mj-jp2w"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent ecosystem",
+   "component": "CountBot",
+   "date": "2026-12-15",
+   "domain_tags": [
+    "agent",
+    "mcp",
+    "tool-attack",
+    "agent-escape:P3"
+   ],
+   "id": "CVE-2026-151902",
+   "note": "CVSS 7.5",
+   "severity": "High",
+   "source_name": "GitHub Security Advisories",
+   "technique": "not-disclosed",
+   "title": "CountBot <=1.1.0 loopback-trust auth bypass -> DNS-rebound stdio MCP config exec",
+   "url": "https://github.com/advisories/GHSA-r9qw-2hmq-c8xg"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Skills / plugins",
+   "component": "npm/PyPI",
+   "date": "2026-12-15",
+   "domain_tags": [
+    "mcp",
+    "coding-agent",
+    "tool-attack"
+   ],
+   "id": "GHSA-malware-mcp-2026-12-15",
+   "note": "Aggregate; name-squat style, not hijacked official packages",
+   "severity": "High",
+   "source_name": "GitHub Security Advisories",
+   "technique": "not-disclosed",
+   "title": "Malicious packages netvein-mcp, gate-local-mcp, claude-code-privacy-guard (malware, not a vuln)",
+   "url": "https://github.com/advisories/GHSA-6wpm-6984-5wqg"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent ecosystem",
+   "component": "ARTEX",
+   "date": "2026-12-15",
+   "domain_tags": [
+    "ai-attacker",
+    "agent",
+    "vr-harness"
+   ],
+   "id": "Trend-ARTEX-2026-12-10",
+   "note": "activity 11-16..27; ~136k emails; Dark Forest read from listing only",
+   "severity": "Medium",
+   "source_name": "TrendAI",
+   "technique": "research",
+   "title": "TrendAI ARTEX report: AI pentest tool abused vs Japanese companies; variants POJUN, HYSEC ARTEX; Dark Forest maps nine agentic offensive frameworks",
+   "url": "https://www.trendaisecurity.com/en-gb/resources-insights/research/tracking-artex-targeting-japan"
   }
  ],
- "last_updated": "2026-12-14 14:45 UTC",
+ "last_updated": "2026-12-15 12:45 UTC",
  "week_end": "2026-12-15",
  "week_start": "2026-12-08"
 }
