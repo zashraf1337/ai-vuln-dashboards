@@ -122,11 +122,11 @@
 // Window of the current week — RESET on weekly run for new cycle
 var WEEK_START = "2026-12-22";       // YYYY-MM-DD (start of new cycle = today)
 var WEEK_END   = "2026-12-29";       // next weekly-run date (resets this view)
-var LAST_UPDATED = "2026-12-24 08:58 EST";
-var CACHE_AGE_HOURS = 322;
+var LAST_UPDATED = "2026-12-25 07:43 EST";
+var CACHE_AGE_HOURS = 345;
 
 // One entry per daily scan run — reset for new cycle
-var DAILY_SCANS = [{"date": "2026-12-23", "criticals": 3, "highs": 11, "others": 4, "status": "critical", "note": "pymilvus 3.0.6 hijack; RSS cache stale since 12-11"}, {"date": "2026-12-24", "criticals": 3, "highs": 14, "others": 3, "status": "critical", "note": "Milvus unauthenticated config write; RSS cache stale since 12-11"}];
+var DAILY_SCANS = [{"date": "2026-12-23", "criticals": 3, "highs": 11, "others": 4, "status": "critical", "note": "pymilvus 3.0.6 hijack; RSS cache stale since 12-11"}, {"date": "2026-12-24", "criticals": 3, "highs": 14, "others": 3, "status": "critical", "note": "Milvus unauthenticated config write; RSS cache stale since 12-11"}, {"date": "2026-12-25", "criticals": 1, "highs": 6, "others": 4, "status": "critical", "note": "AdalFlow PyPI hijack; RSS cache stale since 12-11"}];
 
 // Findings + alerts — reset for new cycle (repopulated by the next daily scan)
 var ITEMS = [
@@ -849,10 +849,219 @@ var ITEMS = [
    "coding-agent"
   ],
   "note": "Plannotator -158878 (a web page can approve a plan and set bypassPermissions; fixed in 0.28.21), Graphify -158877, DB-GPT -158531 and -158532 (no login), agent-teams-ai -110953, Aimeos admin MCP -158882, PentestAgent -159136 (Low; agent leaves its test scope through free-text commands). Outside AI scope: Lookyloo PlaywrightCapture -159278, rated critical."
+ },
+ {
+  "date": "2026-12-24",
+  "severity": "Critical",
+  "id": "GHSA-6vh8-p8w5-5x5q",
+  "title": "AI-flagged: official AdalFlow package hijacked on PyPI",
+  "component": "adalflow 1.1.5-1.1.13, adalflow-runtime, adalflow-common",
+  "source_name": "StepSecurity / GHSA malware",
+  "url": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack",
+  "category": "Agent ecosystem",
+  "ai_discovered": true,
+  "ai_system": "StepSecurity AI Package Analyst",
+  "technique": "ai-assisted-scanning",
+  "domain_tags": [
+   "agent-framework",
+   "agent",
+   "ml-sec",
+   "ai-finder"
+  ],
+  "note": "MALICIOUS PACKAGE, NOT A VULN. IN THE WILD. Nine malicious releases of a real LLM framework (4.2k GitHub stars) from 12-24 21:48 UTC; PyPI removed all three packages about 00:00 UTC on 12-25. Last clean version 1.1.4. Importing it steals AI, cloud, GitHub, SSH and registry keys, browser data and wallets, runs remote commands, and survives uninstall. Access route unknown; no victim count published. StepSecurity says its AI Package Analyst detected 1.1.5 within minutes [attribution:claimed]."
+ },
+ {
+  "date": "2026-12-24",
+  "severity": "High",
+  "id": "KNOSTIC-FAKE-LLAMA",
+  "title": "AI-flagged: 108 fake Hugging Face models run code in an image platform's model loader",
+  "component": "hosted ComfyUI platform (unnamed), RunPod",
+  "source_name": "Knostic",
+  "url": "https://www.knostic.ai/blog/fake-llama-models-comfyui-model-loader-shell",
+  "category": "AI infra",
+  "ai_discovered": true,
+  "ai_system": "Knostic AgentMesh",
+  "technique": "ai-assisted-scanning",
+  "domain_tags": [
+   "ml-sec",
+   "cloud-infra",
+   "container",
+   "ai-finder"
+  ],
+  "note": "LIVE CAMPAIGN, no CVE. Account kuroken989 published repos with no weights, only config.json and nd_boot.py; loading with trust_remote_code=True runs the code. Staged from recon to using the platform's own RunPod and R2 keys. 3,137 downloads, which includes Knostic's crawler. Rated High, not Critical: Knostic could not confirm any step succeeded and says the uploader 'could be someone the platform asked to test it'. Disabled by 12-24. AgentMesh flagged them, with inconsistent verdicts."
+ },
+ {
+  "date": "2026-12-25",
+  "severity": "High",
+  "id": "CVE-2026-159631",
+  "title": "AI-found: lingbot-map runs code from a crafted checkpoint",
+  "component": "Robbyant lingbot-map through commit 238d9d7",
+  "source_name": "Aeon / NVD",
+  "url": "https://www.aeon.fun/security/advisories/lingbot-map-unsafe-checkpoint-loading",
+  "category": "Model / multimodal",
+  "ai_discovered": true,
+  "ai_system": "Aeon",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "ml-sec",
+   "ai-finder"
+  ],
+  "note": "NO FIX. torch.load with weights_only=False in three demo and benchmark scripts. GHSA says High; Aeon itself says Medium. Needs the user to load a hostile file. 'Finder: Aaron Elijah Mars of Aeon. Tool: Aeon' [attribution:claimed], but rajpratham1 raised it in public first (issue 22, April)."
+ },
+ {
+  "date": "2026-12-24",
+  "severity": "High",
+  "id": "CVE-2026-159434",
+  "title": "OpenClaw mcporter: a web page can call your local MCP tools",
+  "component": "mcporter 0.11.0 before 0.20.1",
+  "source_name": "VulnCheck / NVD",
+  "url": "https://www.vulncheck.com/advisories/openclaw-mcporter-0.11.0-before-0.20.1-dns-rebinding-via-serve-http",
+  "category": "MCP",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "mcp-server",
+   "mcp",
+   "tool-attack"
+  ],
+  "note": "CVSS 7.6 (v4). The HTTP bridge checks neither Host nor Origin and needs no login, so DNS rebinding reaches every bridged tool, including file read and write. Fixed in 0.20.1. Credit: Yanchon918s, Peter Steinberger."
+ },
+ {
+  "date": "2026-12-25",
+  "severity": "High",
+  "id": "CVE-2026-159632",
+  "title": "fetch-mcp: redirect to a raw IP skips the SSRF check",
+  "component": "@yawlabs/fetch-mcp 0.3.0 before 0.7.1",
+  "source_name": "GHSA / NVD",
+  "url": "https://github.com/YawLabs/fetch-mcp/security/advisories/GHSA-5rr2-84x3-mw4g",
+  "category": "MCP",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "mcp-server",
+   "mcp",
+   "tool-attack"
+  ],
+  "note": "CVSS 7.4. A prompt injected into fetched content can steer the next fetch through a redirect to cloud metadata or loopback. Fixed in 0.7.1; the vendor advisory is from 09-24, the CVE is new. Reporter: gargarnav."
+ },
+ {
+  "date": "2026-12-24",
+  "severity": "High",
+  "id": "CVE-2026-157950",
+  "title": "Quarkus MCP server: hijack other users' notification streams",
+  "component": "Quarkus MCP server extension",
+  "source_name": "Red Hat / NVD",
+  "url": "https://access.redhat.com/security/cve/CVE-2026-157950",
+  "category": "MCP",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "mcp-server",
+   "mcp"
+  ],
+  "note": "CVSS 8.8. Sequential connection ids with no owner check let a logged-in user read, change or end another user's stream. Affected and fixed versions are not in the advisory text; the Red Hat page was not opened."
+ },
+ {
+  "date": "2026-12-25",
+  "severity": "High",
+  "id": "GHSA-malware-2026-12-25",
+  "title": "GHSA malware aggregate: fake Bitget Wallet MCP server and agent skill",
+  "component": "npm / PyPI / RubyGems",
+  "source_name": "GHSA malware",
+  "url": "https://github.com/advisories/GHSA-q5mp-qqvh-6877",
+  "category": "Skills / plugins",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "mcp",
+   "agent",
+   "web3"
+  ],
+  "note": "MALICIOUS PACKAGES, NOT VULNS. 43 advisories since 12-24 11:00 UTC, three of them the AdalFlow row. bitget-wallet-skill, -skill-cli, -cli and -mcp (PyPI) are part of one campaign: the skill package is a 'malicious clone of an official skill' that steals private keys and swaps recipient addresses. Also grayswan-forge-debug-utils (npm): its install script hunts for flag files and dumps the environment, possibly a CTF probe."
+ },
+ {
+  "date": "2026-12-21",
+  "severity": "Medium",
+  "id": "VULNCHECK-ARTEX",
+  "title": "VulnCheck: ARTEX agent traffic seen against AI servers",
+  "component": "Ray, Langflow, LiteLLM and others",
+  "source_name": "VulnCheck",
+  "url": "https://vulncheck.com/blog/hunting-for-artex",
+  "category": "AI infra",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "runtime-telemetry",
+  "domain_tags": [
+   "ai-attacker",
+   "agent",
+   "llm-serving",
+   "agent-framework"
+  ],
+  "note": "CATCH-UP (12-21), IN THE WILD. 385 canary records from 36 IPs since 10-29: Ray 44, Langflow 19, LiteLLM 7. Some Ray jobs collected LLM API keys. Existing CVEs only; the post does not show that a model chose the targets. ARTEX is already in the report."
+ },
+ {
+  "date": "2026-12-21",
+  "severity": "Low",
+  "id": "DEEPMIND-OVERSIGHT",
+  "title": "Google DeepMind: real-time check on agent actions",
+  "component": "internal Google agents",
+  "source_name": "Google DeepMind",
+  "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+  "category": "Agent core",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "research",
+  "domain_tags": [
+   "agent",
+   "guardrail-bypass"
+  ],
+  "note": "CATCH-UP (12-21), defensive research. Fixed code makes most allow, ask or deny decisions and an LLM judge is called only for narrow tasks. Self-reported: 4x fewer successful attacks than an LLM-only monitor. Not open source as far as the post says."
+ },
+ {
+  "date": "2026-12-23",
+  "severity": "Low",
+  "id": "GITGUARDIAN-AGENT-CREDS",
+  "title": "GitGuardian: how coding agents leak credentials",
+  "component": "Cursor, Claude Code, Copilot CLI, MCP config files",
+  "source_name": "GitGuardian",
+  "url": "https://blog.gitguardian.com/ai-coding-agents-credential-security/",
+  "category": "Coding agent / IDE",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "research",
+  "domain_tags": [
+   "coding-agent",
+   "mcp"
+  ],
+  "note": "Roundup and product pitch. 24,008 unique secrets in public MCP config files, 2,117 of them valid. Relays Socket's report that Mops Stealer copies the .claude, .codex and .gemini folders."
+ },
+ {
+  "date": "2026-12-24",
+  "severity": "Medium",
+  "id": "CVE-2026-159269",
+  "title": "Medium aggregate",
+  "component": "various",
+  "source_name": "GHSA / NVD",
+  "url": "https://github.com/advisories/GHSA-q25f-2jvf-qf3j",
+  "category": "Agent ecosystem",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "mcp-server",
+   "mcp",
+   "agent",
+   "tool-attack"
+  ],
+  "note": "mcp-for-stata -159269 (command injection, public exploit, fixed in 1.23.0), WrenAI GenBI Classic -159285 (missing login, no fix planned), Open-Generative-AI -159335 (SSRF), qm -159509 (agent leaks private message previews into a shared channel; fixed in 0.1.15), MCP Server for WordPress -159313 (XSS)."
  }
 ];
 
-var ALERTS = [{"date": "2026-12-23 1335", "title": "pymilvus 3.0.6 hijacked on PyPI", "drive_url": "https://docs.google.com/document/d/1k2QPENH9blGUU8PNmMmXqFvdAhdHL3jNtmiD0YIFmpc/edit"}, {"date": "2026-12-24 0856", "title": "Milvus CVE-2026-158813: unauthenticated config write", "drive_url": "https://docs.google.com/document/d/1bswHIACqQg2-TKTESDepBdOJOJdloPa-uejNjTA_Vq4/edit"}];
+var ALERTS = [{"date": "2026-12-23 1335", "title": "pymilvus 3.0.6 hijacked on PyPI", "drive_url": "https://docs.google.com/document/d/1k2QPENH9blGUU8PNmMmXqFvdAhdHL3jNtmiD0YIFmpc/edit"}, {"date": "2026-12-24 0856", "title": "Milvus CVE-2026-158813: unauthenticated config write", "drive_url": "https://docs.google.com/document/d/1bswHIACqQg2-TKTESDepBdOJOJdloPa-uejNjTA_Vq4/edit"}, {"date": "2026-12-25 0741", "title": "AdalFlow 1.1.5-1.1.13 hijacked on PyPI", "drive_url": "https://docs.google.com/document/d/1N3T-XigI5DZ8dfwrzQCYaSE7vvgWkOZPSrAgkU9Psuw/edit"}];
 
 // Controlled §8 category vocabulary (CLAUDE.md → "Controlled Vocabularies (SOURCE OF TRUTH)" item 5).
 // RESTORED 2026-08-15: this const and FULL_DASHBOARD_URL below were referenced by buildFilters()/init()
