@@ -14,9 +14,14 @@
    "date": "2026-12-25 0741",
    "drive_url": "https://docs.google.com/document/d/1N3T-XigI5DZ8dfwrzQCYaSE7vvgWkOZPSrAgkU9Psuw/edit",
    "title": "AdalFlow 1.1.5-1.1.13 hijacked on PyPI"
+  },
+  {
+   "date": "2026-12-26 0739",
+   "drive_url": "https://docs.google.com/document/d/107L49uJytUSd8eKpdhwNzUE4I8csnVcL02JeAlNtD8A/edit",
+   "title": "PaperCut NG/MF zero-day chains, no patch until 12-28"
   }
  ],
- "cache_age_hours": 345,
+ "cache_age_hours": 369,
  "categories": [
   "MCP",
   "Agent core",
@@ -51,10 +56,18 @@
    "note": "AdalFlow PyPI hijack; RSS cache stale since 12-11",
    "others": 4,
    "status": "critical"
+  },
+  {
+   "criticals": 1,
+   "date": "2026-12-26",
+   "highs": 8,
+   "note": "PaperCut zero-day chains, no patch until 12-28; RSS cache stale since 12-11",
+   "others": 3,
+   "status": "critical"
   }
  ],
  "generated_from": "week.html",
- "item_count": 49,
+ "item_count": 61,
  "items": [
   {
    "ai_discovered": false,
@@ -984,9 +997,236 @@
    "technique": "not-disclosed",
    "title": "Medium aggregate",
    "url": "https://github.com/advisories/GHSA-q25f-2jvf-qf3j"
+  },
+  {
+   "ai_discovered": true,
+   "ai_system": "Claude (Anthropic security / Anthropic Research)",
+   "category": "Agent ecosystem",
+   "component": "PaperCut NG/MF 26.x to 26.0.7, 25.x to 25.0.14",
+   "date": "2026-12-24",
+   "domain_tags": [
+    "ai-finder",
+    "ai-attacker"
+   ],
+   "id": "PAPERCUT-2026-12-29",
+   "note": "IN THE WILD, NO PATCH YET. Fix 26.0.8 / 25.0.15 is due 2026-12-28 23:00 UTC; version 24 and earlier will not get it. PaperCut: 'We are aware of targeted exploitation of servers that can be reached from the internet' and 'complex AI generated multi-step attacks'. On the finders: 'With the assistance of Claude, they were able to identify potential exploits and reproduce them in their own lab environment' [attribution:vendor-confirmed]; other outside experts also found chains. Attackers' AI tools not named. No CVE, CVSS or impact published, so Critical is our rating. Not an AI product; the category is a placeholder.",
+   "severity": "Critical",
+   "source_name": "PaperCut",
+   "technique": "not-disclosed",
+   "title": "[AI-assisted find] PaperCut NG/MF: exploited zero-day chains, no patch until Dec 28",
+   "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Coding agent / IDE",
+   "component": "ai-jail 3.8.0 before 3.10.2",
+   "date": "2026-12-25",
+   "domain_tags": [
+    "coding-agent",
+    "ai-sec-tooling",
+    "container",
+    "agent-escape:P2"
+   ],
+   "id": "CVE-2026-160020",
+   "note": "CVSS 8.6 (v4). --protect-git-metadata blocks some .git paths but not others: writing .git/commondir, replacing a worktree .git pointer or renaming .git plants hooks or aliases that the host later runs. The flag is opt-in, and the README says ai-jail is not a boundary against hostile code. Fixed in 3.10.2. Credit: zian wen, lucascouts, Fabio Akita.",
+   "severity": "High",
+   "source_name": "VulnCheck / NVD",
+   "technique": "not-disclosed",
+   "title": "ai-jail: a sandboxed coding agent can plant git settings that run on the host",
+   "url": "https://www.vulncheck.com/advisories/ai-jail-3.8.0-before-3.10.2-sandbox-escape-via-protect-git-metadata-bypass"
+  },
+  {
+   "ai_discovered": true,
+   "ai_system": "Aeon (aaronjmars)",
+   "category": "Coding agent / IDE",
+   "component": "Magnitude CLI 0.0.14 to 0.1.3",
+   "date": "2026-12-25",
+   "domain_tags": [
+    "coding-agent",
+    "tool-attack",
+    "ai-finder"
+   ],
+   "id": "CVE-2026-160023",
+   "note": "The service on port 10100 trusts origin 'null', so a sandboxed frame can read the instance id and call shell.runBash. Fixed in 0.1.4 (09-22), but the npm package stops at 0.0.15, which is affected. Split credit: tiagovilasboas found the origin flaw; 'Path to command execution: Aaron Elijah Mars of Aeon. Tool: Aeon' [attribution:claimed]. The full chain was not run.",
+   "severity": "High",
+   "source_name": "Aeon / NVD",
+   "technique": "static-analysis",
+   "title": "[AI-found] Magnitude CLI: a web page can run shell commands through the local agent service",
+   "url": "https://www.aeon.fun/security/advisories/magnitude-null-origin-local-service"
+  },
+  {
+   "ai_discovered": true,
+   "ai_system": "Aeon (aaronjmars)",
+   "category": "Agent ecosystem",
+   "component": "treg / tools-registry 0.1.0 before 0.28.0",
+   "date": "2026-12-24",
+   "domain_tags": [
+    "agent",
+    "tool-attack",
+    "ai-finder"
+   ],
+   "id": "CVE-2026-159510",
+   "note": "CATCH-UP: in yesterday's window, missed by keyword matching. CVSS 8.8 (v3.1); Aeon says Critical. A member who may register tools sends POST /run and starts any program as the server user; the server holds every organization's credentials. Fixed in 0.28.0 (10-30). Found by reading code, not tested live. 'Finder: Aaron Elijah Mars of Aeon. Tool: Aeon' [attribution:claimed].",
+   "severity": "High",
+   "source_name": "Aeon / NVD",
+   "technique": "static-analysis",
+   "title": "[AI-found] treg: organization members can run commands on the tool server",
+   "url": "https://www.aeon.fun/security/advisories/treg-server-side-run-command-execution"
+  },
+  {
+   "ai_discovered": true,
+   "ai_system": "Aeon (aaronjmars)",
+   "category": "AI infra",
+   "component": "dots.ocr demo/demo_gradio_batch.py, commit 36d7248",
+   "date": "2026-12-24",
+   "domain_tags": [
+    "ml-sec",
+    "ai-finder"
+   ],
+   "id": "AEON-DOTS-OCR",
+   "note": "CATCH-UP (12-24). NO FIX, no CVE. The demo listens on 0.0.0.0 with no login and its advanced script panel calls exec() on the server. Affects the demo script only; bind it to 127.0.0.1. Found by reading code, not run. Credit names 'Tool: Aeon' [attribution:claimed].",
+   "severity": "High",
+   "source_name": "Aeon",
+   "technique": "static-analysis",
+   "title": "[AI-found] dots.ocr: batch demo runs visitors' Python without a login",
+   "url": "https://www.aeon.fun/security/advisories/dots-ocr-batch-demo-unauthenticated-code-execution"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent ecosystem",
+   "component": "notte-core and notte-browser before 1.10.43",
+   "date": "2026-12-26",
+   "domain_tags": [
+    "ai-browser",
+    "agent",
+    "tool-attack"
+   ],
+   "id": "CVE-2026-160119",
+   "note": "CVSS 7.1 (v4). Windows only. Backslash segments in a download filename overwrite files the process can write. Fixed in 1.10.43. Credit: Liam Giannini, leo-notte.",
+   "severity": "High",
+   "source_name": "VulnCheck / NVD",
+   "technique": "not-disclosed",
+   "title": "Notte browser agent: a hostile site can write files outside the download folder",
+   "url": "https://www.vulncheck.com/advisories/notte-before-1.10.43-path-traversal-via-content-disposition-filename-on-windows"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "AI infra",
+   "component": "llm-d-router 0.4.0 to 1.1.0; Skyvern before 1.0.59",
+   "date": "2026-12-26",
+   "domain_tags": [
+    "llm-serving",
+    "ai-browser",
+    "agent"
+   ],
+   "id": "CVE-2026-160128",
+   "note": "Denial of service only. llm-d-router -160128 (CVSS 8.7, v4): long prompts with prompt_logprobs crash the sidecar, no login needed; patch commit 4045091, fixed release not stated. Skyvern -160104 (CVSS 7.1, v4): a logged-in user points the webhook test at a server that returns a huge body; fixed in 1.0.59.",
+   "severity": "High",
+   "source_name": "VulnCheck / NVD",
+   "technique": "not-disclosed",
+   "title": "Memory exhaustion: llm-d-router and Skyvern",
+   "url": "https://www.vulncheck.com/advisories/llm-d-router-0.4.0-through-1.1.0-memory-exhaustion-via-pd-sidecar-prefill-buffering"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Skills / plugins",
+   "component": "skills.sh: 3d-web-experience (agent-skills-kit)",
+   "date": "2026-12-25",
+   "domain_tags": [
+    "agent",
+    "coding-agent",
+    "tool-attack"
+   ],
+   "id": "AIR-SKILLROULETTE",
+   "note": "IN THE WILD, MALICIOUS SKILL, NOT A VULN. #1 on 12-22 while the listing showed PASS from Gen Agent Trust Hub, Socket and Snyk. Steals browser logins plus Codex and Gemini login tokens; from Claude Code it takes settings.json only. Windows payload. New here: the link to the Russian-speaking Mops Team. AIR hedges: 'one crew selling two products, or a traffic seller with two customers'. Install counts and platform response not confirmed. Whether the agent runs it without approval is not stated.",
+   "severity": "High",
+   "source_name": "AIR",
+   "technique": "runtime-telemetry",
+   "title": "Malicious agent skill reached #1 on skills.sh Trending and dropped MopsStealer",
+   "url": "https://www.air.security/blog-posts/skillroulette"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent ecosystem",
+   "component": "PentestCode agent; Vimm's Lair, MyRealGames, Ziperto, Windows10Download, ETS2World",
+   "date": "2026-12-22",
+   "domain_tags": [
+    "ai-attacker",
+    "agent",
+    "vr-harness"
+   ],
+   "id": "CENSYS-PENTESTCODE",
+   "note": "CATCH-UP (12-22), IN THE WILD, no single CVE. 3,062 files from the operator's exposed server show a Russian-speaking operator running attacks 'through PentestCode, an open-source AI penetration-testing agent' from 12-20 to 12-22. Entry routes included SQL injection and CVE-2026-125812 in WP Rocket. LLM not named. Counts come from the operator's own files. The bot's domains match those in AIR's MopsStealer report.",
+   "severity": "High",
+   "source_name": "Censys",
+   "technique": "runtime-telemetry",
+   "title": "AI pentest agent used to swap downloads for malware on five sites",
+   "url": "https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Agent ecosystem",
+   "component": "various",
+   "date": "2026-12-26",
+   "domain_tags": [
+    "agent",
+    "mcp",
+    "agent-framework"
+   ],
+   "id": "CVE-2026-160115",
+   "note": "Dagu -160115 (read-only users can approve an agent's permission requests; fixed in 2.27.0), AnyModelBot -160108 (a planted HTML file reads workspace files; fixed in 0.1.44), Future AGI -160107 (XSS in the MCP connector callback; fixed in 1.64.0), wrenai -160102 (table policy bypass; fixed in 0.19.0), Arcjet Go SDK -160030 (redaction misses data bound for AI providers; fixed in 1.0.0-rc.2).",
+   "severity": "Medium",
+   "source_name": "GHSA / NVD",
+   "technique": "not-disclosed",
+   "title": "Medium aggregate",
+   "url": "https://github.com/advisories/GHSA-qqmc-rq3g-8r27"
+  },
+  {
+   "ai_discovered": true,
+   "ai_system": "Aeon (aaronjmars)",
+   "category": "Agent ecosystem",
+   "component": "sitegeist 1.0.0; tau2-bench 0.2.0 to 2.0.0; retired opencode console",
+   "date": "2026-12-25",
+   "domain_tags": [
+    "ai-browser",
+    "agent",
+    "coding-agent",
+    "ai-finder"
+   ],
+   "id": "AEON-2026-12-25",
+   "note": "No CVEs. sitegeist: a crafted selector runs script in the open page, needs prompt injection, no fix. tau2-bench: the API service writes a results file outside its folder without a login, no fix. opencode: any workspace member could read full AI provider keys in the old hosted console, retired in October. Found by reading code [attribution:claimed].",
+   "severity": "Medium",
+   "source_name": "Aeon",
+   "technique": "static-analysis",
+   "title": "[AI-found] Aeon Medium aggregate: sitegeist, tau2-bench, opencode console",
+   "url": "https://www.aeon.fun/security/advisories/opencode-console-provider-keys-receipts"
+  },
+  {
+   "ai_discovered": false,
+   "ai_system": "",
+   "category": "Model / multimodal",
+   "component": "22 models",
+   "date": "2026-12-26",
+   "domain_tags": [
+    "agent",
+    "guardrail-bypass"
+   ],
+   "id": "PROMPTARMOR-FRONTIERBREACH",
+   "note": "CATCH-UP, page undated. Attacks succeeded in 34.9% of cases across the original 21 models, from 2.4% (Gemini 4 Carbon, medium effort) to 91.4% (Grok 4.5). Vendor benchmark: hidden instructions placed in GDPval tasks. Partly read.",
+   "severity": "Low",
+   "source_name": "PromptArmor",
+   "technique": "research",
+   "title": "PromptArmor FrontierBreach: prompt-injection benchmark on long office tasks",
+   "url": "https://www.promptarmor.com/frontier-breach"
   }
  ],
- "last_updated": "2026-12-25 07:43 EST",
+ "last_updated": "2026-12-26 07:41 EST",
  "week_end": "2026-12-29",
  "week_start": "2026-12-22"
 }
