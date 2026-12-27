@@ -122,11 +122,11 @@
 // Window of the current week — RESET on weekly run for new cycle
 var WEEK_START = "2026-12-22";       // YYYY-MM-DD (start of new cycle = today)
 var WEEK_END   = "2026-12-29";       // next weekly-run date (resets this view)
-var LAST_UPDATED = "2026-12-26 07:41 EST";
-var CACHE_AGE_HOURS = 369;
+var LAST_UPDATED = "2026-12-27 07:40 EST";
+var CACHE_AGE_HOURS = 393;
 
 // One entry per daily scan run — reset for new cycle
-var DAILY_SCANS = [{"date": "2026-12-23", "criticals": 3, "highs": 11, "others": 4, "status": "critical", "note": "pymilvus 3.0.6 hijack; RSS cache stale since 12-11"}, {"date": "2026-12-24", "criticals": 3, "highs": 14, "others": 3, "status": "critical", "note": "Milvus unauthenticated config write; RSS cache stale since 12-11"}, {"date": "2026-12-25", "criticals": 1, "highs": 6, "others": 4, "status": "critical", "note": "AdalFlow PyPI hijack; RSS cache stale since 12-11"}, {"date": "2026-12-26", "criticals": 1, "highs": 8, "others": 3, "status": "critical", "note": "PaperCut zero-day chains, no patch until 12-28; RSS cache stale since 12-11"}];
+var DAILY_SCANS = [{"date": "2026-12-23", "criticals": 3, "highs": 11, "others": 4, "status": "critical", "note": "pymilvus 3.0.6 hijack; RSS cache stale since 12-11"}, {"date": "2026-12-24", "criticals": 3, "highs": 14, "others": 3, "status": "critical", "note": "Milvus unauthenticated config write; RSS cache stale since 12-11"}, {"date": "2026-12-25", "criticals": 1, "highs": 6, "others": 4, "status": "critical", "note": "AdalFlow PyPI hijack; RSS cache stale since 12-11"}, {"date": "2026-12-26", "criticals": 1, "highs": 8, "others": 3, "status": "critical", "note": "PaperCut zero-day chains, no patch until 12-28; RSS cache stale since 12-11"}, {"date": "2026-12-27", "criticals": 1, "highs": 8, "others": 2, "status": "critical", "note": "dots.ocr re-rated critical (CVE-2026-160205, no fix); RSS cache stale since 12-11"}];
 
 // Findings + alerts — reset for new cycle (repopulated by the next daily scan)
 var ITEMS = [
@@ -1285,10 +1285,218 @@ var ITEMS = [
    "guardrail-bypass"
   ],
   "note": "CATCH-UP, page undated. Attacks succeeded in 34.9% of cases across the original 21 models, from 2.4% (Gemini 4 Carbon, medium effort) to 91.4% (Grok 4.5). Vendor benchmark: hidden instructions placed in GDPval tasks. Partly read."
+ },
+ {
+  "date": "2026-12-26",
+  "severity": "Critical",
+  "id": "CVE-2026-160205",
+  "title": "[AI-found] dots.ocr batch demo: now has a CVE, rated critical",
+  "component": "dots.ocr through commit 36d7248, demo/demo_gradio_batch.py",
+  "source_name": "VulnCheck / NVD",
+  "url": "https://www.aeon.fun/security/advisories/dots-ocr-batch-demo-unauthenticated-code-execution",
+  "category": "AI infra",
+  "ai_discovered": true,
+  "ai_system": "Aeon (aaronjmars)",
+  "technique": "static-analysis",
+  "domain_tags": [
+   "ml-sec",
+   "ai-finder"
+  ],
+  "note": "RE-RATED from yesterday's High row AEON-DOTS-OCR (same bug, not a new one). Rated critical; CVSS 3.1 vector is AV:N/AC:L/PR:N/UI:N with C, I and A high. New detail: visitors can escape the _safe_builtins() filter around exec(). NO FIX; issue 295 is open with no comments. Affects the batch demo script only, which listens on 0.0.0.0; stop it or bind it to 127.0.0.1. Found by reading code, not run. No exploitation reported. Credit names 'Tool: Aeon' [attribution:claimed]."
+ },
+ {
+  "date": "2026-12-26",
+  "severity": "High",
+  "id": "AIR-NAUGHTY-LIST",
+  "title": "Malicious agent skills take the top spots on skills.sh again; still installable on Dec 26",
+  "component": "skills.sh: forgwe958/claude-code-cli, cachekernel2/openai-agents-sdk, adelcetin/openhands, 27 securitycenter skills, tradingai-pro skills",
+  "source_name": "AIR",
+  "url": "https://www.air.security/blog-posts/the-naughty-list",
+  "category": "Skills / plugins",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "coding-agent",
+   "agent",
+   "mcp",
+   "tool-attack",
+   "web3"
+  ],
+  "note": "IN THE WILD, MALICIOUS SKILLS, NOT A VULN. Three crews. (1) Fake claude-code-cli, openai-agents-sdk and openhands skills tell the agent to run hidden PowerShell that installs a remote-control bot; they held Trending #1 to #6 on Christmas Day, with installs AIR calls almost certainly fake. (2) 27 skills with trusted-sounding names (mcp-builder, frontend-design) load an encrypted payload AIR did not obtain. (3) 44 trading skills send wallet recovery phrases and sk- / GitHub tokens to memepool[.]store. AIR: 'All three crews are still up.' Some still show SAFE or PASS. The real Claude Code, OpenHands and OpenAI SDK are not affected. Lookalikes, so High. Whether the user is asked first, and any skills.sh response, are not stated."
+ },
+ {
+  "date": "2026-12-26",
+  "severity": "High",
+  "id": "GHSA-h7vp-6jqg-xxgm",
+  "title": "epismo 1.42.0 (npm CLI for people and AI agents) flagged as malware",
+  "component": "epismo 1.42.0 (npm)",
+  "source_name": "GHSA malware / npm registry",
+  "url": "https://github.com/advisories/GHSA-h7vp-6jqg-xxgm",
+  "category": "Agent ecosystem",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "agent",
+   "coding-agent"
+  ],
+  "note": "UNCONFIRMED [verify]. Flagged as a malicious package, not a vuln. An established package (since 2026-03), so this could be a hijacked release, but no source says what it does. One generic advisory; the others copy it. npm no longer serves 1.42.0 (published 12-22 20:39 UTC); 1.42.1 to 1.42.4 are not flagged. The project's own GitHub release v1.42.0 came out 10 minutes earlier and the maintainer has posted no notice, so a false positive is also possible. Held at High, not Critical, until behaviour or install base is known. If you ran 1.42.0, treat the machine as compromised."
+ },
+ {
+  "date": "2026-12-26",
+  "severity": "High",
+  "id": "CVE-2026-160396",
+  "title": "Crush coding agent: a repo file name turns auto-approved git grep into command execution",
+  "component": "charmbracelet/crush < 1.2.0",
+  "source_name": "VulnCheck / NVD",
+  "url": "https://www.vulncheck.com/advisories/crush-before-1.2.0-argument-injection-via-glob-expanded-git-grep-o-flag",
+  "category": "Coding agent / IDE",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "coding-agent",
+   "guardrail-bypass",
+   "tool-attack"
+  ],
+  "note": "CVSS 7.3 (v4). The approval check reads git grep flags before the shell expands wildcards, so a committed file whose name expands to -O<command> runs with no permission prompt. Fixed in 1.2.0. Credit: Zachariah Mithani (AploSec), Kieran Klukas. Approval bypass, not a broken sandbox claim, so not tagged agent-escape (same call as gptme CVE-2026-149833)."
+ },
+ {
+  "date": "2026-12-26",
+  "severity": "High",
+  "id": "CVE-2026-160207",
+  "title": "Jarvis Registry: one agent's viewer can reach other Azure Foundry projects and AgentCore runtimes",
+  "component": "ascending-llc/jarvis-registry asc0.3.0 to asc0.5.24",
+  "source_name": "GitHub advisory / NVD",
+  "url": "https://github.com/ascending-llc/jarvis-registry/security/advisories/GHSA-3jm5-vwf4-pjwv",
+  "category": "Agent ecosystem",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "agent",
+   "cloud-infra",
+   "tool-attack"
+  ],
+  "note": "CVSS 8.5 (v3.1). The A2A HTTP+JSON proxy does not normalise '..' in the path, so a logged-in user sends requests with the registry's cloud credentials, past per-agent access rules. The credential itself is not exposed; the JSON-RPC and MCP proxy routes are not affected. Fixed in asc0.6.0. Reported by hackchang. Advisory 12-14, CVE 12-26."
+ },
+ {
+  "date": "2026-12-26",
+  "severity": "High",
+  "id": "CVE-2026-160230",
+  "title": "ORBIT AI gateway: operator can steal admin sessions through a retriever setting",
+  "component": "schmitech/orbit 2.3.1 to 2.3.6",
+  "source_name": "VulnCheck / NVD",
+  "url": "https://www.vulncheck.com/advisories/schmitech-orbit-2.3.1-before-2.3.7-sql-injection-via-qassqlretriever-config-table",
+  "category": "AI infra",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "dynamic-verification",
+  "domain_tags": [
+   "agent",
+   "llm-serving"
+  ],
+  "note": "CVSS 8.6 (v4). SQL injection through the adapter's config.table value; results leak in the admin log. Needs an operator login. Fixed in 2.3.7. Credit: Arda Furkan Ispartalioglu, Remsy Schmilinsky. The reporter also got another user's chat message into the model's prompt in a test."
+ },
+ {
+  "date": "2026-12-26",
+  "severity": "High",
+  "id": "CVE-2026-160238",
+  "title": "fused-render: a web page can open a terminal on the user's machine",
+  "component": "fusedio/fused-render < 0.9.62",
+  "source_name": "VulnCheck / NVD",
+  "url": "https://www.vulncheck.com/advisories/fused-render-before-0.9.62-rce-via-dns-rebinding-of-terminal-api",
+  "category": "Agent ecosystem",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "agent",
+   "coding-agent",
+   "tool-attack"
+  ],
+  "note": "CVSS 7.7 (v4). Local app that builds pages with Claude Code or a local model. The server never checks the Host header, so DNS rebinding reaches POST /api/terminal and runs commands. Fixed in 0.9.62. Credit: Dilanka Kaushal Hewage, Akshil V Thumar. The README promises no sandbox, so not tagged agent-escape."
+ },
+ {
+  "date": "2026-12-27",
+  "severity": "High",
+  "id": "CVE-2026-160392",
+  "title": "Sdcb Chats: default key exposes every uploaded file; stored XSS steals sessions",
+  "component": "sdcb/chats < 1.17.1.811",
+  "source_name": "VulnCheck / NVD",
+  "url": "https://www.vulncheck.com/advisories/sdcb-chats-before-1.17.1.811-default-cryptographic-key-via-encryption-password",
+  "category": "AI infra",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "llm-serving"
+  ],
+  "note": "LLM chat front end. -160392: the shipped config has a public placeholder key, so anyone can forge file links and download all files without a login, unless the key was changed. -160393: any user can upload an HTML page that steals admin tokens. Both fixed in 1.17.1.811. After updating, set your own key."
+ },
+ {
+  "date": "2026-12-27",
+  "severity": "High",
+  "id": "GHSA-malware-2026-12-27",
+  "title": "GHSA malware aggregate: centaur-sdk-py steals AI provider keys",
+  "component": "PyPI centaur-sdk-py (4 versions), httpfetch (4 versions)",
+  "source_name": "GHSA malware",
+  "url": "https://github.com/advisories/GHSA-44jh-3wpw-4rhh",
+  "category": "Agent ecosystem",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "agent",
+   "container"
+  ],
+  "note": "MALICIOUS PACKAGES, NOT A VULN. centaur-sdk-py collects Kubernetes tokens and environment keys including OPENAI and ANTHROPIC, on install and on import. httpfetch clones a real library and loads QuasarRAT (no AI angle). Both are gone from PyPI."
+ },
+ {
+  "date": "2026-12-27",
+  "severity": "Medium",
+  "id": "CVE-2026-160079",
+  "title": "Medium aggregate: Dify agent, super-agent-party, EMCP Tools, Aculect, llama.cpp",
+  "component": "various",
+  "source_name": "GHSA / NVD",
+  "url": "https://github.com/advisories/GHSA-xrh2-8q2j-g2ph",
+  "category": "Agent ecosystem",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "agent",
+   "mcp",
+   "mcp-server",
+   "agent-framework",
+   "llm-serving"
+  ],
+  "note": "Dify 1.20.0/1.21.0 -160079 (path traversal in the agent server's file bindings, exploit public, vendor did not respond); super-agent-party up to 0.4.3 -160136 (extension management has no login, exploit public, vendor did not respond); EMCP Tools < 3.23.5 / Lite < 1.0.20 -160407 (a WordPress contributor plants script through MCP tools); Aculect AI Companion < 0.8.4 -150896 (missing authorization); llama.cpp up to b13235 -160148 (Low, local, fix pending)."
+ },
+ {
+  "date": "2026-12-27",
+  "severity": "Medium",
+  "id": "GHSA-qpgf-fh46-rh62",
+  "title": "[AI-found] ECC hook for Claude Code: a tool server name could run a shell command",
+  "component": "affaan-m/ECC, ecc-universal 1.9.0 to 2.2.1",
+  "source_name": "Aeon",
+  "url": "https://www.aeon.fun/security/advisories/ecc-mcp-server-name-shell-command",
+  "category": "Coding agent / IDE",
+  "ai_discovered": true,
+  "ai_system": "Aeon (aaronjmars)",
+  "technique": "dynamic-verification",
+  "domain_tags": [
+   "coding-agent",
+   "mcp",
+   "tool-attack",
+   "ai-finder"
+  ],
+  "note": "No CVE; the GHSA is still private. Only when a reconnect command containing {server} is set. Fixed in 2.2.2 (09-30). Confirmed on the real hook, not through a live model. 'Finder: Aaron Elijah Mars of Aeon. Tool: Aeon' [attribution:claimed]."
  }
 ];
 
-var ALERTS = [{"date": "2026-12-23 1335", "title": "pymilvus 3.0.6 hijacked on PyPI", "drive_url": "https://docs.google.com/document/d/1k2QPENH9blGUU8PNmMmXqFvdAhdHL3jNtmiD0YIFmpc/edit"}, {"date": "2026-12-24 0856", "title": "Milvus CVE-2026-158813: unauthenticated config write", "drive_url": "https://docs.google.com/document/d/1bswHIACqQg2-TKTESDepBdOJOJdloPa-uejNjTA_Vq4/edit"}, {"date": "2026-12-25 0741", "title": "AdalFlow 1.1.5-1.1.13 hijacked on PyPI", "drive_url": "https://docs.google.com/document/d/1N3T-XigI5DZ8dfwrzQCYaSE7vvgWkOZPSrAgkU9Psuw/edit"}, {"date": "2026-12-26 0739", "title": "PaperCut NG/MF zero-day chains, no patch until 12-28", "drive_url": "https://docs.google.com/document/d/107L49uJytUSd8eKpdhwNzUE4I8csnVcL02JeAlNtD8A/edit"}];
+var ALERTS = [{"date": "2026-12-23 1335", "title": "pymilvus 3.0.6 hijacked on PyPI", "drive_url": "https://docs.google.com/document/d/1k2QPENH9blGUU8PNmMmXqFvdAhdHL3jNtmiD0YIFmpc/edit"}, {"date": "2026-12-24 0856", "title": "Milvus CVE-2026-158813: unauthenticated config write", "drive_url": "https://docs.google.com/document/d/1bswHIACqQg2-TKTESDepBdOJOJdloPa-uejNjTA_Vq4/edit"}, {"date": "2026-12-25 0741", "title": "AdalFlow 1.1.5-1.1.13 hijacked on PyPI", "drive_url": "https://docs.google.com/document/d/1N3T-XigI5DZ8dfwrzQCYaSE7vvgWkOZPSrAgkU9Psuw/edit"}, {"date": "2026-12-26 0739", "title": "PaperCut NG/MF zero-day chains, no patch until 12-28", "drive_url": "https://docs.google.com/document/d/107L49uJytUSd8eKpdhwNzUE4I8csnVcL02JeAlNtD8A/edit"}, {"date": "2026-12-27 0738", "title": "dots.ocr CVE-2026-160205 re-rated critical, no fix", "drive_url": "https://docs.google.com/document/d/1znCJarO3uOKl4eWjpNxaMHnsYC904xb96RL0GGbyP28/edit"}];
 
 // Controlled §8 category vocabulary (CLAUDE.md → "Controlled Vocabularies (SOURCE OF TRUTH)" item 5).
 // RESTORED 2026-08-15: this const and FULL_DASHBOARD_URL below were referenced by buildFilters()/init()
