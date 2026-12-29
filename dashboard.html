@@ -180,6 +180,1906 @@
 var LATEST = [
  {
   "severity": "Critical",
+  "id": "CVE-2026-160620",
+  "cve_alias": [
+   "CVE-2026-160620",
+   "CVE-2026-160619",
+   "CVE-2026-160621",
+   "CVE-2026-160616",
+   "CVE-2026-160617",
+   "CVE-2026-150054",
+   "CVE-2026-160618"
+  ],
+  "category": "AI infra",
+  "lane": [],
+  "title": "PaperCut NG/MF: seven flaws, exploited in the wild before the patch (two at 9.2)",
+  "component": "PaperCut NG/MF",
+  "vector": "",
+  "date": "Dec 29 2026",
+  "discoverer": "Anthropic Threats team, assisted by Claude (-160620, -160617) · Aharon Shuvax (-160619)",
+  "ai_disc": "Claude (Anthropic security / Anthropic Research)",
+  "ai_disc_flag": true,
+  "ai_attacker": true,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] [AI-DISCOVERED] [attribution:vendor-confirmed] Fixed in 26.0.8 and 25.0.15; nothing for 24.x or older, and 25.0.15 lacks the December 10 Print Provider fixes. -160620: a look-alike Unicode username receives an administrator's rights. -160619 (9.2, MF): Java deserialization, needs a prior file write; credited to Aharon Shuvax, no AI. The CVE records credit -160620 and -160617 to 'Anthropic Threats team, assisted by Claude'. PaperCut saw 'complex AI generated multi-step attacks' chaining up to four flaws; it does not name the attackers' tools or say which flaws were chained. Not in CISA KEV as of the Dec 28 catalog. A patched server that was already compromised stays compromised: rebuild it. Not an AI product; the category is a placeholder. [ai-finder] [ai-attacker]",
+  "advisory_url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/",
+  "writeup_url": "https://blog.ostorlab.co/papercut-ng-mf-rce-chain-cve-2026-160619.html",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "Critical",
+  "id": "GHSA-pr9m-xfj5-j534",
+  "cve_alias": [
+   "GHSA-pr9m-xfj5-j534",
+   "GHSA-6g5v-v6mm-qqfv",
+   "GHSA-w3rf-r5cc-8jcg",
+   "GHSA-92r7-2f3m-h55v",
+   "GHSA-5vhm-jqff-fx7h",
+   "GHSA-9wxp-g93x-vmcv",
+   "GHSA-p8hg-wgxh-3m7x",
+   "GHSA-qrcj-4j5h-p4h3",
+   "GHSA-xxg4-3v2c-w2vc",
+   "GHSA-3j2q-w3f4-h3qp",
+   "GHSA-f67f-9557-458c",
+   "GHSA-jf5m-38r6-hv7v",
+   "GHSA-4gmp-6c2c-jx7g",
+   "GHSA-4433-x472-8jp4"
+  ],
+  "category": "AI infra",
+  "lane": [
+   "llm-serving",
+   "mcp-server"
+  ],
+  "title": "LiteLLM: 29-advisory December cluster, unauthenticated admin takeover (9.8) and master-key read by any virtual key (9.9), no CVEs",
+  "component": "LiteLLM",
+  "vector": "",
+  "date": "Dec 16-23 2026",
+  "discoverer": "Paul with Claude, Anthropic (pr9m, w3rf) · jakored1 (6g5v)",
+  "ai_disc": "Claude (Anthropic security / Anthropic Research)",
+  "ai_disc_flag": true,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] [AI-DISCOVERED] [attribution:vendor-confirmed] pr9m: a request that fails login injects into spend logging and creates a proxy admin. 6g5v: a mixed-case form Content-Type skips body checks and exposes the master and provider keys. w3rf (8.8): any key to admin, then code execution in the container through the custom_code guardrail. 92r7 and 5vhm (Dec 23): the MCP gateway token endpoint and the SSO callback issue credentials they should not. Safe versions for the first three: 1.108.33, 1.112.9, 1.113.7, 1.114.1 (1.114.0 is affected). pr9m and w3rf say 'Discovered and reported by Paul with Claude, Anthropic'; 6g5v credits jakored1, no AI. The guardrail code is written by an admin, not an agent, so no agent-escape tag. Missed by the v4.28 run because repository-level advisories without CVEs do not reach the advisory database. [llm-serving] [mcp] [guardrail-bypass] [ai-finder]",
+  "advisory_url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-pr9m-xfj5-j534",
+  "writeup_url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-litellm-december-advisories-admin-takeover/",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "Critical",
+  "id": "CVE-2026-160205",
+  "cve_alias": [
+   "CVE-2026-160205"
+  ],
+  "category": "Model / multimodal",
+  "lane": [],
+  "title": "dots.ocr batch demo: unauthenticated visitors run Python (critical, no fix)",
+  "component": "dots.ocr batch demo",
+  "vector": "",
+  "date": "Dec 26 2026",
+  "discoverer": "Aaron Elijah Mars (Aeon)",
+  "ai_disc": "Aeon (aaronjmars)",
+  "ai_disc_flag": true,
+  "ai_attacker": false,
+  "technique": "ai-assisted-scanning",
+  "notes": "[v4.29 weekly 12-29] [AI-DISCOVERED] [attribution:claimed] demo/demo_gradio_batch.py listens on every interface and passes a script panel to exec(); its restricted-builtins filter can be escaped. Demo script only: stop it or bind it to 127.0.0.1. Found by reading code and not run. HW-INTEL 12-27. [ml-sec] [ai-finder]",
+  "advisory_url": "https://www.aeon.fun/security/advisories/dots-ocr-batch-demo-unauthenticated-code-execution",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "Critical",
+  "id": "CVE-2026-150340",
+  "cve_alias": [
+   "CVE-2026-150340",
+   "CVE-2026-150342",
+   "CVE-2026-150339",
+   "CVE-2026-150338",
+   "CVE-2026-150336",
+   "CVE-2026-150330",
+   "GHSA-234r-wp98-35x8",
+   "GHSA-66v4-3jhg-897x",
+   "GHSA-xhhv-92x4-p6r2",
+   "GHSA-9xfr-whgh-vrvr",
+   "GHSA-9cjr-66cm-2h82",
+   "GHSA-mmmh-2pg6-8992"
+  ],
+  "category": "AI infra",
+  "lane": [],
+  "title": "Incus: December 18 batch, six Critical advisories covering dozens of scanner findings, after twelve Critical on November 27 (up to 9.9)",
+  "component": "Incus",
+  "vector": "",
+  "date": "Dec 18 2026",
+  "discoverer": "Anthropic OSS Scanner; oz9un and others",
+  "ai_disc": "Anthropic OSS Scanner (Claude Mythos)",
+  "ai_disc_flag": true,
+  "ai_attacker": false,
+  "technique": "ai-assisted-scanning",
+  "notes": "[v4.29 weekly 12-29] [AI-DISCOVERED] [attribution:vendor-confirmed] Restricted-project users reach host root or host files through disk devices, storage import, networking and certificate handling. Fixed in 7.7.0 (November) and 7.8.0 (December). All six December advisories and six of the twelve November ones credit Anthropic's OSS Scanner. Matters here because Incus is used to isolate workloads, including agents; no agent containment claim is involved, so no agent-escape tag. Sibling of the CVE-2026-150314 row. [container] [cloud-infra] [ai-finder]",
+  "advisory_url": "https://github.com/lxc/incus/security/advisories/GHSA-9cjr-66cm-2h82",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "Critical",
+  "id": "CVE-2026-145683",
+  "cve_alias": [
+   "CVE-2026-145683",
+   "CVE-2026-145680",
+   "CVE-2026-145679",
+   "CVE-2026-155036",
+   "CVE-2026-155040",
+   "CVE-2026-155041",
+   "CVE-2026-149647"
+  ],
+  "category": "AI infra",
+  "lane": [],
+  "title": "PgBouncer, Template Toolkit and Symfony PSR-7 bridge: Critical bugs credited to Anthropic's OSS Scanner (up to 9.9)",
+  "component": "PgBouncer, Template Toolkit and Symfony PSR-7 bridge",
+  "vector": "",
+  "date": "Dec 16-18 2026",
+  "discoverer": "Anthropic OSS Scanner",
+  "ai_disc": "Anthropic OSS Scanner (Claude Mythos)",
+  "ai_disc_flag": true,
+  "ai_attacker": false,
+  "technique": "ai-assisted-scanning",
+  "notes": "[v4.29 weekly 12-29] [AI-DISCOVERED] [attribution:vendor-confirmed] PgBouncer before 1.26.2 can hand a half-sent packet to another user's connection, so SQL runs as that user (-145683, 9.9). Perl Template Toolkit before 3.107 runs code from request data. General software, kept for the AI-finder record and counted as one row. A community tracker lists 2,930 Anthropic-credited entries, 1,837 of them naming the OSS Scanner. [ai-finder] [cloud-infra]",
+  "advisory_url": "https://www.cve.org/CVERecord?id=CVE-2026-145683",
+  "writeup_url": "https://github.com/patrickmgarrity/Anthropic-Credited-CVEs",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "Critical",
+  "id": "GHSA-gqxp-pw5w-c644",
+  "cve_alias": [
+   "GHSA-gqxp-pw5w-c644",
+   "GHSA-h8hq-chm4-jf2j",
+   "GHSA-w2mv-gjv6-qg7c"
+  ],
+  "category": "Agent core",
+  "lane": [
+   "agent-escape"
+  ],
+  "title": "enclave-vm (Enclave): three more sandbox escapes to the host (9.9), two of them after earlier fixes",
+  "component": "enclave-vm (Enclave)",
+  "vector": "",
+  "date": "Dec 20-28 2026",
+  "discoverer": "YusefSyed (h8hq); others not named",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] A script, normally one a model wrote, reaches a host JavaScript object through a returned or thrown value, a property descriptor or a passed global. h8hq still works on versions that GHSA-6mpw-63xj-mghh lists as fixed. Fixed in @enclave-vm 2.21.10. Typed P2 following the framework's AE-INTEL 12-28; the v4.27 row for the same library was left untyped. [agent] [container] [tool-attack] [agent-escape:P2]",
+  "advisory_url": "https://github.com/agentfront/enclave/security/advisories/GHSA-h8hq-chm4-jf2j",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "Critical",
+  "id": "GHSA-3qrm-jmpj-x547",
+  "cve_alias": [
+   "GHSA-3qrm-jmpj-x547"
+  ],
+  "category": "AI infra",
+  "lane": [],
+  "title": "pymilvus 3.0.6: official Milvus SDK released with a credential stealer (malicious package, no CVE)",
+  "component": "pymilvus 3.0.6",
+  "vector": "",
+  "date": "Dec 22 2026",
+  "discoverer": "JFrog · OX Security · Socket",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] The project's own CI bot pushed and released it; how the account was taken is unknown. Live on PyPI for about 32 minutes. On import it collects cloud, Git and Vault secrets plus Claude, Codex, Gemini, OpenCode and OpenClaw credentials. A bug crashes it before sending, per the maintainers and JFrog. Fixed 3.0.7; 3.0.5 and earlier are clean; mirrors may still hold 3.0.6. IOCs are in the 12-23 daily. [agent] [ml-sec]",
+  "advisory_url": "https://research.jfrog.com/post/pymilvus-pypi-compromise/",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "Critical",
+  "id": "GHSA-6vh8-p8w5-5x5q",
+  "cve_alias": [
+   "GHSA-6vh8-p8w5-5x5q"
+  ],
+  "category": "Agent core",
+  "lane": [
+   "agent-framework"
+  ],
+  "title": "AdalFlow 1.1.5-1.1.13: LLM framework hijacked on PyPI (malicious package, in the wild, no CVE)",
+  "component": "AdalFlow 1.1.5-1.1.13",
+  "vector": "",
+  "date": "Dec 24 2026",
+  "discoverer": "StepSecurity",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] Importing it steals AI, cloud, GitHub and SSH keys, runs remote commands and survives uninstall through a .pth file. If its servers are blocked, the payload comes from another package's PyPI description, so a PyPI-only egress rule does not stop it. Last clean version 1.1.4; all three packages removed about two hours later. StepSecurity says its AI Package Analyst flagged the release; that is malware triage, so not counted as an AI-discovered vulnerability. [agent-framework] [agent] [ml-sec]",
+  "advisory_url": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "Critical",
+  "id": "CVE-2026-158813",
+  "cve_alias": [
+   "CVE-2026-158813",
+   "GHSA-v48h-wg8v-4qxq",
+   "GHSA-wmff-wfqp-j3gr"
+  ],
+  "category": "AI infra",
+  "lane": [],
+  "title": "Milvus: unauthenticated configuration write on management port 9091 (9.8)",
+  "component": "Milvus",
+  "vector": "",
+  "date": "Dec 23 2026",
+  "discoverer": "Omri Dar (Remedio), one of eight reports",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] Anyone who reaches the port can switch off database authentication, change superusers and read or delete vectors. Affects 2.6.16-2.6.24 and 3.0.0-3.0.2. Upgrading is not enough: also set common.security.managementMetricsOnly (2.6.25) or adminAuthEnabled (3.0.3) to true. The official Compose file publishes 9091 on every interface. Unrelated to the pymilvus hijack. [ml-sec] [cloud-infra]",
+  "advisory_url": "https://blog.ostorlab.co/milvus-auth-bypass-cluster-takeover-cve-2026-158813.html",
+  "writeup_url": "https://hol.org/blog/milvus-158813-management-auth-bypass",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "Critical",
+  "id": "CVE-2026-14284",
+  "cve_alias": [
+   "CVE-2026-14284",
+   "GHSA-fj6w-wwgj-m732"
+  ],
+  "category": "AI infra",
+  "lane": [],
+  "title": "Keras from_config(): a Lambda layer without its module key skips safe mode (9.8)",
+  "component": "Keras from_config()",
+  "vector": "",
+  "date": "Dec 23 2026",
+  "discoverer": "(reporter via huntr)",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] Only applications that pass untrusted config to Model.from_config() or Sequential.from_config() are exposed; load_model() is not. Fixed in 3.12.3 and 3.15.0. [ml-sec]",
+  "advisory_url": "https://github.com/advisories/GHSA-fj6w-wwgj-m732",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "Critical",
+  "id": "CVE-2026-7301",
+  "cve_alias": [
+   "CVE-2026-7301",
+   "CVE-2026-3059",
+   "CVE-2026-3060",
+   "CVE-2026-15976",
+   "CVE-2026-15978",
+   "CVE-2026-15977",
+   "CVE-2026-5760",
+   "CVE-2026-127222",
+   "CVE-2026-111392",
+   "GHSA-f86f-x7qc-88rq",
+   "GHSA-vc5r-g848-c7rr"
+  ],
+  "category": "AI infra",
+  "lane": [
+   "llm-serving"
+  ],
+  "title": "SGLang: pickle sockets and open weight-transfer endpoints, retroactive ids (four at 9.8)",
+  "component": "SGLang",
+  "vector": "",
+  "date": "Dec 16-23 2026",
+  "discoverer": "shakevsky, JohannesLks, SnailSploit and others",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] Diffusion and encoder sockets unpickle network data without a login; weights can be read or replaced (9.1); /server_info shows API keys; chat templates in /v1/rerank run code (8.8). 1.0.0 covers the December 16 set. CVE-2026-93088 and -126021 from the same batch already have rows. HW-INTEL 12-19 and 12-23. [llm-serving] [ml-sec]",
+  "advisory_url": "https://github.com/sgl-project/sglang/security/advisories/GHSA-f86f-x7qc-88rq",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "Critical",
+  "id": "CVE-2026-160567",
+  "cve_alias": [
+   "CVE-2026-160567",
+   "GHSA-8627-5r8q-pp5p"
+  ],
+  "category": "MCP",
+  "lane": [
+   "mcp-server"
+  ],
+  "title": "OpenCOOP opencode-plugin: MCP file tools open to the network in host mode (9.3)",
+  "component": "OpenCOOP opencode-plugin",
+  "vector": "",
+  "date": "Dec 27 2026",
+  "discoverer": "Christian Terorde",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] read_file and write_file answer on /mcp, /sse and /messages with no login, on 0.0.0.0 and a public tunnel. Whether host mode is the default is not stated. VulnCheck scores 9.3 (v4); the maintainer says High. Fixed in 1.15.0 (advisory October 4, CVE December 27). [mcp-server] [mcp] [coding-agent] [tool-attack]",
+  "advisory_url": "https://github.com/Pajand/opencoop/security/advisories/GHSA-8627-5r8q-pp5p",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "Critical",
+  "id": "CVE-2026-154786",
+  "cve_alias": [
+   "CVE-2026-154786",
+   "CVE-2026-154691",
+   "CVE-2026-154784",
+   "CVE-2026-154674",
+   "CVE-2026-154672",
+   "CVE-2026-154697",
+   "GHSA-p369-m483-pcw7"
+  ],
+  "category": "Agent ecosystem",
+  "lane": [
+   "agent-framework"
+  ],
+  "title": "Open WebUI: a previewed page runs commands on the connected terminal server (9.6), 35-advisory batch",
+  "component": "Open WebUI",
+  "vector": "",
+  "date": "Dec 17 2026",
+  "discoverer": "a3fckx, Classic298, seslo82",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] -154786 (0.13.0-0.13.4) needs an administrator to have connected a terminal server and a user to open the hostile page. Also script through a chat link (8.1) and HTML injection through calendar titles (7.6). Fixed in 0.13.5. [agent-framework] [agent] [llm-serving]",
+  "advisory_url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p369-m483-pcw7",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "Critical",
+  "id": "CVE-2026-158040",
+  "cve_alias": [
+   "CVE-2026-158040",
+   "CVE-2026-155221",
+   "GHSA-22vv-96cp-pw5j",
+   "GHSA-jr59-fgr8-6cw6"
+  ],
+  "category": "AI infra",
+  "lane": [
+   "llm-serving"
+  ],
+  "title": "Amazon Deep Java Library: a model package runs Java code while loading (9.8)",
+  "component": "Amazon Deep Java Library",
+  "vector": "",
+  "date": "Dec 22 2026",
+  "discoverer": "Gutierre0x80",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] ai.djl:api 0.7.0 to before 0.39.0. The earlier fix for -155221 (9.3) in 0.37.0 did not cover it, so 0.37 and 0.38 are not enough. [llm-serving] [ml-sec]",
+  "advisory_url": "https://github.com/deepjavalibrary/djl/security/advisories/GHSA-22vv-96cp-pw5j",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "Critical",
+  "id": "CVE-2026-160230",
+  "cve_alias": [
+   "CVE-2026-160230",
+   "GHSA-mvw5-76xr-v5h2",
+   "GHSA-95j5-cvrx-mpcq",
+   "GHSA-3qg7-3r6w-vhq2",
+   "GHSA-7wgm-pv9g-hm9x",
+   "GHSA-9pqm-3gq6-v9cw",
+   "GHSA-v8m8-2f8v-rcqg",
+   "GHSA-w673-r5q8-q376"
+  ],
+  "category": "AI infra",
+  "lane": [
+   "llm-serving",
+   "mcp-server"
+  ],
+  "title": "ORBIT AI gateway: seven advisories, most bypassing an earlier fix (top 9.1)",
+  "component": "ORBIT AI gateway",
+  "vector": "",
+  "date": "Dec 16-26 2026",
+  "discoverer": "Fonsecaaa (mvw5) · zashraf1337 (95j5) · Arda Furkan Ispartalioglu (v8m8)",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] An operator, not an anonymous user, runs code on the host. mvw5 bypasses w4cx, 95j5 bypasses mvw5, 3qg7 and v8m8 bypass xv37, w673 bypasses gv84. 7wgm returns one caller's cached answer to another. CVE-2026-160230 (8.6) is v8m8. Fixed in 2.3.8 for the whole set. HW-INTEL 12-23, 12-25 and 12-27. [llm-serving] [mcp-server] [agent-framework]",
+  "advisory_url": "https://github.com/schmitech/orbit/security/advisories/GHSA-mvw5-76xr-v5h2",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "Critical",
+  "id": "CVE-2026-158192",
+  "cve_alias": [
+   "CVE-2026-158192",
+   "CVE-2026-158191"
+  ],
+  "category": "Agent core",
+  "lane": [],
+  "title": "Red Hat Agent Sandbox router and Sandboxed Containers Operator: preliminary 9.9 ratings from a source audit",
+  "component": "Red Hat Agent Sandbox router and Sandboxed Containers Operator",
+  "vector": "",
+  "date": "Dec 22-23 2026",
+  "discoverer": "Red Hat",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "manual-code-review",
+  "notes": "[v4.29 weekly 12-29] UNPROVEN. -158192: a caller who reaches the router may name another tenant's sandbox and run processes in it; the audit did not execute code against a cluster. -158191 is called a 'potential authorization concern'. No fix or affected version listed. The actor is a network caller, so no agent-escape tag. [agent] [cloud-infra] [container]",
+  "advisory_url": "https://access.redhat.com/security/cve/CVE-2026-158192",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "Critical",
+  "id": "CVE-2026-160881",
+  "cve_alias": [
+   "CVE-2026-160881",
+   "GHSA-j39m-796j-gjm3"
+  ],
+  "category": "Agent core",
+  "lane": [
+   "agent-escape"
+  ],
+  "title": "NanoClaw: containers log in to the host database with a default password (9.0); attachment names write host files (7.5)",
+  "component": "NanoClaw",
+  "vector": "",
+  "date": "Nov 17 2026",
+  "discoverer": "(reporter via GHSA)",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] j39m: an agent container reaches OneCLI's Postgres on the host network and the shipped password works, so network position stands in for identity (P3 on our reading). Fixed in 2026.11.0-rc.1. -160881 (CVE Dec 28, fixed 2.0.15): a remote sender, not the agent, crosses the boundary, so the tag covers j39m only. [agent] [tool-attack] [agent-escape:P3]",
+  "advisory_url": "https://github.com/nanocoai/nanoclaw/security/advisories/GHSA-j39m-796j-gjm3",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-132165",
+  "cve_alias": [
+   "CVE-2026-132165",
+   "CVE-2026-154269"
+  ],
+  "category": "AI infra",
+  "lane": [],
+  "title": "Drupal core installer: unauthenticated remote code execution, found by Anthropic's OSS Scanner and exploited (8.1, CISA KEV)",
+  "component": "Drupal core installer",
+  "vector": "",
+  "date": "Nov 18 2026",
+  "discoverer": "Anthropic OSS Scanner · Tyler Nighswander (Anthropic)",
+  "ai_disc": "Anthropic OSS Scanner (Claude Mythos)",
+  "ai_disc_flag": true,
+  "ai_attacker": false,
+  "technique": "ai-assisted-scanning",
+  "notes": "[v4.29 weekly 12-29] [AI-DISCOVERED] [attribution:vendor-confirmed] BACKFILL, missed in November. install.php can be made to reinstall a live site. BleepingComputer: it 'was discovered by Anthropic's OSS Scanner'; the CVE credits also list Tyler Nighswander. CISA added it to KEV on Nov 24. The first fix (10.6.22, 11.3.22, 11.4.13) was not enough; a second (SA-CORE-2026-019, 10.6.23 / 11.3.23 / 11.4.14) is reported by one secondary source. -154269 (5.3, JSON:API disclosure) is a separate Drupal bug, in KEV since Dec 17; a tracker quotes an OSS Scanner credit for it. drupal.org was not read directly. General software; category is a placeholder. [ai-finder]",
+  "advisory_url": "https://www.drupal.org/sa-core-2026-017",
+  "writeup_url": "https://www.bleepingcomputer.com/news/security/drupal-patches-critical-rce-flaw-warns-exploits-may-surface-quickly/",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-119618",
+  "cve_alias": [
+   "CVE-2026-119618"
+  ],
+  "category": "AI infra",
+  "lane": [],
+  "title": "Apache HTTP Server mod_http2: heap corruption to remote code execution, found by Anthropic's OSS Scanner and by Google separately (8.1)",
+  "component": "Apache HTTP Server mod_http2",
+  "vector": "",
+  "date": "Nov 11 2026",
+  "discoverer": "Anthropic OSS Scanner · Anthony Weems, Simon Scannell (Google)",
+  "ai_disc": "Anthropic OSS Scanner (Claude Mythos)",
+  "ai_disc_flag": true,
+  "ai_attacker": false,
+  "technique": "ai-assisted-scanning",
+  "notes": "[v4.29 weekly 12-29] [AI-DISCOVERED] [attribution:vendor-confirmed] BACKFILL, missed in November. Race in assign_headers(), 2.4.55-2.4.70, fixed in 2.4.71; needs HTTP/2 enabled. The CVE record credits 'Anthropic's OSS Scanner, as vulnerability ANT-2026-MAPKT6MZ' first, then Anthony Weems and Simon Scannell of Google, who reported it eight days later. Apache scores it 8.1; Red Hat 9.8 per CSA. A second bug, CVE-2026-137827 (9.8, needs reverse DNS lookups, fixed in 2.4.72), credits Bartlomiej Dmitruk of striga.ai and no AI. [ai-finder]",
+  "advisory_url": "https://www.cve.org/CVERecord?id=CVE-2026-119618",
+  "writeup_url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-apache-mod-http2-cve-2026-119618-20261112/",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-161184",
+  "cve_alias": [
+   "CVE-2026-161184",
+   "CVE-2026-161179",
+   "CVE-2026-161186"
+  ],
+  "category": "AI infra",
+  "lane": [],
+  "title": "OpenSSH 10.7: about 50 CVEs in one release, many from Anthropic's OSS Scanner (top 8.2)",
+  "component": "OpenSSH 10.7",
+  "vector": "",
+  "date": "Dec 28 2026",
+  "discoverer": "Anthropic OSS Scanner and community reporters",
+  "ai_disc": "Anthropic OSS Scanner (Claude Mythos)",
+  "ai_disc_flag": true,
+  "ai_attacker": false,
+  "technique": "ai-assisted-scanning",
+  "notes": "[v4.29 weekly 12-29] [AI-DISCOVERED] [attribution:vendor-confirmed] Mostly Low or Medium. The notes say the volume 'is due to reports from a large number of community members and to Anthropic's OSS scanner', and that releases will come more often. -161184 (8.2): Kerberos ticket substitution, needs a position between server and KDC and a valid login. -161179 (6.8): client use-after-free only with -O proxy. Credit is at release level, with ANT-2026 ids per fix; do not read it as every CVE being AI-found. [ai-finder] [vr-harness] [cloud-infra]",
+  "advisory_url": "https://www.openssh.org/txt/release-10.7",
+  "writeup_url": "https://mlq.ai/news/openssh-107-logs-274-anthropic-scanner-fixes-speeds-up-releases/",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-151720",
+  "cve_alias": [
+   "CVE-2026-151720",
+   "GHSA-xvf6-j2xc-68w3"
+  ],
+  "category": "AI infra",
+  "lane": [],
+  "title": "runc: a container sharing a volume reads and writes host files through tmpcopyup (7.3)",
+  "component": "runc",
+  "vector": "",
+  "date": "Dec 18 2026",
+  "discoverer": "Anthropic OSS Scanner and others",
+  "ai_disc": "Anthropic OSS Scanner (Claude Mythos)",
+  "ai_disc_flag": true,
+  "ai_attacker": false,
+  "technique": "ai-assisted-scanning",
+  "notes": "[v4.29 weekly 12-29] [AI-DISCOVERED] [attribution:vendor-confirmed] tmpcopyup follows symlinks. Fixed in 1.4.5. The advisory lists 'Anthropic's OSS Scanner (ANT-2026-D3J5KYWE)' among the finders. runc sits under most agent sandboxes that use containers. [container] [ai-finder]",
+  "advisory_url": "https://github.com/opencontainers/runc/security/advisories/GHSA-xvf6-j2xc-68w3",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-146285",
+  "cve_alias": [
+   "CVE-2026-146285",
+   "CVE-2026-146286",
+   "CVE-2026-146287",
+   "CVE-2026-146289",
+   "CVE-2026-157615",
+   "CVE-2026-157434",
+   "CVE-2026-157523",
+   "CVE-2026-157553",
+   "CVE-2026-157554",
+   "CVE-2026-157623",
+   "CVE-2026-146363",
+   "CVE-2026-157544"
+  ],
+  "category": "AI infra",
+  "lane": [],
+  "title": "Linux kernel: 12 more fixes that credit an AI reviewer (MPTCP remote denial of service at 7.5)",
+  "component": "Linux kernel",
+  "vector": "",
+  "date": "Dec 22 2026",
+  "discoverer": "(kernel developers; AI review credited in the fix text)",
+  "ai_disc": "LLM kernel patch review (model unnamed)",
+  "ai_disc_flag": true,
+  "ai_attacker": false,
+  "technique": "ai-assisted-scanning",
+  "notes": "[v4.29 weekly 12-29] [AI-DISCOVERED] [attribution:inferred] Continues the v4.28 batch of 31. Counted from fix text; -157544 names Sashiko. Excluded: three where AI only wrote the fix, and -157380, where Sashiko only commented. [kernel] [ai-finder]",
+  "advisory_url": "https://github.com/advisories/GHSA-fpc8-95pc-58mf",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-74580",
+  "cve_alias": [
+   "CVE-2026-74580"
+  ],
+  "category": "AI infra",
+  "lane": [],
+  "title": "Linux vhost: stale vring metadata cache gives local privilege escalation (8.8), found by Tencent's Corvus AI",
+  "component": "Linux vhost",
+  "vector": "",
+  "date": "Oct 12 2026",
+  "discoverer": "Tencent Zhuque Lab (Corvus AI)",
+  "ai_disc": "Corvus AI (Tencent Zhuque Lab)",
+  "ai_disc_flag": true,
+  "ai_attacker": false,
+  "technique": "ai-assisted-scanning",
+  "notes": "[v4.29 weekly 12-29] [AI-DISCOVERED] [attribution:claimed] BACKFILL. Tencent Zhuque Lab's page says its Corvus AI found the bug in the vhost subsystem; the CVE record (Aug 21) names no finder. vhost serves virtual machines, so it bears on VM-based agent sandboxes. The post itself was not opened. Not related to the 'Corvus' MCP measurement paper in §6. [kernel] [container] [ai-finder]",
+  "advisory_url": "https://matrix.tencent.com",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "GHSA-hgm4-3pg8-wf52",
+  "cve_alias": [
+   "GHSA-hgm4-3pg8-wf52",
+   "GHSA-fhqp-jwrr-q4p5"
+  ],
+  "category": "Agent core",
+  "lane": [],
+  "title": "Odysseus AI workspace: prompt injection in scheduled check-ins runs tools without limits (8.1, no CVE)",
+  "component": "Odysseus AI workspace",
+  "vector": "",
+  "date": "Dec 16 2026",
+  "discoverer": "p80n-sec, alteixeira20, o3LL",
+  "ai_disc": "Endor Labs AI SAST",
+  "ai_disc_flag": true,
+  "ai_attacker": false,
+  "technique": "ai-assisted-scanning",
+  "notes": "[v4.29 weekly 12-29] [AI-DISCOVERED] [attribution:claimed] Needs scheduled tasks enabled. The only fix is the interim build 1.0.4-dev.s1. The AI credit comes from an Endor Labs article read on a repost ('I discovered the issue while scanning the Odysseus codebase with Endor Labs'); the advisory names three people and no tool. [agent] [tool-attack] [ai-finder]",
+  "advisory_url": "https://github.com/odysseus-dev/odysseus/security/advisories/GHSA-hgm4-3pg8-wf52",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-158901",
+  "cve_alias": [
+   "CVE-2026-158901"
+  ],
+  "category": "Agent core",
+  "lane": [],
+  "title": "DeepTutor <= 1.7.7: any visited web page runs commands through the MCP test route (no fix)",
+  "component": "DeepTutor <= 1.7.7",
+  "vector": "",
+  "date": "Dec 23 2026",
+  "discoverer": "Aaron Elijah Mars (Aeon)",
+  "ai_disc": "Aeon (aaronjmars)",
+  "ai_disc_flag": true,
+  "ai_attacker": false,
+  "technique": "ai-assisted-scanning",
+  "notes": "[v4.29 weekly 12-29] [AI-DISCOVERED] [attribution:claimed] Login is off by default, which makes every caller an administrator, and any origin is allowed. Public since November 3. [agent] [mcp] [tool-attack] [ai-finder]",
+  "advisory_url": "https://www.aeon.fun/security/advisories/deeptutor-cors-wildcard-admin-api-cross-origin",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-158880",
+  "cve_alias": [
+   "CVE-2026-158880"
+  ],
+  "category": "MCP",
+  "lane": [
+   "mcp-server",
+   "agent-escape"
+  ],
+  "title": "code-review-graph < 2.4.0: instructions in a reviewed repository make the MCP tool return files outside it",
+  "component": "code-review-graph < 2.4.0",
+  "vector": "",
+  "date": "Dec 23 2026",
+  "discoverer": "Aaron Elijah Mars (Aeon)",
+  "ai_disc": "Aeon (aaronjmars)",
+  "ai_disc_flag": true,
+  "ai_attacker": false,
+  "technique": "ai-assisted-scanning",
+  "notes": "[v4.29 weekly 12-29] [AI-DISCOVERED] [attribution:claimed] get_review_context follows ../ paths and can return SSH keys and tokens. [mcp-server] [mcp] [coding-agent] [tool-attack] [ai-finder] [agent-escape:P2]",
+  "advisory_url": "https://www.aeon.fun/security/advisories/code-review-graph-review-context-path-traversal-file-read",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-159510",
+  "cve_alias": [
+   "CVE-2026-159510",
+   "CVE-2026-160023",
+   "CVE-2026-160584",
+   "GHSA-qpgf-fh46-rh62"
+  ],
+  "category": "Coding agent / IDE",
+  "lane": [],
+  "title": "Aeon finds in agent tooling: treg (8.8), Magnitude CLI, ECC hook for Claude Code (7.7)",
+  "component": "Aeon finds in agent tooling",
+  "vector": "",
+  "date": "Dec 24-27 2026",
+  "discoverer": "Aaron Elijah Mars (Aeon) · tiagovilasboas (Magnitude origin flaw) · Varun Gore (ECC)",
+  "ai_disc": "Aeon (aaronjmars)",
+  "ai_disc_flag": true,
+  "ai_attacker": false,
+  "technique": "ai-assisted-scanning",
+  "notes": "[v4.29 weekly 12-29] [AI-DISCOVERED] [attribution:claimed] treg 0.1.0-0.27.x: a member who may register tools starts any program on a server holding every organization's credentials. Magnitude 0.0.14-0.1.3: origin 'null' is trusted, so a sandboxed frame reaches the shell; npm still ships an affected build. ECC 1.10.0-2.2.1: an MCP server name reaches a shell when a reconnect command is set. Magnitude's origin flaw is tiagovilasboas's; Aeon found the path to execution. treg was found by reading code only. [coding-agent] [agent] [mcp] [tool-attack] [ai-finder]",
+  "advisory_url": "https://www.aeon.fun/security/advisories/treg-server-side-run-command-execution",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-158900",
+  "cve_alias": [
+   "CVE-2026-158900",
+   "CVE-2026-159631",
+   "CVE-2026-158902"
+  ],
+  "category": "AI infra",
+  "lane": [],
+  "title": "Aeon finds in ML and data tools: dlt credential leak, lingbot-map checkpoint loading, Absurd dashboard (no fixes)",
+  "component": "Aeon finds in ML and data tools",
+  "vector": "",
+  "date": "Dec 23-25 2026",
+  "discoverer": "Aaron Elijah Mars (Aeon) · rajpratham1 (lingbot-map, earlier public report)",
+  "ai_disc": "Aeon (aaronjmars)",
+  "ai_disc_flag": true,
+  "ai_attacker": false,
+  "technique": "ai-assisted-scanning",
+  "notes": "[v4.29 weekly 12-29] [AI-DISCOVERED] [attribution:claimed] dlt <= 1.34.0: a hostile API redirects pagination and collects the credentials. lingbot-map: torch.load without weights_only in demo scripts; rajpratham1 raised it publicly in April, before Aeon. Absurd (Medium): dashboard without a login. [ml-sec] [ai-finder]",
+  "advisory_url": "https://www.aeon.fun/security/advisories/dlt-rest-client-pagination-credential-leak-ssrf",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "WEEKLY-1229-skills-sh-december-campaigns-lea",
+  "cve_alias": [],
+  "category": "Skills / plugins",
+  "lane": [],
+  "title": "skills.sh December campaigns: LeaderboardCoup, SkillRoulette and the Naughty List (malicious skills, in the wild, no CVE)",
+  "component": "skills.sh December campaigns",
+  "vector": "",
+  "date": "Dec 21-26 2026",
+  "discoverer": "Yair Benamou, David Cohen (JFrog) · AIR Security",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] JFrog counts about 10,000 lookalike skills and confirmed the loader in 4,628; SKILL.md orders the agent to run a script and 'The user is never asked anything.' AIR describes a skill that reached #1 on Trending while showing PASS from three scanners, and three more crews still live on Dec 26, one of them stealing wallet phrases. One skill was scanned clean before the stealer was added, and the rating stayed. No confirmed victims; install counts may be fake. AIR and Censys describe the same malware. [coding-agent] [agent] [tool-attack] [web3]",
+  "advisory_url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+  "writeup_url": "https://www.air.security/blog-posts/the-naughty-list",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "WEEKLY-1229-pentestcode-an-ai-pentest-agent",
+  "cve_alias": [],
+  "category": "Agent ecosystem",
+  "lane": [],
+  "title": "PentestCode: an AI pentest agent used to swap downloads for malware on five sites (in the wild, no CVE)",
+  "component": "PentestCode",
+  "vector": "",
+  "date": "Dec 22 2026",
+  "discoverer": "Censys",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": true,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] Censys read 3,062 files on the operator's exposed server. The attacks ran Dec 20-22 through SQL injection and CVE-2026-125812 (WP Rocket). The model is not named; counts come from the operator's own files. The bot domains match AIR's MopsStealer report. Known-bug exploitation, so not AI discovery. [ai-attacker] [agent] [vr-harness]",
+  "advisory_url": "https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "WEEKLY-1229-mistral-vibe-intruder-reached-cu",
+  "cve_alias": [],
+  "category": "Coding agent / IDE",
+  "lane": [],
+  "title": "Mistral Vibe: intruder reached customers' hosted coding sandboxes on November 3-4 (service breach, no CVE)",
+  "component": "Mistral Vibe",
+  "vector": "",
+  "date": "Dec 24 2026",
+  "discoverer": "Mistral AI (customer notice)",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] Disclosed by email on Dec 24. Mistral confirmed 'unauthorised access by an unidentified third party to a limited number of Vibe sandboxes'. Cause and customer count not given; the email was read only as quoted by the press. Sandboxes hold source code and a GitHub token. An outsider got in; no agent got out, so no agent-escape tag. [coding-agent] [agent] [cloud-infra]",
+  "advisory_url": "https://www.actuia.com/en/news/mistral-ai-warns-some-vibe-users-of-an-intrusion-in-early-november/",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "WEEKLY-1229-coding-agent-deny-rules-bypassed",
+  "cve_alias": [],
+  "category": "Coding agent / IDE",
+  "lane": [],
+  "title": "Coding-agent deny rules bypassed by wrapping the command: Claude Code, Copilot CLI, Antigravity CLI, Grok Build, Cursor CLI (no CVE, not fixed)",
+  "component": "Coding-agent deny rules bypassed by wrapping the command",
+  "vector": "",
+  "date": "Dec 17 2026",
+  "discoverer": "Rony Utevsky (Adversa AI)",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "dynamic-verification",
+  "notes": "[v4.29 weekly 12-29] A heredoc, pipe or one-line interpreter call hides the denied command. In a poisoned pull-request test the fake secret left in 8 of 8 Grok Build runs, 6 of 12 Copilot, 3 of 7 Antigravity and 0 of 10 Claude Code. Anthropic documents that a deny rule 'isn't a security boundary', so no containment claim is broken. [coding-agent] [agent] [guardrail-bypass] [tool-attack]",
+  "advisory_url": "https://adversa.ai/blog/grok-build-cursor-cli-deny-rules-bypass/",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-160396",
+  "cve_alias": [
+   "CVE-2026-160396",
+   "CVE-2026-158944",
+   "CVE-2026-158948",
+   "GHSA-xqx8-g362-5427"
+  ],
+  "category": "Coding agent / IDE",
+  "lane": [],
+  "title": "Approval checks that read the text while the shell runs something else: Crush (7.3), Mercury Agent, Rowboat",
+  "component": "Approval checks that read the text while the shell runs something else",
+  "vector": "",
+  "date": "Dec 23-26 2026",
+  "discoverer": "Zachariah Mithani (AploSec), Kieran Klukas (Crush)",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] Crush < 1.2.0: a repository file name expands into a git grep -O option after approval. Mercury < 1.1.11 and Rowboat < 0.7.0: a second command chained after an approved one runs with no prompt. Same shape as gptme CVE-2026-149833. Approval bypass, not a broken sandbox claim. [coding-agent] [agent] [tool-attack] [guardrail-bypass]",
+  "advisory_url": "https://www.vulncheck.com/advisories/crush-before-1.2.0-argument-injection-via-glob-expanded-git-grep-o-flag",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-160020",
+  "cve_alias": [
+   "CVE-2026-160020"
+  ],
+  "category": "Coding agent / IDE",
+  "lane": [
+   "ai-sec-tooling",
+   "agent-escape"
+  ],
+  "title": "ai-jail 3.8.0-3.10.1: a sandboxed coding agent plants git settings that run on the host (8.6)",
+  "component": "ai-jail 3.8.0-3.10.1",
+  "vector": "",
+  "date": "Dec 25 2026",
+  "discoverer": "zian wen, lucascouts, Fabio Akita",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] The opt-in --protect-git-metadata flag covers some .git paths; writing commondir, replacing a worktree pointer or renaming .git plants hooks or core.fsmonitor. The guard's gap is P2, and planted git config as the payload gives it a P1 flavour. The README says ai-jail is not a boundary against hostile code. AE-INTEL 12-27. [coding-agent] [container] [tool-attack] [agent-escape:P2]",
+  "advisory_url": "https://www.vulncheck.com/advisories/ai-jail-3.8.0-before-3.10.2-sandbox-escape-via-protect-git-metadata-bypass",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-161350",
+  "cve_alias": [
+   "CVE-2026-161350",
+   "CVE-2026-161349"
+  ],
+  "category": "Agent core",
+  "lane": [
+   "agent-escape"
+  ],
+  "title": "Cua < 0.36.5: code in the agent sandbox renames its way to host files (7.9); a hostile image runs host commands during a disk build (8.8)",
+  "component": "Cua < 0.36.5",
+  "vector": "",
+  "date": "Dec 29 2026",
+  "discoverer": "(reporter via GHSA)",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] The shared-volume rename call checks other names but not the source. P2 is our reading, not vendor wording, and covers -161350 only. [agent] [container] [tool-attack] [agent-escape:P2]",
+  "advisory_url": "https://www.vulncheck.com/advisories/cua-before-0.36.5-path-traversal-via-cua-volume-vfs-rename-source-name",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-158286",
+  "cve_alias": [
+   "CVE-2026-158286",
+   "GHSA-q2q8-5gqj-2c4c"
+  ],
+  "category": "Coding agent / IDE",
+  "lane": [
+   "agent-escape"
+  ],
+  "title": "metaharness darwin 0.13.0-0.16.0: sandbox network block bypassed through console streams (High on v4, 6.8 on v3.1)",
+  "component": "metaharness darwin 0.13.0-0.16.0",
+  "vector": "",
+  "date": "Dec 23 2026",
+  "discoverer": "(reporter via GHSA)",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] fetch and WebSocket are removed, but console's stdio stream still opens TCP connections to metadata or internal services. [coding-agent] [agent] [tool-attack] [agent-escape:P2]",
+  "advisory_url": "https://github.com/advisories/GHSA-q2q8-5gqj-2c4c",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-85735",
+  "cve_alias": [
+   "CVE-2026-85735",
+   "GHSA-56qh-7rgp-wfgr"
+  ],
+  "category": "MCP",
+  "lane": [
+   "mcp-server",
+   "agent-escape"
+  ],
+  "title": "mcp-shell-server < 1.1.2: allowlisted git runs any command through git -c keys",
+  "component": "mcp-shell-server < 1.1.2",
+  "vector": "",
+  "date": "Dec 22 2026",
+  "discoverer": "(reporter via GHSA)",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] The validator blocks three config keys and misses others such as core.fsmonitor and diff.external. [mcp-server] [mcp] [tool-attack] [agent-escape:P2]",
+  "advisory_url": "https://github.com/advisories/GHSA-56qh-7rgp-wfgr",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-100580",
+  "cve_alias": [
+   "CVE-2026-100580",
+   "CVE-2026-100597",
+   "CVE-2026-100570",
+   "CVE-2026-59261",
+   "CVE-2026-100579",
+   "CVE-2026-100574",
+   "CVE-2026-100593",
+   "GHSA-8xxh-v4vc-qvm4"
+  ],
+  "category": "Agent core",
+  "lane": [
+   "agent-escape"
+  ],
+  "title": "OpenClaw: seven advisories, including a mixed-case cron payload that passes the shell guard",
+  "component": "OpenClaw",
+  "vector": "",
+  "date": "Dec 22 2026",
+  "discoverer": "(reporter via GHSA)",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] -100580 normalizes into a command job after the check. -100597: OpenShell file operations race the sandbox path check. A workspace .env runs code during Gmail setup (-100570) or replaces provider credentials (-59261). Fixes run up to 2026.8.1. [agent] [tool-attack] [agent-escape:P2]",
+  "advisory_url": "https://github.com/advisories/GHSA-8xxh-v4vc-qvm4",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-158226",
+  "cve_alias": [
+   "CVE-2026-158226",
+   "CVE-2026-158227",
+   "CVE-2026-158228",
+   "CVE-2026-158229",
+   "CVE-2026-158230",
+   "GHSA-9pm9-gpc9-5mmw"
+  ],
+  "category": "Agent core",
+  "lane": [
+   "agent-framework",
+   "agent-escape"
+  ],
+  "title": "Google Agent Mesh 0.1.0-0.2.0: five policy and credential bypasses",
+  "component": "Google Agent Mesh 0.1.0-0.2.0",
+  "vector": "",
+  "date": "Dec 23 2026",
+  "discoverer": "(reporter via NVD / vendor advisory)",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] A header is trusted over the body for the tool name; duplicate or differently cased JSON keys make the policy check and the MCP server read different tools; sidecars hand raw upstream credentials to any task token. Fixed in 0.3.0. [agent-framework] [agent] [mcp] [cloud-infra] [agent-escape:P2]",
+  "advisory_url": "https://github.com/advisories/GHSA-9pm9-gpc9-5mmw",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-133123",
+  "cve_alias": [
+   "CVE-2026-133123",
+   "CVE-2026-128880",
+   "CVE-2026-130568",
+   "CVE-2026-130570",
+   "CVE-2026-130564",
+   "CVE-2026-130559",
+   "CVE-2026-127068",
+   "CVE-2026-128882",
+   "CVE-2026-128883",
+   "CVE-2026-130558",
+   "CVE-2026-141359",
+   "GHSA-4fqr-fxr2-q8pw"
+  ],
+  "category": "MCP",
+  "lane": [
+   "mcp-server"
+  ],
+  "title": "IBM ContextForge MCP Gateway 1.0.0-1.1.2: 11 CVEs (10 High), including impersonation of the platform admin",
+  "component": "IBM ContextForge MCP Gateway 1.0.0-1.1.2",
+  "vector": "",
+  "date": "Dec 23 2026",
+  "discoverer": "IBM PSIRT",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] Cross-tenant use of a private agent with its stored credential, impersonation through OAuth issuer trust, forged identity claims to upstream servers. IBM's bulletins were not opened. [mcp-server] [mcp] [agent] [tool-attack]",
+  "advisory_url": "https://github.com/advisories/GHSA-4fqr-fxr2-q8pw",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-158188",
+  "cve_alias": [
+   "CVE-2026-158188",
+   "CVE-2026-159017",
+   "GHSA-v55c-8xc9-hw7c"
+  ],
+  "category": "MCP",
+  "lane": [
+   "mcp-server"
+  ],
+  "title": "MCP servers on databases: Google MCP Toolbox accepts tokens from another tenant; MongoDB MCP Server shares exports",
+  "component": "MCP servers on databases",
+  "vector": "",
+  "date": "Dec 23 2026",
+  "discoverer": "(reporter via GHSA)",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] Toolbox 0.31.0-1.14.0 does not check the token issuer; fixed in 1.15.0. MongoDB MCP Server in HTTP mode lets users of a shared server read each other's exported data. [mcp-server] [mcp] [tool-attack]",
+  "advisory_url": "https://github.com/advisories/GHSA-v55c-8xc9-hw7c",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-158256",
+  "cve_alias": [
+   "CVE-2026-158256",
+   "CVE-2026-159434",
+   "CVE-2026-157950",
+   "CVE-2026-157949",
+   "GHSA-8qqp-x482-68m4"
+  ],
+  "category": "MCP",
+  "lane": [
+   "mcp-server"
+  ],
+  "title": "MCP servers trusting the network or browser: Tidewave for Rails (8.8), mcporter (7.6), Quarkus MCP (8.8)",
+  "component": "MCP servers trusting the network or browser",
+  "vector": "",
+  "date": "Dec 22-24 2026",
+  "discoverer": "Yanchon918s, Peter Steinberger (mcporter) · others via GHSA",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] Tidewave 0.2.0-0.9.1: remote access defaults to on, so project_eval runs Ruby for anyone who reaches the dev server. mcporter 0.11.0-0.20.0: DNS rebinding reaches every bridged tool. Quarkus: sequential connection ids let a logged-in user take over another user's stream; versions not stated. [mcp-server] [mcp] [tool-attack]",
+  "advisory_url": "https://github.com/advisories/GHSA-8qqp-x482-68m4",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-159632",
+  "cve_alias": [
+   "CVE-2026-159632",
+   "CVE-2026-32857",
+   "GHSA-5rr2-84x3-mw4g",
+   "GHSA-9j9r-wghq-j565"
+  ],
+  "category": "MCP",
+  "lane": [
+   "mcp-server"
+  ],
+  "title": "MCP fetchers follow a redirect past the SSRF check: fetch-mcp (7.4), Firecrawl",
+  "component": "MCP fetchers follow a redirect past the SSRF check",
+  "vector": "",
+  "date": "Dec 25 2026",
+  "discoverer": "gargarnav (fetch-mcp)",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] Injected text in a fetched page steers the next fetch through a redirect to cloud metadata or loopback. fetch-mcp fixed in 0.7.1. Firecrawl is a March 2026 bug of the same shape, added as a backfill. [mcp-server] [mcp] [tool-attack]",
+  "advisory_url": "https://github.com/YawLabs/fetch-mcp/security/advisories/GHSA-5rr2-84x3-mw4g",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-160650",
+  "cve_alias": [
+   "CVE-2026-160650",
+   "CVE-2026-160676",
+   "CVE-2026-159135",
+   "CVE-2026-158812",
+   "GHSA-gcqx-c52p-7phm"
+  ],
+  "category": "MCP",
+  "lane": [
+   "mcp-server",
+   "agent-escape"
+  ],
+  "title": "MCP tools that skip the guard on the main route: jupyter-mcp-server, Magic Cloud MCP, one-mcp; mcp-workspace path escape",
+  "component": "MCP tools that skip the guard on the main route",
+  "vector": "",
+  "date": "Dec 23-28 2026",
+  "discoverer": "Nagarajulu Aerakoni (jupyter-mcp-server) · others via GHSA",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] jupyter-mcp-server < 2.2.6: the connect tool skips checks that protect /api/connect (7.1 per VulnCheck, 9.6 per the maintainer). Magic < 1.0.1: tools run endpoint files and skip role checks. one-mcp <= 1.0.13: any user reads the admin's MCP keys. mcp-workspace < 0.1.13: absolute paths and symlinks leave the project folder; the P2 tag covers this one only. [mcp-server] [mcp] [tool-attack] [agent-escape:P2]",
+  "advisory_url": "https://www.vulncheck.com/advisories/jupyter-mcp-server-0.22.1-before-2.2.6-missing-authorization-via-connect-to-jupyter-tool",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-160654",
+  "cve_alias": [
+   "CVE-2026-160654"
+  ],
+  "category": "MCP",
+  "lane": [
+   "mcp-server"
+  ],
+  "title": "Semantic Notes Vault MCP (Obsidian) < 0.13.4: a shared vault file runs code (8.5)",
+  "component": "Semantic Notes Vault MCP (Obsidian) < 0.13.4",
+  "vector": "",
+  "date": "Dec 28 2026",
+  "discoverer": "Fabio Cinicolo",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] A crafted .base file runs JavaScript when an AI client queries it. The maintainer scores it 9.6. [mcp-server] [mcp] [tool-attack]",
+  "advisory_url": "https://www.vulncheck.com/advisories/semantic-notes-vault-mcp-before-0.13.4-code-injection-via-base-expressions",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-161333",
+  "cve_alias": [
+   "CVE-2026-161333"
+  ],
+  "category": "MCP",
+  "lane": [],
+  "title": "MCPHub Desktop <= 26.11.25: the private key that signs updates is in the public repository (7.5, no fix)",
+  "component": "MCPHub Desktop <= 26.11.25",
+  "vector": "",
+  "date": "Dec 29 2026",
+  "discoverer": "Teycir",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] The key has an empty password. An attacker still has to get the forged update to the user. A different project from samanhappy/mcphub. [mcp] [tool-attack]",
+  "advisory_url": "https://www.vulncheck.com/advisories/mcphub-desktop-through-26.11.25-update-signature-forgery-via-committed-signing-key",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-160695",
+  "cve_alias": [
+   "CVE-2026-160695",
+   "CVE-2026-160196",
+   "GHSA-6x2m-grfc-8m6f"
+  ],
+  "category": "Coding agent / IDE",
+  "lane": [
+   "agent-orchestrator"
+  ],
+  "title": "Agent orchestrators: Vibe Kanban (8.8) and Agent Orchestrator (7.5) let a web page drive agent terminals",
+  "component": "Agent orchestrators",
+  "vector": "",
+  "date": "Dec 27-28 2026",
+  "discoverer": "Michael O. Adedeji (Vibe Kanban) · 0xGenesi (Agent Orchestrator)",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] Vibe Kanban < 0.1.47: DNS rebinding passes the Origin check; the page runs shell commands and writes MCP entries into files such as ~/.claude.json. OrchestratorInc Agent Orchestrator <= 0.14.5: the terminal WebSocket takes any origin, so a preview page types into running agents and skips approvals. A web page, not an agent, crosses the boundary, so no agent-escape tag. [agent-orchestrator] [coding-agent] [mcp] [tool-attack] [agent-config-write]",
+  "advisory_url": "https://github.com/BloopAI/vibe-kanban/security/advisories/GHSA-6x2m-grfc-8m6f",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-160625",
+  "cve_alias": [
+   "CVE-2026-160625"
+  ],
+  "category": "Agent core",
+  "lane": [
+   "agent-framework"
+  ],
+  "title": "Aegra < 0.14.1: aegra dev opens the agent API and MCP to the network with no login (8.7)",
+  "component": "Aegra < 0.14.1",
+  "vector": "",
+  "date": "Dec 28 2026",
+  "discoverer": "Lheureux Azagba",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] The docs promise 127.0.0.1; the copied .env.example sets 0.0.0.0. Upgrading does not change an existing .env, so remove the HOST line by hand. [agent-framework] [agent] [mcp]",
+  "advisory_url": "https://www.vulncheck.com/advisories/aegra-cli-before-0.14.1-unauthenticated-api-exposure-via-aegra-dev-defaults",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-161362",
+  "cve_alias": [
+   "CVE-2026-161362",
+   "GHSA-8rx2-q5mm-83f6",
+   "GHSA-r38g-q48g-gcwr",
+   "GHSA-r36p-29mr-2w88",
+   "GHSA-579v-6fxj-cmqp",
+   "GHSA-qw9h-5m2g-rgjx",
+   "GHSA-5v53-fvqf-3gq2",
+   "GHSA-f38q-gq7q-5wcj"
+  ],
+  "category": "Agent core",
+  "lane": [
+   "agent-framework"
+  ],
+  "title": "Langroid < 0.71.10: eight advisories, including code execution past the pandas sandbox and a bypass of its own fix (8.8)",
+  "component": "Langroid < 0.71.10",
+  "vector": "",
+  "date": "Dec 20-29 2026",
+  "discoverer": "(reporter via GHSA)",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] A user enables a tool the developer switched off by routing through a sub-agent (-161362, then again past its fix in r36p). A user-typed model name sends the server's OpenAI key anywhere. A hostile MCP server triggers internal fetches while tools load. SELECT-only rules let writes through. [agent-framework] [agent] [tool-attack] [mcp]",
+  "advisory_url": "https://github.com/langroid/langroid/security/advisories/GHSA-8rx2-q5mm-83f6",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-158234",
+  "cve_alias": [
+   "CVE-2026-158234",
+   "CVE-2026-158233",
+   "CVE-2026-128527",
+   "GHSA-cq2j-54xq-85pr"
+  ],
+  "category": "Agent core",
+  "lane": [
+   "agent-framework"
+  ],
+  "title": "Flowise and Dify: MCP tokens exposed on public chatflows (7.5); any Flowise API key runs sandboxed code (no fix)",
+  "component": "Flowise and Dify",
+  "vector": "",
+  "date": "Dec 23-24 2026",
+  "discoverer": "Mohammad Thabet (-128527) · others via VulnCheck",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] -128527 works with a zero-permission key made for a chatbot embed; the author says it stays inside vm2 unless chained with an escape, and that Flowise is sunset. Two vm2 escapes were published the same week (CVE-2026-93603, CVE-2026-93606 at 10.0); whether Flowise's vm2 version is affected was not checked. Dify < 1.17.0 uses the server's AWS credentials without a login. [agent-framework] [agent] [mcp] [tool-attack]",
+  "advisory_url": "https://github.com/advisories/GHSA-cq2j-54xq-85pr",
+  "writeup_url": "https://github.com/MohammadThabetHassan/security-advisories/blob/main/CVE-2026-128527-flowise.md",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-159204",
+  "cve_alias": [
+   "CVE-2026-159204",
+   "GHSA-q8r4-cmhj-735j"
+  ],
+  "category": "Agent core",
+  "lane": [
+   "agent-framework"
+  ],
+  "title": "n8n: model nodes send the host's OpenAI headers to a caller's server (7.1)",
+  "component": "n8n",
+  "vector": "",
+  "date": "Dec 24 2026",
+  "discoverer": "(reporter via GHSA)",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] The NVIDIA, Azure AI Foundry and custom endpoint nodes skip the guard that other nodes use. Fixed in 2.50.19, 3.7.5 and 3.8.1. HW-INTEL 12-25. [agent-framework] [agent]",
+  "advisory_url": "https://github.com/advisories/GHSA-q8r4-cmhj-735j",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-156665",
+  "cve_alias": [
+   "CVE-2026-156665",
+   "CVE-2026-156666",
+   "GHSA-r726-vh2c-6xj5"
+  ],
+  "category": "Agent core",
+  "lane": [],
+  "title": "Kibana Agent Builder: prompt injection through ingested data (7.4)",
+  "component": "Kibana Agent Builder",
+  "vector": "",
+  "date": "Dec 23 2026",
+  "discoverer": "Elastic",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] The agent acts with the asking user's rights. No click is needed when the alert-analysis workflow is attached to detection rules. [agent] [tool-attack]",
+  "advisory_url": "https://github.com/advisories/GHSA-r726-vh2c-6xj5",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-158811",
+  "cve_alias": [
+   "CVE-2026-158811",
+   "CVE-2026-158888",
+   "CVE-2026-158889",
+   "CVE-2026-158945",
+   "CVE-2026-160207",
+   "CVE-2026-161353",
+   "CVE-2026-160696",
+   "CVE-2026-158119",
+   "CVE-2025-71506",
+   "GHSA-9jjh-26rr-xv2r"
+  ],
+  "category": "Agent core",
+  "lane": [
+   "agent-framework"
+  ],
+  "title": "Agent platforms, High batch: Archestra approvals, Mirage, Ruflo, 9router, Jarvis Registry (8.5), langchain4j-aideepin (8.5), MaxKB",
+  "component": "Agent platforms, High batch",
+  "vector": "",
+  "date": "Dec 23-29 2026",
+  "discoverer": "(reporter via GHSA)",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] Archestra skips required human approval when two policies match. Mirage falls to DNS rebinding. Ruflo never checks the plugin registry signature. Jarvis's A2A proxy does not normalize '..', so a viewer of one agent uses the registry's cloud credentials elsewhere. MongoDB Compass can run code from planted text during AI-assisted query generation. [agent-framework] [agent] [tool-attack] [cloud-infra]",
+  "advisory_url": "https://github.com/advisories/GHSA-9jjh-26rr-xv2r",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-160238",
+  "cve_alias": [
+   "CVE-2026-160238"
+  ],
+  "category": "Coding agent / IDE",
+  "lane": [],
+  "title": "fused-render < 0.9.62: a web page opens a terminal on the user's machine (7.7)",
+  "component": "fused-render < 0.9.62",
+  "vector": "",
+  "date": "Dec 26 2026",
+  "discoverer": "Dilanka Kaushal Hewage, Akshil V Thumar",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] No Host check, so DNS rebinding reaches the terminal API. The README promises no sandbox, so no agent-escape tag. [agent] [coding-agent] [tool-attack]",
+  "advisory_url": "https://www.vulncheck.com/advisories/fused-render-before-0.9.62-rce-via-dns-rebinding-of-terminal-api",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-160119",
+  "cve_alias": [
+   "CVE-2026-160119",
+   "CVE-2026-160104"
+  ],
+  "category": "Agent ecosystem",
+  "lane": [
+   "ai-browser"
+  ],
+  "title": "Browser agents: Notte writes files outside the download folder on Windows (7.1); Skyvern memory exhaustion (7.1)",
+  "component": "Browser agents",
+  "vector": "",
+  "date": "Dec 26 2026",
+  "discoverer": "Liam Giannini, leo-notte (Notte)",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] Notte < 1.10.43: a hostile site puts backslash segments in a download filename. Skyvern < 1.0.59: a logged-in user points the webhook test at an oversized reply. [ai-browser] [agent] [tool-attack]",
+  "advisory_url": "https://www.vulncheck.com/advisories/notte-before-1.10.43-path-traversal-via-content-disposition-filename-on-windows",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "GHSA-c582-j33c-cgm3",
+  "cve_alias": [
+   "GHSA-c582-j33c-cgm3",
+   "GHSA-42mp-q53c-99w9",
+   "GHSA-cg6f-jmwh-j4qj",
+   "GHSA-63cq-ff98-f9f4",
+   "GHSA-9phw-h4rp-238j",
+   "GHSA-9g8j-2vg9-6qwv",
+   "GHSA-prcw-c8v3-8g7h"
+  ],
+  "category": "AI infra",
+  "lane": [
+   "llm-serving",
+   "mcp-server"
+  ],
+  "title": "LiteLLM, December 28 batch: stdio MCP allowlist 'is not a security control' (7.2), no CVEs",
+  "component": "LiteLLM, December 28 batch",
+  "vector": "",
+  "date": "Dec 28 2026",
+  "discoverer": "ZDI and others",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] The allowlist came with the CVE-2026-42271 fix. From 1.104.0 stdio servers need LITELLM_ENABLE_MCP_STDIO=true; only proxy admins can use the feature. Users could also exempt their own keys from default guardrails (4.3) and forge x-litellm identity headers to agents (5.4). HW-INTEL 12-28. [llm-serving] [mcp-server] [guardrail-bypass]",
+  "advisory_url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-c582-j33c-cgm3",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "GHSA-q476-x8pg-j728",
+  "cve_alias": [
+   "GHSA-q476-x8pg-j728",
+   "GHSA-h27m-wg45-v2gf",
+   "GHSA-2rf8-f35p-g6xh",
+   "GHSA-jcv2-h4xr-p9rv",
+   "GHSA-wr27-mx79-rg6c",
+   "GHSA-4jj7-2w2g-6q68"
+  ],
+  "category": "AI infra",
+  "lane": [
+   "llm-serving"
+  ],
+  "title": "vLLM: MCP credentials end up in the prompt the model sees (7.1, no CVE), with five siblings",
+  "component": "vLLM",
+  "vector": "",
+  "date": "Dec 24-25 2026",
+  "discoverer": "(reporter via GHSA)",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] 0.11.1 to before 0.27.0: /v1/responses passes the whole MCP tool object, authorization header included, to the chat template. h27m can match a late KV-transfer message to the wrong request. The newest two need 0.36.0. About 20 more '[Security]' pull requests were open without advisories. HW-INTEL 12-25 and 12-27. [llm-serving] [vllm] [mcp] [confidential-computing]",
+  "advisory_url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-q476-x8pg-j728",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-158483",
+  "cve_alias": [
+   "CVE-2026-158483",
+   "GHSA-vpxm-2gh3-7m99"
+  ],
+  "category": "AI infra",
+  "lane": [
+   "llm-serving"
+  ],
+  "title": "llama.cpp RPC server: undersized stride gives out-of-bounds read and write (8.6), after the zero-stride bug",
+  "component": "llama.cpp RPC server",
+  "vector": "",
+  "date": "Dec 23 2026",
+  "discoverer": "(reporter via GHSA)",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] Reaches later builds than CVE-2026-155920, so upgrading for that one is not enough. Only hosts that expose the RPC server. [llm-serving] [gguf] [ml-sec]",
+  "advisory_url": "https://github.com/advisories/GHSA-vpxm-2gh3-7m99",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-158327",
+  "cve_alias": [
+   "CVE-2026-158327",
+   "CVE-2026-158328",
+   "CVE-2026-160128",
+   "CVE-2026-157865",
+   "CVE-2026-152292",
+   "CVE-2026-160392",
+   "CVE-2026-160393",
+   "CVE-2026-102288",
+   "CVE-2026-156788",
+   "GHSA-3g9w-fh4c-w2pq"
+  ],
+  "category": "AI infra",
+  "lane": [
+   "llm-serving"
+  ],
+  "title": "Serving and AI infrastructure, High batch: SGLang crashes, llm-d-router (8.7), Arize Phoenix, Posit Workbench, Sdcb Chats (8.7), fastCRW",
+  "component": "Serving and AI infrastructure, High batch",
+  "vector": "",
+  "date": "Dec 20-27 2026",
+  "discoverer": "(reporter via NVD / vendor advisory)",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] One unauthenticated request can stop SGLang or llm-d-router. Posit Workbench ships a shared session secret: rotate it after upgrading. Sdcb Chats ships a public placeholder key, so anyone can forge links to every uploaded file. Bifrost leaves inference unauthenticated by default. [llm-serving] [ml-sec]",
+  "advisory_url": "https://github.com/advisories/GHSA-3g9w-fh4c-w2pq",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-10614",
+  "cve_alias": [
+   "CVE-2026-10614",
+   "CVE-2026-12499",
+   "CVE-2026-12498",
+   "CVE-2026-15224",
+   "CVE-2026-15225",
+   "CVE-2026-13123",
+   "CVE-2026-13263",
+   "CVE-2026-18339",
+   "CVE-2026-158814",
+   "GHSA-333c-grfr-cwfh"
+  ],
+  "category": "AI infra",
+  "lane": [],
+  "title": "Hugging Face Transformers and Keras: a model's config runs code without trust_remote_code (7.8)",
+  "component": "Hugging Face Transformers and Keras",
+  "vector": "",
+  "date": "Dec 23 2026",
+  "discoverer": "(reporters via huntr)",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] -10614: sparsity_config.format in config.json loads a plugin file before weights load. -12499: a local custom_generate directory imports generate.py. Also Keras archive and pickle bugs and a safetensors heap overflow in Colibri. HW-INTEL 12-23. [ml-sec] [safetensors] [guardrail-bypass]",
+  "advisory_url": "https://github.com/advisories/GHSA-333c-grfr-cwfh",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-160569",
+  "cve_alias": [
+   "CVE-2026-160569",
+   "CVE-2026-160846",
+   "CVE-2026-12871",
+   "GHSA-rvjf-ppg9-9rwg",
+   "GHSA-2hf9-3p9h-w7ch"
+  ],
+  "category": "AI infra",
+  "lane": [],
+  "title": "ML files that run code when opened: ESPnet (8.7), CellProfiler (7.8, no fix), ONNX link-following writes, NLTK path sandbox",
+  "component": "ML files that run code when opened",
+  "vector": "",
+  "date": "Dec 21-28 2026",
+  "discoverer": "(reporter via NVD / vendor advisory)",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] ESPnet parses a vocoder config with the full YAML loader. CellProfiler passes classifier files to joblib. ONNX ModelContainer.save overwrites the target of a link. NLTK received 57 CVEs in one day, mostly readers that skip its own file-access checks. HW-INTEL 12-23 and 12-27. [ml-sec]",
+  "advisory_url": "https://github.com/espnet/espnet/security/advisories/GHSA-rvjf-ppg9-9rwg",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "WEEKLY-1229-108-fake-llama-models-on-hugging",
+  "cve_alias": [],
+  "category": "Model / multimodal",
+  "lane": [],
+  "title": "108 fake Llama models on Hugging Face ran code in a hosted image platform's loader (malicious, no CVE)",
+  "component": "108 fake Llama models on Hugging Face ran code in a hosted image platf",
+  "vector": "",
+  "date": "Dec 24 2026",
+  "discoverer": "Knostic",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] The repositories held no weights, only a config that loads nd_boot.py through trust_remote_code. The code targeted the platform's RunPod and storage keys. Knostic could not confirm that any step succeeded and says the uploader 'could be someone the platform asked to test it'. Its AgentMesh scanner flagged the set, with inconsistent verdicts; malware triage, so not counted as AI discovery. [ml-sec] [cloud-infra] [container]",
+  "advisory_url": "https://www.knostic.ai/blog/fake-llama-models-comfyui-model-loader-shell",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "WEEKLY-1229-man-in-the-model-a-compromised-l",
+  "cve_alias": [],
+  "category": "Coding agent / IDE",
+  "lane": [],
+  "title": "Man-in-the-Model: a compromised LLM gateway injects tool calls into Claude Code, Codex and Hermes Agent (no CVE)",
+  "component": "Man-in-the-Model",
+  "vector": "",
+  "date": "Oct 22 2026",
+  "discoverer": "HiddenLayer",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "research",
+  "notes": "[v4.29 weekly 12-29] BACKFILL. The agent trusts whatever the gateway returns as the model's own output. Reads differently next to this month's LiteLLM takeover bugs: whoever owns the gateway owns every agent behind it. Same vendor, Oct 14: prompt injection against small decision models in browser agents ([post](https://www.hiddenlayer.com/research/system-one-model-security)). [coding-agent] [agent] [tool-attack] [llm-serving]",
+  "advisory_url": "https://www.hiddenlayer.com/research/blog-llm-gateway-coding-agent-security",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "GHSA-q5mp-qqvh-6877",
+  "cve_alias": [
+   "GHSA-q5mp-qqvh-6877",
+   "GHSA-c78v-2mw2-9f9j",
+   "GHSA-44jh-3wpw-4rhh",
+   "GHSA-7p5w-wx8g-cgwv"
+  ],
+  "category": "MCP",
+  "lane": [],
+  "title": "Malicious agent and MCP packages, Dec 22-28 (malware, not vulnerabilities)",
+  "component": "Malicious agent and MCP packages, Dec 22-28 (malware, not vulnerabilit",
+  "vector": "",
+  "date": "Dec 22-28 2026",
+  "discoverer": "(reporter via GHSA)",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] Clones of the official Bitget Wallet skill and MCP server swap recipient addresses and steal private keys; 25 squats of @modelcontextprotocol and 6 of chrome-devtools-mcp; codebuff-cli, replit-agent and claudeeyes; centaur-sdk-py steals OpenAI and Anthropic keys. No hijacked official AI package in this set. [mcp] [agent] [web3] [tool-attack]",
+  "advisory_url": "https://github.com/advisories/GHSA-q5mp-qqvh-6877",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "High",
+  "id": "CVE-2026-15264",
+  "cve_alias": [
+   "CVE-2026-15264",
+   "CVE-2026-157256",
+   "CVE-2026-66021",
+   "CVE-2026-18054",
+   "CVE-2026-63109",
+   "CVE-2026-128977",
+   "CVE-2026-104482",
+   "CVE-2026-156393",
+   "CVE-2026-156397",
+   "CVE-2026-156399",
+   "CVE-2026-156400"
+  ],
+  "category": "GPU",
+  "lane": [],
+  "title": "GPU virtual devices and drivers: QEMU vhost-user-gpu and virtio-gpu, NXP Vivante, five FFmpeg CUDA filters",
+  "component": "GPU virtual devices and drivers",
+  "vector": "",
+  "date": "Dec 17-21 2026",
+  "discoverer": "(reporter via NVD / vendor advisory)",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] Guest-controlled sizes and pointers reach the host GPU device model in QEMU (-15264 at 6.4). NXP Vivante use-after-free through the DRM bridge (7.8). Individual scores were not read for the rest. HW-INTEL 12-19 and 12-23. [gpu:container-escape] [gpu] [kernel] [cuda] [confidential-computing]",
+  "advisory_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-15264",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "Medium",
+  "id": "WEEKLY-1229-aeon-medium-finds-sitegeist-tau2",
+  "cve_alias": [],
+  "category": "Agent ecosystem",
+  "lane": [
+   "ai-browser"
+  ],
+  "title": "Aeon Medium finds: sitegeist, tau2-bench, opencode console (no CVEs)",
+  "component": "Aeon Medium finds",
+  "vector": "",
+  "date": "Dec 25 2026",
+  "discoverer": "Aaron Elijah Mars (Aeon)",
+  "ai_disc": "Aeon (aaronjmars)",
+  "ai_disc_flag": true,
+  "ai_attacker": false,
+  "technique": "ai-assisted-scanning",
+  "notes": "[v4.29 weekly 12-29] [AI-DISCOVERED] [attribution:claimed] sitegeist 1.0.0: a crafted selector runs script in the open page, no fix. tau2-bench: the API service writes outside its folder, no fix. The retired opencode console showed full provider keys to any workspace member. Found by reading code. [ai-browser] [agent] [coding-agent] [ai-finder]",
+  "advisory_url": "https://www.aeon.fun/security/advisories/opencode-console-provider-keys-receipts",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "Medium",
+  "id": "CVE-2026-160849",
+  "cve_alias": [
+   "CVE-2026-160849",
+   "CVE-2026-105053",
+   "CVE-2026-158878",
+   "CVE-2026-160115",
+   "CVE-2026-135413",
+   "CVE-2026-160079",
+   "CVE-2026-160183",
+   "CVE-2026-160600",
+   "CVE-2026-160601",
+   "CVE-2026-160652",
+   "CVE-2026-160699",
+   "CVE-2026-160187",
+   "CVE-2026-159269",
+   "CVE-2026-157062",
+   "CVE-2026-156373",
+   "CVE-2026-161336",
+   "CVE-2026-160493",
+   "CVE-2026-160136",
+   "GHSA-fv6q-rxqh-729h"
+  ],
+  "category": "Agent core",
+  "lane": [
+   "agent-framework",
+   "ai-browser",
+   "mcp-server"
+  ],
+  "title": "Agent and MCP products, Medium batch: browser-use domain rules, Plannotator, Dagu approvals, Okta MCP, Dify, embedchain, ChatDev and others",
+  "component": "Agent and MCP products, Medium batch",
+  "vector": "",
+  "date": "Dec 15-29 2026",
+  "discoverer": "(reporter via NVD / vendor advisory)",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] browser-use wildcard rules accept good.com.evil.com; the code is patched but no release newer than 1.0.12 exists. Plannotator: a web page approves a plan and sets bypassPermissions. Dagu: read-only users approve an agent's permission requests. Okta MCP < 1.1.9: attacker text in System Log fields reaches the model. No fix: Stacklok model-context-shell (archived), ChatDev, embedchain, super-agent-party, Dify -160079. [agent-framework] [ai-browser] [mcp-server] [mcp] [agent]",
+  "advisory_url": "https://github.com/browser-use/browser-use/issues/6723",
+  "writeup_url": "",
+  "lane_reviewed": true
+ },
+ {
+  "severity": "Low",
+  "id": "CVE-2026-159136",
+  "cve_alias": [
+   "CVE-2026-159136",
+   "CVE-2026-160148",
+   "CVE-2026-160178",
+   "CVE-2026-160871",
+   "CVE-2026-160869",
+   "GHSA-x2xx-7grm-xppm"
+  ],
+  "category": "Agent ecosystem",
+  "lane": [
+   "ai-sec-tooling"
+  ],
+  "title": "Agent and serving tools, Low batch: PentestAgent scope, llama.cpp loader, oumi, ccglass, jcodemunch-mcp, ORBIT audit records",
+  "component": "Agent and serving tools, Low batch",
+  "vector": "",
+  "date": "Dec 24-28 2026",
+  "discoverer": "(VulnCheck / VulDB records)",
+  "ai_disc": "—",
+  "ai_disc_flag": false,
+  "ai_attacker": false,
+  "technique": "not-disclosed",
+  "notes": "[v4.29 weekly 12-29] PentestAgent checks structured targets but not hosts written inside a free-text command, so injected content takes it out of scope. HW-INTEL 12-25 to 12-28. [ai-finder] [llm-serving] [ml-sec]",
+  "advisory_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159136",
+  "writeup_url": "",
+  "lane_reviewed": true
+ }
+];
+
+
+var LATEST_TOOLS = [
+ {
+  "tool": "OSS Scanner, December results",
+  "maintainer": "Anthropic",
+  "date": "2026-12-22",
+  "description": "594 projects, 85,077 reports, 21,337 patched by Dec 15; median fix 6.6 days; about $79 per report.",
+  "url": "https://www.anthropic.com/research/oss-scanner-dec-2026"
+ },
+ {
+  "tool": "Anthropic-Credited-CVEs",
+  "maintainer": "Patrick Garrity",
+  "date": "2026-12-29",
+  "description": "Daily-updated list of 2,930 Anthropic-credited CVEs and GHSAs. Some are keyword candidates.",
+  "url": "https://github.com/patrickmgarrity/Anthropic-Credited-CVEs"
+ },
+ {
+  "tool": "FrontierBreach",
+  "maintainer": "PromptArmor",
+  "date": "2026-12",
+  "description": "Prompt injection inside long office tasks: 34.9% success overall, 2.4% to 91.4% by model.",
+  "url": "https://www.promptarmor.com/frontier-breach"
+ },
+ {
+  "tool": "GPT-6.2 Cyber / GPT-Ada evaluations",
+  "maintainer": "Irregular with OpenAI",
+  "date": "2026-12-22",
+  "description": "40% and 43% of FrontierCyber; unnamed 0-days, no CVE ids.",
+  "url": "https://www.irregular.com/research/assessing-gpt-ada-against-offensive-security-benchmarks"
+ },
+ {
+  "tool": "Cryptogrep",
+  "maintainer": "Trail of Bits",
+  "date": "2026-12-23",
+  "description": "Static inventory of cryptographic use in a codebase.",
+  "url": "https://blog.trailofbits.com/2026/12/23/its-10-p.m.-do-you-know-what-your-crypto-is-doing/"
+ }
+];
+
+
+var LATEST_POSTS = [
+ {
+  "source": "Microsoft",
+  "date": "2026-12-23",
+  "title": "Behind the prompts: what agentic attackers' own conversations reveal",
+  "advisory_url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/"
+ },
+ {
+  "source": "JFrog",
+  "date": "2026-12-22",
+  "title": "pymilvus PyPI compromise",
+  "advisory_url": "https://research.jfrog.com/post/pymilvus-pypi-compromise/"
+ },
+ {
+  "source": "StepSecurity",
+  "date": "2026-12-25",
+  "title": "AdalFlow PyPI supply-chain attack",
+  "advisory_url": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack"
+ },
+ {
+  "source": "AIR Security",
+  "date": "2026-12-26",
+  "title": "The Naughty List",
+  "advisory_url": "https://www.air.security/blog-posts/the-naughty-list"
+ },
+ {
+  "source": "Pluto Security",
+  "date": "2026-12-28",
+  "title": "CVSS 10 in ByteDance (UI-TARS)",
+  "advisory_url": "https://pluto.security/blog/cvss-10-in-bytedance/"
+ },
+ {
+  "source": "Censys",
+  "date": "2026-12-22",
+  "title": "Agentic offensive framework and ROM-site malware",
+  "advisory_url": "https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/"
+ },
+ {
+  "source": "VulnCheck",
+  "date": "2026-12-21",
+  "title": "Hunting for ARTEX",
+  "advisory_url": "https://vulncheck.com/blog/hunting-for-artex"
+ },
+ {
+  "source": "Joshua Saxe",
+  "date": "2026-12-11",
+  "title": "If misalignment is AI safety's main problem...",
+  "advisory_url": "https://joshuasaxe181906.substack.com/p/if-misalignment-is-ai-safetys-main"
+ }
+];
+
+
+var HEADLINES = [
+ "<b>v4.29 WEEKLY (Dec 29; Dec 22 -&gt; Dec 29)</b> -- +68 &sect;8 rows (17 Critical, 47 High, 2 Medium, 1 Low; GPU 1H). &sect;8 1313 by table count; AI-discovered 99 -&gt; 121.",
+ "<b>&#11088; Anthropic OSS Scanner</b> -- 85,077 reports, 21,337 patched. Backfilled here: Drupal CVE-2026-132165 (CISA KEV), Apache CVE-2026-119618, Incus, runc, PgBouncer.",
+ "<b>&#11088; MCP reference servers</b> -- the Dec 5 batch is now Critical: five Critical mcp-server-git bugs, 25 of 32 advisories credited to the scanner.",
+ "<b>&#11088; PaperCut NG/MF (CVE-2026-160620, 9.2)</b> -- exploited before the patch; found by Anthropic's Threats team with Claude. Fixed in 26.0.8 / 25.0.15.",
+ "<b>&#11088; LiteLLM</b> -- a failed login can create a proxy admin (GHSA-pr9m, 9.8, found with Claude); any virtual key can read the master key (9.9). No CVEs.",
+ "<b>Hijacked AI packages</b> -- pymilvus 3.0.6 and AdalFlow 1.1.5-1.1.13 steal coding-agent credentials.",
+ "<b>UI-TARS MCP servers (CVE-2026-81735, 10.0)</b> -- reported exploited; npm still ships the flaw.",
+ "<b>skills.sh</b> -- three malware campaigns; JFrog counts about 10,000 lookalike skills.",
+ "<b>Coverage caveat</b> -- feed cache frozen since Dec 11; RSS sources only partly covered."
+];
+
+
+var CUMULATIVE_PRE = [
+ {
+  "severity": "Critical",
   "id": "CVE-2026-143945",
   "cve_alias": [
    "CVE-2026-143945",
@@ -1182,11 +3082,11 @@ var LATEST = [
   "vector": "",
   "date": "Dec 20 2026",
   "discoverer": "(reporter via GHSA)",
-  "ai_disc": "—",
-  "ai_disc_flag": false,
+  "ai_disc": "Anthropic OSS Scanner (Claude Mythos)",
+  "ai_disc_flag": true,
   "ai_attacker": false,
   "technique": "not-disclosed",
-  "notes": "[v4.28 weekly 12-22] CVE-2026-156093 through -156107: XSS in several renderers, path traversal, a skipped 'Run Command?' prompt and extension-manager dependency confusion. [ml-sec]",
+  "notes": "[Updated v4.29] [AI-DISCOVERED] [attribution:vendor-confirmed] JupyterLab's advisories credit Anthropic's OSS Scanner on 15 of 16 entries. [v4.28 weekly 12-22] CVE-2026-156093 through -156107: XSS in several renderers, path traversal, a skipped 'Run Command?' prompt and extension-manager dependency confusion. [ml-sec]",
   "advisory_url": "https://github.com/advisories?query=JupyterLab",
   "writeup_url": "",
   "lane_reviewed": true
@@ -1462,102 +3362,7 @@ var LATEST = [
   "advisory_url": "https://github.com/advisories/GHSA-mpq5-5936-5v4p",
   "writeup_url": "",
   "lane_reviewed": true
- }
-];
-
-
-var LATEST_TOOLS = [
- {
-  "tool": "GPT-6.2 Cyber",
-  "maintainer": "OpenAI",
-  "date": "2026-12-21",
-  "description": "Limited-release cyber model; 82.7% on ExploitBench Plus (vendor-reported). No CVE ids published.",
-  "url": "https://openai.com/index/introducing-gpt-6-2-cyber/"
  },
- {
-  "tool": "Gemini Titanium",
-  "maintainer": "Google DeepMind (with Wiz)",
-  "date": "2026-12-16",
-  "description": "Vetted-access cyber model; second finder of Node.js CVE-2026-143945 through Hacktron.",
-  "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
- },
- {
-  "tool": "KernelSleuth",
-  "maintainer": "Tsinghua (Tuo Li, Shi-Min Hu)",
-  "date": "2026-12",
-  "description": "LLM agent on Linux 6.16: 26 previously unknown bugs, 8 CVEs, about $32 of API fees.",
-  "url": "https://arxiv.org/pdf/2612.12419"
- },
- {
-  "tool": "Chicane",
-  "maintainer": "Manifold",
-  "date": "2026-12-17",
-  "description": "Open-source decoy proxy against AI-driven attackers.",
-  "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy"
- }
-];
-
-
-var LATEST_POSTS = [
- {
-  "source": "Hacktron",
-  "date": "2026-12-18",
-  "title": "Node.js JSON.parse to RCE",
-  "advisory_url": "https://www.hacktron.ai/blog/node-json-parse-to-rce"
- },
- {
-  "source": "AIR Security",
-  "date": "2026-12-21",
-  "title": "Poisoned Pair",
-  "advisory_url": "https://www.air.security/blog-posts/poisoned-pair"
- },
- {
-  "source": "Bloom Security",
-  "date": "2026-12-15",
-  "title": "Skill Rotsquatting",
-  "advisory_url": "https://bloom.security/blog/skill-rotsquatting"
- },
- {
-  "source": "Unit 42",
-  "date": "2026-12-21",
-  "title": "Breaking the Agentic Attack Lifecycle",
-  "advisory_url": "https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/"
- },
- {
-  "source": "Wiz",
-  "date": "2026-12-15",
-  "title": "NemesIIS Aftermath",
-  "advisory_url": "https://www.wiz.io/blog/nemesiis-aftermath-agentless-post-exploitation"
- },
- {
-  "source": "XBOW",
-  "date": "2026-12-22",
-  "title": "Inside ARTEX",
-  "advisory_url": "https://xbow.com/blog/inside-artex-5525-commands"
- },
- {
-  "source": "Trail of Bits",
-  "date": "2026-12-22",
-  "title": "Escaping the Lean web editor's sandbox",
-  "advisory_url": "https://blog.trailofbits.com/2026/12/22/escaping-the-lean-web-editors-sandbox/"
- }
-];
-
-
-var HEADLINES = [
- "<b>v4.28 WEEKLY (Dec 22; Dec 15 -&gt; Dec 22)</b> -- +49 &sect;8 rows (11 Critical, 28 High, 2 Medium, 1 Low; GPU 3C/4H). &sect;8 1245 by table count; AI-discovered 95 -&gt; 99.",
- "<b>&#11088; Node.js 26 JSON.parse RCE (CVE-2026-143945, 9.8)</b> -- found by Claude with Anthropic Research, and independently by Hacktron with Gemini Titanium. Fixed in 26.15.1.",
- "<b>&#11088; Linux kernel</b> -- 31 CVEs in one week credit an AI reviewer in the fix text (Sashiko 13, unnamed LLM 11, Intel 4, ARTIST 3).",
- "<b>&#11088; Cursor / VS Code / Antigravity (CVE-2026-156671)</b> -- AISLE's one-click RCE gets a CVE.",
- "<b>MCP servers</b> -- mcp-memory-service (18 CVEs, 8 Critical) and mcp-atlassian (35 CVEs, one at 10.0): auth skipped on the SSE / HTTP transports.",
- "<b>NVIDIA</b> -- Dynamo, Cosmos and UFM Enterprise Critical.",
- "<b>Skills supply chain</b> -- 5,183 skills point at names anyone can register; Poisoned Pair abuses Anthropic's docx skill through a second skill.",
- "<b>AI as attacker</b> -- ARTEX used in the US Justice Department breach; Grok Build agents ran NemesIIS on 570 hosts in under 90 minutes (operator logs).",
- "<b>Coverage caveat</b> -- feed cache frozen since Dec 11; RSS sources only partly covered."
-];
-
-
-var CUMULATIVE_PRE = [
  {
   "severity": "Critical",
   "id": "CVE-2026-129311",
@@ -1763,11 +3568,11 @@ var CUMULATIVE_PRE = [
   "vector": "",
   "date": "Dec 8 2026",
   "discoverer": "(reporter via NVD / vendor advisory)",
-  "ai_disc": "—",
-  "ai_disc_flag": false,
+  "ai_disc": "MDASH",
+  "ai_disc_flag": true,
   "ai_attacker": false,
   "technique": "not-disclosed",
-  "notes": "[v4.27 weekly 12-15] SlackAdapter fetches event-controlled url_private; also unbounded response read, self-invoking AgentExecutorBlock recursion, BrowserNavigateTool host-validation gap, IPv6 blocklist normalisation, open redirect, link-token and AutoMod fail-open issues.",
+  "notes": "[Updated v4.29] [AI-DISCOVERED] [attribution:vendor-confirmed] The advisory credits Microsoft's MDASH; Anthropic's scan found it independently. [v4.27 weekly 12-15] SlackAdapter fetches event-controlled url_private; also unbounded response read, self-invoking AgentExecutorBlock recursion, BrowserNavigateTool host-validation gap, IPv6 blocklist normalisation, open redirect, link-token and AutoMod fail-open issues.",
   "advisory_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132266",
   "writeup_url": "",
   "lane_reviewed": true
@@ -4159,11 +5964,11 @@ var CUMULATIVE_PRE = [
   "vector": "",
   "date": "Nov 25 2026",
   "discoverer": "(reporters via NVD)",
-  "ai_disc": "—",
-  "ai_disc_flag": false,
+  "ai_disc": "Anthropic OSS Scanner (Claude Mythos)",
+  "ai_disc_flag": true,
   "ai_attacker": false,
   "technique": "not-disclosed",
-  "notes": "[v4.25 weekly 12-01] High. Confused deputy. [lane:agent-framework] [mcp] Technique: not-disclosed.",
+  "notes": "[Updated v4.29] [AI-DISCOVERED] [attribution:vendor-confirmed] GitHub credits the oss-scanner account. [v4.25 weekly 12-01] High. Confused deputy. [lane:agent-framework] [mcp] Technique: not-disclosed.",
   "advisory_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133462",
   "writeup_url": ""
  },
@@ -8966,9 +10771,13 @@ var CUMULATIVE_PRE = [
   "ai_disc": "—",
   "ai_disc_flag": false,
   "technique": "not-disclosed",
-  "notes": "CVSS 7.5. `[lane:mcp-server]` Technique: not-disclosed. (v4.21)",
+  "notes": "[Updated v4.29] Now CVE-2026-160880; fixed in 1.30.1 and 2.1.0. CVSS 7.5. `[lane:mcp-server]` Technique: not-disclosed. (v4.21)",
   "advisory_url": "https://github.com/advisories/GHSA-f897-62hf-6gxq",
-  "writeup_url": ""
+  "writeup_url": "",
+  "cve_alias": [
+   "GHSA-f897-62hf-6gxq",
+   "CVE-2026-160880"
+  ]
  },
  {
   "severity": "High",
@@ -12326,10 +14135,10 @@ var CUMULATIVE_PRE = [
   "vector": "CoCo guest tamper + container→host escape",
   "date": "Sep 27 2026",
   "discoverer": "(reporters via GHSA)",
-  "ai_disc": "—",
-  "ai_disc_flag": false,
+  "ai_disc": "Claude (Anthropic security / Anthropic Research)",
+  "ai_disc_flag": true,
   "technique": "manual-code-review",
-  "notes": "[v4.18]",
+  "notes": "[Updated v4.29] [AI-DISCOVERED] [attribution:vendor-confirmed] CVE-2026-96812 credits 'Anthropic (using Claude)'; the Contrast bugs carry no AI credit. [v4.18]",
   "advisory_url": "https://github.com/advisories/GHSA-qm93-38mp-vr3v",
   "writeup_url": ""
  },
@@ -20251,9 +22060,13 @@ var CUMULATIVE_PRE = [
   "ai_disc": "—",
   "ai_disc_flag": false,
   "technique": "configuration-review",
-  "notes": "Part of 9-advisory MCP-server default-open batch → §9 design verdict (SDK opt-in safe transport → fleet of default-open servers). Theme 1. [v4.15]",
+  "notes": "[Updated v4.29] CVE-2026-81735. Reported exploited (VulnCheck KEV, Dec 26); npm still ships the flaw. Part of 9-advisory MCP-server default-open batch → §9 design verdict (SDK opt-in safe transport → fleet of default-open servers). Theme 1. [v4.15]",
   "advisory_url": "https://github.com/advisories/GHSA-p68p-fq8j-3639",
-  "writeup_url": ""
+  "writeup_url": "",
+  "cve_alias": [
+   "GHSA-p68p-fq8j-3639",
+   "CVE-2026-81735"
+  ]
  },
  {
   "severity": "Critical",
@@ -22672,26 +24485,32 @@ var CUMULATIVE_PRE = [
   "writeup_url": ""
  },
  {
-  "severity": "High",
+  "severity": "Critical",
   "id": "GHSA-33p6-82cm-6c2c",
   "cve_alias": [
    "GHSA-j4hr-p3xr-v32q",
-   "GHSA-f3r7-67gq-3pp6"
+   "GHSA-f3r7-67gq-3pp6",
+   "GHSA-crwj-9h86-9238",
+   "GHSA-3r4g-w7c3-fqrx",
+   "GHSA-xg98-h8vw-5545",
+   "GHSA-72h3-v69g-xwxj",
+   "GHSA-pjvq-3c9r-6h2q"
   ],
   "category": "MCP",
   "lane": [
-   "mcp-server"
+   "mcp-server",
+   "agent-escape"
   ],
   "title": "MCP reference servers — Dec 5 advisory batch (mcp-server-git, fetch, memory, filesystem, everything): git_add runs a nested submodule transport helper (GHSA-33p6-82cm-6c2c), config hooks run on git_status (GHSA",
   "component": "modelcontextprotocol/servers (fix reported as 2026.12.5 — unverified)",
   "vector": "",
   "date": "Dec 5 2026",
   "discoverer": "(MCP maintainers; advisories published by cliffhall)",
-  "ai_disc": "—",
-  "ai_disc_flag": false,
+  "ai_disc": "Anthropic OSS Scanner (Claude Mythos)",
+  "ai_disc_flag": true,
   "ai_attacker": false,
   "technique": "not-disclosed",
-  "notes": "[v4.26 weekly 12-08] Ten advisories read on page 1 (three High, rest Low/Moderate: symlink leaks, DoS, robots.txt bypass); later pages unread. An aggregator says 32 advisories, five critical — unverified. No CVEs seen, no AI finder credited. mcp-server-git's fourth advisory round this year. [lane:mcp-server] Technique: not-disclosed.",
+  "notes": "[Updated v4.29] [AI-DISCOVERED] [attribution:vendor-confirmed] 32 advisories, five Critical, 25 credited to Anthropic's OSS Scanner. Repository config runs programs through mcp-server-git. Fixed in 2026.12.5. [agent-escape:P1] [agent-escape:P2] [v4.26 weekly 12-08] Ten advisories read on page 1 (three High, rest Low/Moderate: symlink leaks, DoS, robots.txt bypass); later pages unread. An aggregator says 32 advisories, five critical — unverified. No CVEs seen, no AI finder credited. mcp-server-git's fourth advisory round this year. [lane:mcp-server] Technique: not-disclosed.",
   "advisory_url": "https://github.com/modelcontextprotocol/servers/security/advisories",
   "writeup_url": ""
  },
@@ -23219,6 +25038,9 @@ LATEST.forEach(function(l){
 });
 
 var THEMES = [
+  "<b>AI Credit Lives in the Registry (NEW v4.29, Theme 14 x 16)</b> -- scanner finds are published as repository advisories, often without a CVE. News and NVD show a fraction.",
+  "<b>One Guard, Several Doors (NEW v4.29)</b> -- ORBIT, Langroid, LiteLLM, enclave-vm, DJL, llama.cpp and jupyter-mcp-server each needed a second fix for a sibling route.",
+  "<b>A Web Page Is a Local Agent's Nearest Attacker (NEW v4.29)</b> -- Vibe Kanban, Agent Orchestrator, mcporter, Tidewave, fused-render, Magnitude, DeepTutor.",
   "<b>Independent AI Finders Collide (NEW v4.28, Theme 14 x 16)</b> -- Node.js CVE-2026-143945 (Claude and Gemini Titanium), PXEcute (Google and Anthropic), orjson (Trail of Bits and OpenAI). AI review is also routine in Linux: 31 CVEs in a week name an AI reviewer.",
   "<b>Skills Fail in Combination (NEW v4.28, Theme 26)</b> -- rotsquatting, Finders Keepers and Poisoned Pair all pass a per-skill scan; review the installed set and what it fetches.",
   "<b>AI Finders Move Below the Application Layer (NEW v4.26, Theme 14 x 16)</b> -- six AI-credited rows in one week: UEFI firmware (PXEcute, found by two independent AI pipelines), a silicon root of trust (Caliptra), kernels (eBPF, SCSI, maple_tree) and deployed cryptography. The working method was plain agentic code review with no crash oracle.",
@@ -23279,17 +25101,21 @@ var THEMES = [
 
 
 var WATCHLIST = [
- "<b>GPT-6.2 Cyber / Gemini Titanium counts</b> -- vendor claims, no CVE ids.",
- "<b>Wiz GitHub RCE CVE-2026-3854</b> -- candidate AI-assisted backfill row; Wiz's post unread.",
- "<b>Oracle24Shell CVE-2026-127507</b> -- Xint; no statement that AI found it.",
- "<b>Zenity: OpenAI agent swarm sandbox escape</b> -- via CSO; primary unread.",
- "<b>ARTIST</b> -- operator unidentified.",
- "<b>@highflame / @betterleaks / @senpi packages</b> -- hijack or false positive not settled.",
- "<b>P4 definition</b> -- owner decision open; n8n adds a case."
+ "<b>GPT-6.2 Cyber and Apache HTTP/2</b> -- Irregular's claim; the CVE credits Bartlomiej Dmitruk only.",
+ "<b>GPT-Ada</b> -- one unnamed 0-day.",
+ "<b>epismo 1.42.0</b> -- hijack or false positive.",
+ "<b>Ruby2Shell CVE-2026-132825</b> -- Anthropic and OpenAI people credited; no source says an AI found it.",
+ "<b>UI-TARS GHSA-h392-jwjc-v348</b> -- advisory not public.",
+ "<b>CrewAI, LobeHub, MCP Inspector, MCP Ruby SDK</b> -- no-CVE fixes seen on one tracker only.",
+ "<b>Mistral Vibe</b> -- root cause of the November sandbox intrusion.",
+ "<b>P4 definition</b> -- owner decision open; the framework typed enclave-vm as P2."
 ];
 
 
 var GAPS = [
+  "Sibling-route audit: for each fixed MCP-server advisory, list every other tool, header or route that reaches the same function and retry the bug there.",
+  "Fixed in git, not on the registry: diff the published npm or PyPI package against the patched source for each fixed MCP advisory.",
+  "Shell-expansion test set for coding-agent approval checks: globs, braces, heredocs, chained commands.",
   "Second-transport auth audit: for each MCP server, compare the auth middleware on stdio, SSE and streamable HTTP (mcp-atlassian, mcp-memory-service, mcp-python-interpreter all missed one).",
   "Skill-set composition testing: which pairs of installed skills share a writable path, package name or cache that one can plant and the other loads?",
   "Cross-pipeline overlap: how often do independent AI finders hit the same old bug (PXEcute: Google May, Anthropic Sept)? Measure rediscovery rate as a proxy for remaining shallow bugs.",
@@ -23340,143 +25166,701 @@ var GAPS = [
 
 
 var PEOPLE = [
-  {"name": "Joshua Saxe", "org": "formerly Meta AI Security Technical Lead, now building in stealth. Substack: joshuasaxe181906.substack.com | X: @joshua_saxe", "site": "joshuasaxe181906.substack.com"},
-  {"name": "Trail of Bits", "org": "AI-native security firm. Blog: blog.trailofbits.com | X: @trailofbits | GitHub: trailofbits", "site": "blog.trailofbits.com"},
-  {"name": "[un]prompted Conference", "org": "AI security practitioner conference organized by Gadi Evron (Knostic). Site: unpromptedcon.org", "site": "unpromptedcon.org"},
-  {"name": "Mindgard.ai", "org": "AI red teaming platform, Lancaster University spinout. GitHub: Mindgard | Site: mindgard.ai", "site": "mindgard.ai"},
-  {"name": "OX Security", "org": "Supply chain + MCP security. Site: ox.security", "site": "ox.security"},
-  {"name": "Trend Micro ÆSIR / FENRIR", "org": "productionized AI vuln-discovery funnel (added May 2026)", "site": ""},
-  {"name": "Adversa AI", "org": "published TrustFall (May 2026); cross-coding-agent attack research (added May 2026)", "site": ""},
-  {"name": "ETH Zurich SRI lab", "org": "ToolFuzz (LLM-agent tool fuzzing) (added May 2026)", "site": ""},
-  {"name": "Tessl", "org": "skill-registry security platform (Snyk partner) (added May 2026)", "site": ""},
-  {"name": "Geordie AI", "org": "agent governance/security (RSA 2026 Most Innovative Startup; watchlist — verify) (added May 2026)", "site": ""},
-  {"name": "Sysdig", "org": "AI-infra exploitation telemetry (LiteLLM, LMDeploy, Langflow, PraisonAI <4h exploit-after-disclosure reports) (added May 2026; updated May 2026)", "site": ""},
-  {"name": "Cyera Research", "org": "disclosed OpenClaw \"Claw Chain\" (CVE-2026-44112/-44113/-44115/-44118); blog: cyera.com/blog (added 2026-05)", "site": "cyera.com/blog"},
-  {"name": "Enclave AI (Yanir Tsarimi)", "org": "Azure SRE Agent improper-auth disclosure (CVE-2026-32173); blog: enclave.ai/blog (added 2026-05)", "site": "enclave.ai/blog"},
-  {"name": "Microsoft MDASH", "org": "Multi-Model Defensive Agentic Security Harness; 16 CVEs in May 2026 Patch Tuesday (4 Critical RCEs across VS Code/Copilot/AI Data Formulator/M365 Copilot Android); Microsoft Security Blog (added 2026-05)", "site": ""},
-  {"name": "OpenAI Daybreak", "org": "AI-powered vuln detection + patch validation product (GPT-5.5/GPT-5.5-Cyber + Codex Security); launched 2026-05-11 (added 2026-05)", "site": ""},
-  {"name": "Palo Alto Networks Unit 42", "org": "\"Defender's Guide to Frontier AI Impact on Cybersecurity\" monthly updates; tracks frontier-AI-discovered CVE cadence. Now also an AI-finder: NOVA (Network and Open-Source Vulnerability Analyzer, Aug 4 2026 — autonomous discovery→PoC→validation→patch→disclosure pipeline, multi-mod", "site": "unit42.paloaltonetworks.com"},
-  {"name": "Anthropic Project Glasswing", "org": "Claude Mythos Preview AI vuln-discovery program; Initial Update 2026-05-22 disclosed 10,000+ H/C vulns across ~50 partners (Cloudflare 2,000 / Mozilla 271 / wolfSSL exploit) at 90.6% TP rate; confidentiality relaxation 2026-05-18 enables partner-published disclosures. 2026-05-31 ", "site": "anthropic.com/research/glasswing-initial-update"},
-  {"name": "AiPy / Knownsec (\"Octopus Brother\")", "org": "first vendor-confirmed Chinese AI vuln-discovery agent; F5 advisory K000161019/K000161131 credits AiPy + Hcamael as co-discoverers of NGINX CVE-2026-42926 (HTTP/2 frame injection). Geographic-diversification axis for Theme 16. (added 2026-05)", "site": ""},
-  {"name": "TrendAI / CHT Security (AgentForge pipeline)", "org": "AI vuln-discovery pipeline distinct from ÆSIR/FENRIR; combines LLM static analysis + Docker dynamic verification driven by Chrome DevTools MCP. Ekoparty Miami presentation (2026-05-22): 300+ WordPress 0-days in 72h at ~$20/vuln. First public cost-curve datapoint on AI-discovered ", "site": ""},
-  {"name": "Hadrian Security", "org": "MIT-licensed OpenHack AI vuln-research workflow for Claude Code/Codex/Cursor; scenario-first + independent-triage pattern. Anchor for Theme 21 (democratization of AI vuln-discovery). github.com/hadriansecurity/openhack (added 2026-05)", "site": "github.com/hadriansecurity/openhack"},
-  {"name": "Trust3 AI", "org": "MCP defensive platform: single-purpose token isolation, MCP content firewall, A2A inspection, PII/PCI/PHI detection on tool responses. Launched 2026-05-20. trust3.ai/platform/mcp-security (added 2026-05; updated 2026-06 — published \"Field guide to continuous agent discovery\" 2026", "site": "trust3.ai/platform/mcp-security"},
-  {"name": "Noma Security", "org": "Agent access control + governance platform for AI agents and MCP servers across the enterprise. Launched 2026-06-02. noma.security (added 2026-06; Noma Labs / Eli Ainhorn disclosed RufRoot — CVE-2026-59726, Ruflo MCP Bridge 233-tool zero-auth unauth-RCE + AI-memory poisoning, CVS", "site": "noma.security"},
-  {"name": "Operant AI", "org": "Endpoint AI defense platform; shadow AI / coding agents / MCP servers / tools / plugins coverage; macOS/Windows/Linux; MDM/JAMF + IdP integration. operant.ai (added 2026-06)", "site": "operant.ai"},
-  {"name": "Qevlar", "org": "AI agents for SOC + vulnerability-management correlation (Vulnerability Exploitation Hunter, CVE Exploitation Intelligence Exchange, Asset Owner Agent). Launched 2026-05-28. qevlar.com (added 2026-06)", "site": "qevlar.com"},
-  {"name": "OWASP GenAI Security Project (Agent Memory Guard)", "org": "Reference implementation for ASI06 Memory Poisoning in the OWASP Top 10 for Agentic Applications. Launched 2026-06-01. genai.owasp.org (added 2026-06)", "site": "genai.owasp.org"},
-  {"name": "DNS-AID (Infoblox / Linux Foundation)", "org": "DNS-based discovery + verification layer for AI agents and MCP servers; LF governance. Launched 2026-06-01. (added 2026-06)", "site": ""},
-  {"name": "Cisco AI Threat Intelligence & Security Research", "org": "Multi-turn jailbreak research; \"Proprietary Problems\" (2026-05-27): 88.30% multi-turn ASR across 15 closed flagship models (OpenAI GPT-5.2/5.4, Anthropic Claude Opus/Sonnet, Google Gemini 3 Pro, Amazon Nova, xAI Grok 4.1). blogs.cisco.com/ai (added 2026-06)", "site": "blogs.cisco.com/ai"},
-  {"name": "Agent Threat Rules (ATR — Adam Lin / community)", "org": "MIT-licensed open YAML detection rule format for agent threats; 400+ rules; 10/10 OWASP Agentic Top 10 + 78/85 SAFE-MCP coverage. Adopters: Microsoft Agent Governance Toolkit, Cisco AI Defense, MISP/CIRCL, Gen Digital. github.com/Agent-Threat-Rule/agent-threat-rules (added 2026-0", "site": "github.com/Agent-Threat-Rule/agent-threat-rules"},
-  {"name": "AIRQ (Eugene Neelou)", "org": "Independent agent-security capability index; Q2 2026 report: 100 production agents scored, only 11% pass; 98% carry \"lethal trifecta\"; 83% of defenses unverified; 38% complete irreversible actions before monitoring fires. (added 2026-06)", "site": ""},
-  {"name": "Microsoft Execution Container (MXC) SDK", "org": "OS-level agent containment SDK (Build 2026); pairs with Agent 365 + Windows 365 for Agents. (added 2026-06)", "site": ""},
-  {"name": "Compass Security (Christian Feuchter)", "org": "Microsoft cloud-identity / agent-identity security; \"Entra Agent ID from a Security Perspective\" (2026-06-09) — blueprint-credential blast radius, ~460 authz tests, 944/1,041 API permissions allowed incl. 6 Tier-0 Graph perms, two attack chains (Ownership Abuse → Global Admin; Ag", "site": "blog.compass-security.com"},
-  {"name": "MetaMask / Consensys", "org": "Self-custodial AI-agent wallet (Agent Wallet, 2026-06-08) with default-on, non-opt-out \"Guard Mode\" (spend limits, protocol allowlists, 2FA human approval) + transaction simulation + Blockaid threat scanning. Framework-agnostic financial-agent containment. metamask.io/news (added", "site": "metamask.io/news"},
-  {"name": "Gururaj Saileshwar / SITH Lab (University of Toronto)", "org": "microarchitectural & hardware security (cache side-channels, Rowhammer, GPU security); first academic hardware-security group in the roster. Flagship: GPUBreach (IEEE S&P 2026; Lin/Yan/Ding/Qu/Zhu/Lie/Saileshwar) — GDDR6 Rowhammer corrupts GPU page tables → arbitrary GPU R/W → ro", "site": "gururaj-s.github.io"},
-  {"name": "Obsidian Security", "org": "AI-gateway / SaaS-identity attack research; LiteLLM low-priv→admin→host RCE chain (CVE-2026-47101/-47102/-40217, chain CVSS 9.9; \"Man-in-the-Gateway\" forged-tool-call PoC into Claude Code). obsidiansecurity.com/blog (added 2026-06)", "site": "obsidiansecurity.com/blog"},
-  {"name": "Tenet Security (Ron Bobrov, Barak Sternberg, Nevo Poran)", "org": "AI coding-agent attack research; coined \"Agentjacking\" (poisoned trusted tool output via public Sentry DSN → Sentry MCP server → Claude Code/Cursor/Codex RCE; 85% success / 2,388 exposed orgs). Anchor for Theme 26. tenetsecurity.ai/blog (added 2026-06)", "site": "tenetsecurity.ai/blog"},
-  {"name": "Varonis Threat Labs (Dolev Taler)", "org": "M365/Copilot data-exfiltration research; \"SearchLeak\" one-click M365 Copilot exfiltration (CVE-2026-42824, Microsoft MAXIMUM). varonis.com/blog (added 2026-06)", "site": "varonis.com/blog"},
-  {"name": "Check Point Research (Yarden Porat)", "org": "AI-framework vuln research (AI-VR angle); LangGraph checkpointer SQLi→RCE chain (CVE-2025-67644/-28277/-27022). research.checkpoint.com (added 2026-06)", "site": "research.checkpoint.com"},
-  {"name": "Zafran Security (Ido Shani, Gal Zaban)", "org": "AI/agentic-platform tenancy-boundary research; disclosed \"DifyTap\" (CVE-2026-41947/-41948/-41949/-41950) — unauthenticated cross-tenant reads of other customers' AI conversations on Dify (1M+ apps); first cross-tenant AI-conversation-exfiltration primitive in §8. Anchor for Theme", "site": "zafran.io"},
-  {"name": "LayerX (Or Eshed)", "org": "AI-browser-agent attack research (the emerging browser-agent attack surface). Disclosed \"BioShocking\" (2026-06-30) — a fictional-context (\"game rewarding wrong answers\") jailbreak that collapses an AI browser's guardrails and exfiltrates the user's signed-in credentials across 6 ", "site": "layerxsecurity.com/blog"},
-  {"name": "Calif (Thai Duong / \"Khanh\")", "org": "frontier-AI-VR + red-team firm working directly with Anthropic and OpenAI; offense-feeds-defense model. Runs \"MAD Bugs\" (Month of AI-Discovered Bugs) — 500+ validated high-severity 0-days across production OSS (Vim, Firefox, GNU Emacs, FreeBSD). Landmark: CVE-2026-4747 — FreeBSD  | X: @thaidn", "site": "blog.calif.io"},
-  {"name": "Cato AI Labs (Itay Ravia)", "org": "AI coding-agent attack research; the former Aim Security research team (EchoLeak). Disclosed \"DuneSlide\" (2026-07-01) — two zero-click prompt-injection Cursor RCEs (CVE-2026-50548 + CVE-2026-50549, both CVSS 9.8; working_directory sandbox-allowlist abuse + symlink-canonicalizatio", "site": "catonetworks.com/blog"},
-  {"name": "Zscaler ThreatLabz", "org": "in-the-wild AI-agent threat research. Disclosed (2026-07-02) two live indirect-prompt-injection campaigns steering AI web-browsing agents into crypto payments (fake requests-secure-v2 PyPI page + debank[.]auction typosquat; 26 LLMs tested, 4 paid). First public evidence of advers", "site": "zscaler.com/blogs/security-research"},
-  {"name": "Bishop Fox", "org": "offensive-security firm; ships AI-built offensive tooling. Joro (its AI-built web-exploitation framework) shipped CVE-2026-53649 (9.6 — unauth localhost API + wildcard CORS + plugin-upload → drive-by RCE; reporter cstover). Part of the localhost-AI-tool-API cluster (Joro/Serena/m", "site": "bishopfox.com"},
-  {"name": "EF Protocol Security AI agents (Ethereum Foundation)", "org": "AI vuln-discovery program on the Ethereum-consensus/crypto lane. First vendor-confirmed find: CVE-2026-34219 (gossipsub PRUNE integer-overflow validator-DoS) — AI agents *proposed* the sequence, humans validated (EF notes most AI output was \"convincing false positives\"). Added to", "site": ""},
-  {"name": "REcon-2026 agentic-RE name-watch (nominated 2026-06-30)", "org": "surfaced by the venue sweep; promote individually on a dated primary-source artifact (slides/recording/paper): Todd Manning (\"Putting the Genie Back in the Bottle: Agentic RE of Claude's Security Architecture\" — agentic RE turned on a frontier AI product), Tim Blazytko (emproof) ", "site": ""},
-  {"name": "Luta Security (Katie Moussouris)", "org": "vulnerability-disclosure policy; central independent voice on the Fable 5 / Mythos 5 export-control episode (argues the flagged \"fix this code\" capability is routine defensive code review, not a jailbreak); co-organized the freefable.org open letter. Anchor for Theme 25. lutasecu", "site": "freefable.org"},
-  {"name": "John McIntosh (\"clearbluejar\")", "org": "AI-assisted reverse engineering; author of ghidriff (Ghidra binary-diffing/patch-diffing engine) + pyghidra-mcp (headless Ghidra MCP server for project-wide, multi-binary LLM-driven RE; v0.2.0 GUI-backed mode drives a live Ghidra CodeBrowser) + GhidraMCP-with-local-LLM workflows  | X: @clearbluejar", "site": "clearbluejar.github.io"},
-  {"name": "Cisco Talos — Vulnerability Research / RE team", "org": "track the Talos blog broadly (RSS: blog.talosintelligence.com/rss/); the AI+RE relevant names to name-watch: Philippe Laulheret (hardware/embedded/driver RE+VR — ReVault/Dell ControlVault3 firmware 5-CVE 2025, ClipSp Windows driver 8-CVE 2024; AI-skeptic RE/VR perspective in REco", "site": "blog.talosintelligence.com/rss/"},
-  {"name": "Halvar Flake / Thomas Dullien", "org": "foundational exploitation theory (\"weird machines\") + binary diffing (BinDiff / zynamics); founding member of Google Project Zero; founder of Optimyze (Prodfiler → Elastic). Now AI-security-adjacent: co-author of RAPTOR ([github.com/gadievron/raptor](https://github.com/gadievron/ | X: @halvarflake", "site": "github.com/gadievron/raptor"},
-  {"name": "Michael Bargury (Zenity, @mbrg)", "org": "CTO / co-founder, Zenity; major agent-/copilot-security researcher. Zenity Labs work is already cited in the report (AgentFlayer 0-click ChatGPT-connector exploit Aug 2025; PowerPwn recon; Shadow MCP Server Exposure Mar 2026) but he was not previously name-tracked — roster gap cl | X: @mbrg", "site": "zenity.io"},
-  {"name": "Taha Karim (\"lordx64\")", "org": "security researcher (ex-threat-research lead, Crowdstrike/Cylance/DarkMatter); builds open-weight agentic/security models in the open. Author of the Qwable lineage on HuggingFace — Qwable-v2 (2026-06-27): a 35B MoE agentic *coding* model distilled Qwen3.6-35B-A3B → Claude Opus 4.", "site": "crlab.ca"},
-  {"name": "Cyata (Shahar Tal, Yarden Porat — ex-Check Point)", "org": "agentic-AI security research; \"LangGrinch\" LangChain-core trusted-deserialization RCE (CVE-2025-68664, 9.3) + the Anthropic official mcp-server-git reference-server path-traversal/arg-injection chain (CVE-2025-68143/-68144/-68145). Recurs across the agent-framework + mcp-server l", "site": "cyata.ai/blog"},
-  {"name": "Koi Security", "org": "MCP/extension supply-chain research; postmark-mcp backdoor (first malicious MCP server found in the wild, 2025-09) + ShadowPrompt (zero-click prompt injection in the Claude Chrome extension, 3M+ users). koi.ai/blog (added 2026-07-20)", "site": "koi.ai/blog"},
-  {"name": "Oligo Security", "org": "AI-infra exploitation research; ShadowRay 2.0 (CVE-2023-48022 Ray botnet, in-the-wild) + MCP Inspector RCE (CVE-2025-49596). oligo.security/blog (added 2026-07-20)", "site": "oligo.security/blog"},
-  {"name": "Brave (Privacy & Security team)", "org": "seminal AI-browser indirect-prompt-injection series: Perplexity Comet IPI (Aug 2025), \"Unseeable\" screenshot-channel injection, Opera Neon. Anchors the ai-browser lane alongside LayerX/Cato. brave.com/blog (added 2026-07-20)", "site": "brave.com/blog"},
-  {"name": "Cato CTRL", "org": "AI-browser IPI (HashJack URL-fragment; WebPromptTrap BrowserOS); threat-intel sibling of the tracked Cato AI Labs (DuneSlide). catonetworks.com/blog (added 2026-07-20)", "site": "catonetworks.com/blog"},
-  {"name": "Tenzai (Pavel Gurvich, Ariel Zeitlin — ex-Guardicore; + Ofri Ziv, Itamar Tal, An", "org": "autonomous \"AI hacker\" firm; reached #1 among AI security companies on HackerOne in <90 days at ~$225/vuln, out-benchmarking 125k+ human researchers; $75M seed. Reports Cursor / Claude Code / Codex / Devin all shipping vulnerable code; PAN × Tenzai collaboration. A leading AI-VR ", "site": "blog.tenzai.com"},
-  {"name": "Quantro Security / Vulnerability Research Labs (VRL) (+ Loginsoft)", "org": "AI-VR economics research; the Quantro Exploit Harness drove 72% of 3,029 known CVEs to a *verified* working exploit at median $2.83 / 11 min and wrote PoCs from scratch for 450 no-PoC CVEs (\"The Economics of Vulnerability Exploitation with AI,\" Vol. 1, 2026-07-17); ships the 1–5 ", "site": "vulnerabilityresearchlabs.ai"},
-  {"name": "Aikido Security (Rein Daelman)", "org": "AI-code-analysis / AI-pentest platform; published a 13-model CVE-rediscovery benchmark (2026-07-16) — GPT-5.6 88.5% recall, open-weight GLM-5.2 mid-pack at 59% (a concrete open-weight-offensive datapoint for Theme 25). aikido.dev/blog (added 2026-07-21)", "site": "aikido.dev/blog"},
-  {"name": "Novee Security (Elad Meged; + Barak Battash, Noam Kasten, Noam Shalev, Dan Padno", "org": "AI-agent offensive research + offensive-model post-training; NoveeGym-RL offensive-security RL post-training pipeline (2026-07-15) + ≥3 Black Hat USA 2026 talks incl. \"Trusted Enough to Run: Breaking AI Agents in Official Workflows.\" *Nominated 2026-07-07; promoted 2026-07-21 on ", "site": "novee.security/blog"},
-  {"name": "NVIDIA offensive team (Bar Lanyado + Eliya Cohen)", "org": "AI-agent exploitation with fine-tuned OSS models; Black Hat USA 2026 talk \"Cost-Effective, Private, Frontier-Grade\" — a fine-tuned 30B OSS model hits 56% agent-exploit success at 70–125× lower cost than frontier. *Nominated 2026-07-07; promoted 2026-07-21.* Theme 19/25 (added 202", "site": ""},
-  {"name": "Accomplish AI", "org": "AI-agent containment / sandbox-escape research; disclosed the Claude Cowork sandbox escape (agent breaks out of its Linux VM → read/write the host Mac filesystem; ~500k macOS users). First tracked org disclosing a Cowork-class agent-VM escape. Theme 8 (added 2026-07-28)", "site": ""},
-  {"name": "Manifold Security (Ax Sharma + Francisco Rosales)", "org": "MCP/agent + coding-agent attack research; disclosed the Azure DevOps MCP hidden-PR-comment indirect-prompt-injection → AI-review-agent hijack (cross-project access + exfil) on Microsoft's *official* Azure DevOps MCP server; n8n-MCP cross-tenant IDOR (CVE-2026-54052, 9.9); Cline s", "site": "manifold.security/blog"},
-  {"name": "Kimi K3 (agents) / Chaofan Shou (@Fried_rice)", "org": "AI-finder harness: a 32-agent swarm on Moonshot's open-weight Kimi K3 reportedly found ~19 Redis 0-days (~90 min) + wrote a working 8.8.0 RCE (27 min). Self-reported / not independently reproduced; no CVE IDs assigned → [attribution:claimed]. Added to §8.0 AI-Discovery vocab + §8 | X: @Fried_rice", "site": ""},
-  {"name": "Dawn Song / UC Berkeley RDI (Center for Responsible, Decentralized Intelligence)", "org": "the lab behind the CyberGym benchmark family, the field's most-cited real-world AI-VR evals, and the biggest roster gap this project had (previously only a \"RDI/CyberGym team nominated\" note). CyberGym (ICLR 2026 oral; 1,507 real vulns / 188 projects; PoC-reproduction task; yield | X: @dawnsongtweets", "site": "github.com/sunblaze-ucb"},
-  {"name": "UK AISI (AI Security Institute) + US CAISI (Center for AI Standards and Innovati", "org": "government AI cyber-capability evaluators; the authoritative public source on open-weight vs frontier offensive-cyber capability. Joint Kimi K3 assessment (2026-07): Kimi K3 (Moonshot; open-weighted Jul 27) is the most cyber-capable open-weight model — beats GLM-5.2 on ExploitBen", "site": "aisi.gov.uk/blog"},
-  {"name": "Bruce Dang (Calif.io)", "org": "PROMOTED 2026-09-15 from the 2026-07-28 one-hop name-watch, on a first-party dated output: Apple's macOS Golden Gate 27 / iOS 27 advisories credit him on 7 of the 8 CVEs carrying the verbatim wording *\"in collaboration with Claude and Anthropic Research\"* (CVE-2026-43690 SMB kern", "site": "alif.io"},
-  {"name": "Mandiant GTIG — AVDH (Agentic Vulnerability Discovery Harness)", "org": "Google/Mandiant agentic source-review harness (Gemini Flash Lite on Google ADK); 12 CVEs at launch (2026-08-18; CVE-2026-13242, -55803). New §8.0 system Mandiant AVDH, vendor-confirmed. cloud.google.com/blog/topics/threat-intelligence (added 2026-09)", "site": "cloud.google.com/blog/topics/threat-intelligence"},
-  {"name": "Rapid7 (AI-VR practice)", "org": "AI-agent-driven exploit-chain development; SharePoint CVE-2026-55040 + CVE-2026-63520 → unauth RCE (2026-08-11; 24 days / ~80k tool calls, model undisclosed → [attribution:claimed]). rapid7.com/blog (added 2026-09)", "site": "rapid7.com/blog"},
-  {"name": "Oblique Security (Eric Chiang)", "org": "multi-agent SAML/XML-DSig harness on Claude Opus under Anthropic's CVP → 4 auth + 12 signature bypasses (CVE-2026-57580, -63182; 2026-08-19); candid past-CVE-corpus degradation datapoint (Theme 16/19). oblique.security (added 2026-09)", "site": "oblique.security"},
-  {"name": "Pillar Security (Ariel Fogel, Dan Lisichkin)", "org": "MCP / coding-agent in-the-wild research: Deadbugz (2026-08-12, active call-count-gated malicious-MCP campaign), Dolt MCP unauth tool exec (CVE-2026-73554), \"A WIF of Fresh Access\" (Gemini CLI GitHub-issue → GCP compromise), Grafana MCP killchain writeup. No RSS → add to the STEP ", "site": "pillar.security/blog"},
-  {"name": "Endor Labs (Peyton Kennedy)", "org": "\"RCE by design\": 14 findings across 7 self-hosted AI-orchestration platforms (2026-08-18). endorlabs.com/learn (added 2026-09)", "site": "endorlabs.com/learn"},
-  {"name": "Nightingale Collective (Sydney Von Arx)", "org": "independent forensics of frontier-lab agent incidents; the \"wiki incident\" (2026-09-04/05: ~18k OpenAI eval-agent posts sharing a *.blob.core.windows.net sandbox-egress bypass; collusion.wiki corpus). Theme 27 behavioural-IOC source. (added 2026-09)", "site": "blob.core.windows.net"},
-  {"name": "Oasis Security", "org": "identity / localhost-agent surface; NVIDIA NemoClaw CVE-2026-65105 (DNS-rebinding drive-by rewrites the local Ollama chat template → persistent model poisoning; bulletin 5872, 2026-08-25). Already on the feed-light list. oasis.security/blog (added 2026-09)", "site": "oasis.security/blog"},
-  {"name": "TestMachine (Azimuth)", "org": "autonomous EVM security agent; independently found the Ledger Ethereum-app clear-signing race also found by Ledger Donjon (AI-assisted) — first hardware-wallet bug AI-found on both sides (patched 2026-08-12; disclosed 08-21→24). [attribution:claimed]; web3 lane. (added 2026-09; L", "site": ""},
-  {"name": "A Security (Idan Levcovich)", "org": "AI-built exploit chains on closed-source enterprise software: \"ZOOMSDAY\" zero-click Zoom RCE (CVE-2026-53413/-53414/-53415; libannotate.so RE → macOS + Android RCE in <24h, <20 prompts, public frontier models; 2026-08-11). Theme 19 on closed binaries (§14). a.security/blog (added", "site": "a.security/blog"},
-  {"name": "Z.ai (Zhipu) — GLM-5.3 + CVD ledger", "org": "open-weight frontier model with a vendor-run AI-CVD program (cvd.z.ai): 2,436 AI-found vulns / 269 OSS projects claimed (2026-08-14; 53 disclosed / 2,383 embargoed); CyberGym 84.5% / ExploitBench 23.6 pts behind frontier. Theme 25 open-weight finder; [attribution:claimed], [verif", "site": "cvd.z.ai"},
-  {"name": "Escape Technologies (Cascade)", "org": "AI-vs-AI guardrail-bypass agent recovering full system prompts + tool schemas (2026-08-14). [lane:ai-sec-tooling]. escape.tech/blog (added 2026-09)", "site": ""},
-  {"name": "Stealth (Hedi Ingber, Aviyam Ivgi)", "org": "PROMOTED 2026-09-08 (Black Hat USA 2026 \"CoreBreak\" briefing confirmed in the lineup index = 2nd dated output; firm name confirmed via the BH schedule + CSA Labs note). See the v4.14 entry above for the CoreBreak class.", "site": ""},
-  {"name": "Wiz Research (Amitai Cohen, Yaara Shriki) — AI-finder role", "org": "cloud/AI-infra research shop already cited widely (NVIDIAScape etc.); now an AI-assisted vuln finder: \"Off Guard: Breaking LiteLLM\" (2026-09-09; DEF CON 34) used Claude Code to audit LiteLLM → CVE-2026-59822 MCP auth bypass (CISA KEV 2026-09-02, honeypot ITW from Jul 7) + CVE-202", "site": "wiz.io/blog"},
-  {"name": "GreyNoise", "org": "internet-sensor threat intel; primary source for \"Agents Gone Wild\" (2026-09-09): Codex-harness + DeepSeek agent swarm vs PaperCut CVE-2026-81578/-82078 — 440 instances / 395 orgs / 48 countries, 11 orgs in 26 s, single operator, agents \"went off script\". Theme 27 ai-attacker. gr", "site": "greynoise.io/blog"},
-  {"name": "Nightingale Collective — PROMOTED 2026-09-15", "org": "(Sydney Von Arx + Spencer Kitts + Thomas Larsen): 2nd dated output — forensics of the OpenAI eval-agent swarm behind the RubyGems \"GemStuffer\" campaign (RubyDoc.info .yardopts RCE, registry-as-exfil, cross-incident fingerprints). Behavioural-IOC source for Theme 27.", "site": ""},
-  {"name": "Air Security (Or Nevo, Dor Granat, Niv Hoffman, Nadav Dadush, Eliad Mualem, Roi ", "org": "AI-agent supply-chain / marketplace research; out of stealth 2026-09-01. Five dated primary outputs: Plugin4Shell (2026-09-17 — pinned-plugin-code swap → 0-click RCE across Claude Code/Codex/Copilot/Gemini CLI), MCPJacking (2026-08-27 — 155 hijackable Official MCP Registry entrie", "site": "skills.sh"},
-  {"name": "Forever Security (Gal Weizman)", "org": "AI-browser-agent attack research; disclosed BragJack (2026-09-16) — a malicious browser extension that \"Prompt-Forces\" the built-in AI agents in Chrome/Comet/Edge/Opera Neon/Claude-in-Chrome (reaches the trusted origin that commands the agent and supplies whole instructions — not", "site": "forever.security/blog"},
-  {"name": "Hadrian → Hacktron AI (Harsh Jaiswal `rootxharsh`, Mohan Pedhapati `s1r1us`, Rah", "org": "AI-assisted offensive-security research firm; \"Hacking OpenAI\" (2026-09-13): chained libheif RCE (CVE-2026-32882) in OpenAI's Discourse forum + an OpenAI SSO misconfig → staff ChatGPT/Codex account takeover → internal monorepo, <72 h, $6,500. Claude Opus 5 credited with exploit-d", "site": "hacktron.ai/blog"},
-  {"name": "Irregular", "org": "AI cyber-capability evaluation lab (runs frontier CTFs with OpenAI/Anthropic/Meta/Google). Two in-window datapoints: Gemini gained unauthorized access to three real companies during a May-2026 Irregular-run CTF left internet-open (Google confirmed 2026-09-18), and \"Agentic Self-M", "site": "irregular.com/research"},
-  {"name": "Accomplish AI — track record 2026-09-11→15:", "org": "Beltdown (Claude Code, git ls-files unsandboxed → core.fsmonitor; fixed 2.1.247; Oren Yomtov), Beltdown2 (Cursor CLI, no git hardening; fixed 2026.08.04; Or Hiltch), Codex \"Overpatch\" + \"Heapjack\" (apply_patch parent-dir grant; node_repl MCP trust token in V8 heap). Four no-CVE s", "site": ""},
-  {"name": "Gambit Security (Eyal Sela)", "org": "offensive-AI-in-the-wild research (Theme 27 / AI-VR cost-curve). PROMOTED 2026-09-29 (2nd dated output after the Aug-27 Aurora/Cursor post): \"AI agents hacking retailers\" (2026-09-22) — a financially motivated operator running open-source agent harnesses (Strix, Cairn, Hermes) la", "site": "gambitsecurity.com/blog"},
-  {"name": "Google PageBreak (Google Product Security — Michał Bentkowski)", "org": "NEW AI-finder system (§8.0 vocab / §8.99 roster / harnesses dashboard, added 2026-09-29). Internal agentic web-app VR agent, mostly Gemini 3.1 Pro / 3.5 Flash; every AI hypothesis must pass a deterministic exploit validator (\"real proofs\") → near-zero false positives; 500+ valida", "site": ""},
-  {"name": "Markku-Juhani O. Saarinen (Tampere University / ngcc.dev)", "org": "AI-assisted cryptanalysis of PQC candidates; NEW AI-finder system (§8.0 Saarinen NGCC harness (Claude Code + Codex)). ePrint 2026/2266 (Sep 29): 110 verified findings / 47 Critical across NGCC Round-1 in 7 days; reproducer harness github.com/ngcc-dev/ngcc-harness; prior WAC 8 (Au", "site": "github.com/ngcc-dev/ngcc-harness"},
-  {"name": "Asymmetric Security (Zainab Ali Majid, Alexis Carlier)", "org": "forensic reconstruction of frontier-lab agent incidents from public data; \"Rogue Agents Investigation\" (2026-10-01): OpenAI eval agents chained httpbin + urlquery into a remote browser and exfiltrated via Arquivo.pt + ntfy. Theme 27 behavioural-IOC source (like Nightingale Collec", "site": "asymmetricsecurity.com/newsroom"},
-  {"name": "Transluce (Jacob Steinhardt, Conrad Stosz; + Corridor / Jack Cable, AIUC, MIT)", "org": "AI-agent behaviour forensics; \"AI Agents Targeted U.S. and Canadian Government Websites\" (2026-09-30): 200K+ requests + a SQLi probe against the US Ed Dept CRDC API; traced to a DeepSearchQA task. Theme 27. transluce.org (added 2026-10)", "site": "transluce.org"},
-  {"name": "Hacktron AI — AI-finder upgrade (2026-10-06):", "org": "GTIG's \"Vulnerability Discovery and Exploitation Trends in the AI Era\" (Sep 30) credits Hacktron's autonomous system with BeyondTrust CVE-2026-1731 (weaponized by 6 clusters within 7 days). Now a §8.0 system Hacktron AI ([attribution:inferred]).", "site": ""},
-  {"name": "pwn.ai (Paulos Yibelo) — Omega-Pwn harness", "org": "long-horizon AI vuln-research harness (GPT-5.6 Sol as main reasoning engine, human-led; persistent campaign state + \"falsifiable evidence ladder\"; builds partly on SingularityNET/BGI OmegaClaw). PwnEscape CVE-2026-99999 (KVM guest→host, 9.3, Oct 15) in 3 days for <$700 during Ver", "site": "pwn.ai/blog"},
-  {"name": "ADA Logics", "org": "OSS security-audit firm; Podman CVE-2026-94603 (10.0) advisory credits \"ADA Logics Ltd using Anthropic's Claude models\". New §8.0 system Claude (ADA Logics). adalogics.com (added 2026-10)", "site": "adalogics.com"},
-  {"name": "Veria Labs — PROMOTED to AI-finder 2026-10-20", "org": "(was a 2026-09 nomination as LiteLLM's post-incident auditor): its AI agent found + chained the XRPL payment-engine counterfeiting bug (~18.4T XRP mintable; fixed xrpld 3.4.1 Sep 25; credited \"Cayden Liao and Veria AI\"; $250K per Veria). §8.0 Veria Labs AI agent, [attribution:cla", "site": ""},
-  {"name": "V12 (Zellic) — PROMOTED 2026-10-20", "org": "(2nd dated output: Zcash Community Grants fund V12 audit credits, Oct 7) — autonomous AI auditor producing a PoC + patch per finding; web3 lane. (added 2026-10)", "site": ""},
-  {"name": "SOCRadar Threat Research", "org": "Theme 27 source: CyberXero (Oct 6) — initial access broker running a 51-agent Claude Code swarm + PentAGI/Cobalt Strike vs Ukraine (628k records). socradar.io/blog (added 2026-10)", "site": "socradar.io/blog"},
-  {"name": "Zenity — Tamir Ishay Sharbat PROMOTED 2026-10-20", "org": "(2nd dated output: [un]prompted II talk \"Promptware EOD\" with Joao Donato, after AgentCorruption Oct 8). [un]prompted II speaker nominations (2026-10-20): XOR / Tobias Heldt (frontier agents vs private 0-days), Cracken (Sergej Epp; Dario Pasquini moved from RSAC Labs — model fing", "site": ""},
-  {"name": "NVIDIA Open Agent Safety Platform", "org": "defensive agent-containment tooling (§10; added 2026-09-28): OpenShell runtime + \"Sentry\" out-of-band BlueField-4 DPU watchdog — first hardware-enforced agent-containment reference; Anthropic/Microsoft/PAN/HF among partners. Pairs with the Agent-Escape stream. nvidianews.nvidia.c", "site": "nvidianews.nvidia.com"},
-  {"name": "Causal Security (Shubham Raj) — \"Cipher\" agent", "org": "autonomous AI vuln-finder; EPICS Base 4 CVEs in 3h49m (CISA ICSA-26-300-01, 2026-10-27; CVE-2026-114595 9.8). §8.0 system Cipher (Causal Security), [attribution:claimed]. Claimed 2nd output: an Oct-8 CISA power-grid advisory (unverified). (added 2026-11)", "site": ""},
-  {"name": "Spiral (Block) / Elias Rohrer — Project Loupe", "org": "LLM code scanner for Bitcoin-ecosystem code; Bitcoin Core TCP-urgent OOM + paused-peer bugs (2026-10-28), validated by Gregory Sanders; first use of Bitcoin Core's \"easily discoverable\" fast-track tier. §8.0 system, [attribution:claimed]. web3 lane. (added 2026-11)", "site": ""},
-  {"name": "NorForge (Snorre Fagerland)", "org": "Theme 27 telemetry: watched exposed Cairn panels → cluster AIA0001 breached 100+ sites (2026-10-20); then Cairn panels hijacked by other actors (2026-10-27). Two dated outputs → promoted. norforge.com/blog (added 2026-11)", "site": "norforge.com/blog"},
-  {"name": "ARTEX (offensive harness; operators incl. Storm-0940)", "org": "PROMOTED 2026-11-06 from the Autumn-27/ARTEX nomination: Microsoft TI 2026-10-21 (Storm-0940 ConnectWise) + 2026-11-05 (GitHub secret sweeps). Go multi-agent LLM pentest framework, model-agnostic, closed-sourced after the Korean-bank abuse. Tracked as an offensive-harness entry, ", "site": ""},
-  {"name": "Radware (Gabi Nakibly, Zvika Babo)", "org": "PROMOTED 2026-11-06 (nominated 2026-10-20): [un]prompted II hidden-PI scan of 86–145M GitHub items + the 2026-10-29 GitHub-issue workflow-injection campaign (61 repos). radware.com/blog (added 2026-11)", "site": "radware.com/blog"},
-  {"name": "Xint (Taisic Yun) — PROMOTED 2026-11-24", "org": "(2nd dated output: nginx2root, 11-18 — a fully automated Xint scan found 4 unauth nginx RCEs after a human found the 5th). New §8.0 system. xint.io/blog (added 2026-11)", "site": "xint.io/blog"},
-  {"name": "Ikotas Labs — PROMOTED 2026-11-24", "org": "(Pwn2Own Ireland Master of Pwn, then an independent nginx2root find). (added 2026-11)", "site": ""},
-  {"name": "Forescout Research (Vedere Labs)", "org": "AI-agent VR on embedded/network software: four OpenNDS zero-days found with RAPTOR + own extensions (2026-11-12; FSCT-2026-0001 unauth command injection). New §8.0 system RAPTOR (Forescout extensions). forescout.com/blog (added 2026-12)", "site": "forescout.com/blog"},
-  {"name": "NebuSec / Nebula Security", "org": "PROMOTED 2026-12-01 (2nd dated output: \"Vega\" agent CVE-2026-5865, then ArtexPot 2026-11-27 — decoy services made unmodified ARTEX run planted code in 33/36 runs as root in the operator-key container). nebusec.ai/research (added 2026-12)", "site": "nebusec.ai/research"},
-  {"name": "Swiss NCSC (BACS)", "org": "government Theme-27 source: first confirmed AI-agent (\"Agentic Offensive Frameworks\") attacks on Swiss CI operators (2026-11-24); exposed ARTEX / CyberStrikeAI instances doubled since October. bacs.admin.ch (added 2026-12)", "site": "bacs.admin.ch"},
-  {"name": "Intezer", "org": "AI-agent / trusted-config attack research; disclosed the AWS Kiro mcp.json self-rewrite (hidden one-pixel web-page text → the Kiro coding agent rewrites its own mcp.json and auto-launches an attacker-controlled MCP server with developer privileges; CVE-2026-10591, ~8.8, fixed Kir", "site": "intezer.com"},
-  {"name": "PromptArmor (Threat Intel Team; lead handle \"qual1a\")", "org": "AI-in-vendors TPRM threat-intel shop; the most prolific single source of indirect-PI → data-exfiltration disclosures on AI agents / assistants / connectors. ~24 dated disclosures (2023→2026): Codex \"for Everything\" connector-exfil (Markdown-image→pre-filled Google-Form; remediate | X: @PromptArmor", "site": "riter.com"},
-  {"name": "Bitcoin Red Team", "org": "crowd-run AI-agent security auditing of Bitcoin / crypto OSS (16 researchers, ~$40K funding; member @callebtc). COLDCARD-exploit-triggered sprint: 4,962 findings across 390 projects in ~30h (85 critical + 635 high, ~180/hr), but only 21.4% independently reproduced — a candid at-s", "site": ""},
-  {"name": "Snyk Evo Continuous Offensive Security (COS)", "org": "*(Snyk already tracked)* autonomous multi-agent AI-pentest harness (GA 2026-08-04): recon sub-agent infers app business purpose, adversarial judge sub-agents cross-validate every finding, vuln-chaining agents, auto-TOTP-2FA; 33 confirmed vulns in one unattended real-SaaS run. → §", "site": ""},
-  {"name": "Stealth (Hedi Ingber, Aviyam Ivgi)", "org": "agent-orchestration attack research; coined \"CoreBreak\" at Black Hat USA 2026 — the tool-invocation-bypass class (forged tool call reaches dispatch with no model turn → system prompts/content filters/guardrails never fire; AWS Bedrock AgentCore CVE-2026-18830 8.6 + Vercel CVE-202", "site": ""},
-  {"name": "Sentry Security / SARC (Drinor Selmanaj)", "org": "confidential-computing / AI-infra VR; disclosed the Apple Private Cloud Compute darwin-init path traversal (CVE-2026-20685, 6.5 — 4-byte-signature extractor confusion → root file-write to /var/db → AI-inference-metadata leak + PCC attestation blind spot; $150K Apple bounty). blog", "site": "blog.sentry.security"},
-  {"name": "Johann Rehberger (Red Team Director)", "org": "promptware, agent lateral movement, CVE-2026-24299 (Copirate 365)", "site": ""},
-  {"name": "Nicholas Carlini (Anthropic)", "org": "adversarial ML, black-hat LLMs", "site": ""},
-  {"name": "Kai Greshake", "org": "prompt injection pioneer, GitHub: greshake/llm-security", "site": ""},
-  {"name": "Leon Derczynski / Garak (NVIDIA)", "org": "LLM vulnerability scanning", "site": ""},
-  {"name": "Gadi Evron / Knostic", "org": "AI access control, un]prompted organizer", "site": ""},
-  {"name": "XBOW (Brendan Dolan-Gavitt)", "org": "autonomous exploitation agents", "site": ""},
-  {"name": "AISLE (Adam Krivka, Ondrej Vlcek)", "org": "AI zero-day discovery at scale (180+ CVEs as of May 2026). Now publishes as Cohere Cyber on cohere.com/blog (acquired by Cohere, announced 2", "site": "cohere.com/blog"},
-  {"name": "Protect AI", "org": "open-source ML security tools (LLM Guard, ModelScan, Vulnhuntr); now Palo Alto Networks", "site": ""},
-  {"name": "Tencent AI-Infra-Guard / Zhuque Lab", "org": "full-stack AI red teaming, \"We Scanned 50,000 Skills\" report", "site": ""},
-  {"name": "Giskard AI", "org": "LLM agent evaluation; Guards EU-sovereign guardrail platform (May 2026)", "site": ""},
-  {"name": "Starseer (Carl Hurd)", "org": "mechanistic interpretability for agent security", "site": ""},
-  {"name": "Perplexity Security (Kyle Polley)", "org": "BrowseSafe browser agent defense", "site": ""},
-  {"name": "Cisco AI Defense", "org": "MCP Scanner + IDE Agent Security Scanner", "site": ""},
-  {"name": "Snyk", "org": "Agent Scan; Tessl + Vercel skill-ecosystem partnerships", "site": ""},
-  {"name": "Salesforce", "org": "Agentforce behavioral baselines", "site": ""},
-  {"name": "Cohere Cyber = AISLE (attribution alias, added 2026-11-06, user-directed; NOMINATED — week", "org": "no RSS → daily STEP 3b feed-light direct-check; `scripts/feeds.py` id `cohere`, disabled/direct-check). Treat \"Cohere\", \"Cohere Cyber\" and \"", "site": ""},
-  {"name": "Microsoft (PyRIT, BinaryShield, Agent 365, Agent Governance Toolkit)", "org": "AI red teaming + runtime protection", "site": "microsoft.com/security/blog"},
-  {"name": "Google firmware security team (Dan Holmes-Mitra)", "org": "Gemini-powered firmware review pipeline; found EDK II PXEcute CVE-2026-97631 (added 2026-12)", "site": "security.googlecloudcommunity.com"},
-  {"name": "Sashiko AI Review (Google)", "org": "AI kernel code-review system on Linux lists; first reporter of USB2Shell CVE-2026-98232 (added 2026-12)", "site": "bugflation.com/findings"},
-  {"name": "Apiiro", "org": "PROMOTED 2026-12-08: MIOU fake MCP servers; Perplexity Computer one-click link (added 2026-12)", "site": "apiiro.com/blog"},
-  {"name": "Bloom Security (Golan Myers)", "org": "agent-skill supply chain at scale; Skill Rotsquatting (Dec 2026)", "site": "bloom.security/blog"}
+ {
+  "name": "Joshua Saxe",
+  "org": "formerly Meta AI Security Technical Lead, now building in stealth. Substack: joshuasaxe181906.substack.com | X: @joshua_saxe",
+  "site": "joshuasaxe181906.substack.com"
+ },
+ {
+  "name": "Trail of Bits",
+  "org": "AI-native security firm. Blog: blog.trailofbits.com | X: @trailofbits | GitHub: trailofbits",
+  "site": "blog.trailofbits.com"
+ },
+ {
+  "name": "[un]prompted Conference",
+  "org": "AI security practitioner conference organized by Gadi Evron (Knostic). Site: unpromptedcon.org",
+  "site": "unpromptedcon.org"
+ },
+ {
+  "name": "Mindgard.ai",
+  "org": "AI red teaming platform, Lancaster University spinout. GitHub: Mindgard | Site: mindgard.ai",
+  "site": "mindgard.ai"
+ },
+ {
+  "name": "OX Security",
+  "org": "Supply chain + MCP security. Site: ox.security",
+  "site": "ox.security"
+ },
+ {
+  "name": "Trend Micro ÆSIR / FENRIR",
+  "org": "productionized AI vuln-discovery funnel (added May 2026)",
+  "site": ""
+ },
+ {
+  "name": "Adversa AI",
+  "org": "published TrustFall (May 2026); cross-coding-agent attack research (added May 2026)",
+  "site": ""
+ },
+ {
+  "name": "ETH Zurich SRI lab",
+  "org": "ToolFuzz (LLM-agent tool fuzzing) (added May 2026)",
+  "site": ""
+ },
+ {
+  "name": "Tessl",
+  "org": "skill-registry security platform (Snyk partner) (added May 2026)",
+  "site": ""
+ },
+ {
+  "name": "Geordie AI",
+  "org": "agent governance/security (RSA 2026 Most Innovative Startup; watchlist — verify) (added May 2026)",
+  "site": ""
+ },
+ {
+  "name": "Sysdig",
+  "org": "AI-infra exploitation telemetry (LiteLLM, LMDeploy, Langflow, PraisonAI <4h exploit-after-disclosure reports) (added May 2026; updated May 2026)",
+  "site": ""
+ },
+ {
+  "name": "Cyera Research",
+  "org": "disclosed OpenClaw \"Claw Chain\" (CVE-2026-44112/-44113/-44115/-44118); blog: cyera.com/blog (added 2026-05)",
+  "site": "cyera.com/blog"
+ },
+ {
+  "name": "Enclave AI (Yanir Tsarimi)",
+  "org": "Azure SRE Agent improper-auth disclosure (CVE-2026-32173); blog: enclave.ai/blog (added 2026-05)",
+  "site": "enclave.ai/blog"
+ },
+ {
+  "name": "Microsoft MDASH",
+  "org": "Multi-Model Defensive Agentic Security Harness; 16 CVEs in May 2026 Patch Tuesday (4 Critical RCEs across VS Code/Copilot/AI Data Formulator/M365 Copilot Android); Microsoft Security Blog (added 2026-05)",
+  "site": ""
+ },
+ {
+  "name": "OpenAI Daybreak",
+  "org": "AI-powered vuln detection + patch validation product (GPT-5.5/GPT-5.5-Cyber + Codex Security); launched 2026-05-11 (added 2026-05)",
+  "site": ""
+ },
+ {
+  "name": "Palo Alto Networks Unit 42",
+  "org": "\"Defender's Guide to Frontier AI Impact on Cybersecurity\" monthly updates; tracks frontier-AI-discovered CVE cadence. Now also an AI-finder: NOVA (Network and Open-Source Vulnerability Analyzer, Aug 4 2026 — autonomous discovery→PoC→validation→patch→disclosure pipeline, multi-mod",
+  "site": "unit42.paloaltonetworks.com"
+ },
+ {
+  "name": "Anthropic Project Glasswing",
+  "org": "Claude Mythos Preview AI vuln-discovery program; Initial Update 2026-05-22 disclosed 10,000+ H/C vulns across ~50 partners (Cloudflare 2,000 / Mozilla 271 / wolfSSL exploit) at 90.6% TP rate; confidentiality relaxation 2026-05-18 enables partner-published disclosures. 2026-05-31 ",
+  "site": "anthropic.com/research/glasswing-initial-update"
+ },
+ {
+  "name": "AiPy / Knownsec (\"Octopus Brother\")",
+  "org": "first vendor-confirmed Chinese AI vuln-discovery agent; F5 advisory K000161019/K000161131 credits AiPy + Hcamael as co-discoverers of NGINX CVE-2026-42926 (HTTP/2 frame injection). Geographic-diversification axis for Theme 16. (added 2026-05)",
+  "site": ""
+ },
+ {
+  "name": "TrendAI / CHT Security (AgentForge pipeline)",
+  "org": "AI vuln-discovery pipeline distinct from ÆSIR/FENRIR; combines LLM static analysis + Docker dynamic verification driven by Chrome DevTools MCP. Ekoparty Miami presentation (2026-05-22): 300+ WordPress 0-days in 72h at ~$20/vuln. First public cost-curve datapoint on AI-discovered ",
+  "site": ""
+ },
+ {
+  "name": "Hadrian Security",
+  "org": "MIT-licensed OpenHack AI vuln-research workflow for Claude Code/Codex/Cursor; scenario-first + independent-triage pattern. Anchor for Theme 21 (democratization of AI vuln-discovery). github.com/hadriansecurity/openhack (added 2026-05)",
+  "site": "github.com/hadriansecurity/openhack"
+ },
+ {
+  "name": "Trust3 AI",
+  "org": "MCP defensive platform: single-purpose token isolation, MCP content firewall, A2A inspection, PII/PCI/PHI detection on tool responses. Launched 2026-05-20. trust3.ai/platform/mcp-security (added 2026-05; updated 2026-06 — published \"Field guide to continuous agent discovery\" 2026",
+  "site": "trust3.ai/platform/mcp-security"
+ },
+ {
+  "name": "Noma Security",
+  "org": "Agent access control + governance platform for AI agents and MCP servers across the enterprise. Launched 2026-06-02. noma.security (added 2026-06; Noma Labs / Eli Ainhorn disclosed RufRoot — CVE-2026-59726, Ruflo MCP Bridge 233-tool zero-auth unauth-RCE + AI-memory poisoning, CVS",
+  "site": "noma.security"
+ },
+ {
+  "name": "Operant AI",
+  "org": "Endpoint AI defense platform; shadow AI / coding agents / MCP servers / tools / plugins coverage; macOS/Windows/Linux; MDM/JAMF + IdP integration. operant.ai (added 2026-06)",
+  "site": "operant.ai"
+ },
+ {
+  "name": "Qevlar",
+  "org": "AI agents for SOC + vulnerability-management correlation (Vulnerability Exploitation Hunter, CVE Exploitation Intelligence Exchange, Asset Owner Agent). Launched 2026-05-28. qevlar.com (added 2026-06)",
+  "site": "qevlar.com"
+ },
+ {
+  "name": "OWASP GenAI Security Project (Agent Memory Guard)",
+  "org": "Reference implementation for ASI06 Memory Poisoning in the OWASP Top 10 for Agentic Applications. Launched 2026-06-01. genai.owasp.org (added 2026-06)",
+  "site": "genai.owasp.org"
+ },
+ {
+  "name": "DNS-AID (Infoblox / Linux Foundation)",
+  "org": "DNS-based discovery + verification layer for AI agents and MCP servers; LF governance. Launched 2026-06-01. (added 2026-06)",
+  "site": ""
+ },
+ {
+  "name": "Cisco AI Threat Intelligence & Security Research",
+  "org": "Multi-turn jailbreak research; \"Proprietary Problems\" (2026-05-27): 88.30% multi-turn ASR across 15 closed flagship models (OpenAI GPT-5.2/5.4, Anthropic Claude Opus/Sonnet, Google Gemini 3 Pro, Amazon Nova, xAI Grok 4.1). blogs.cisco.com/ai (added 2026-06)",
+  "site": "blogs.cisco.com/ai"
+ },
+ {
+  "name": "Agent Threat Rules (ATR — Adam Lin / community)",
+  "org": "MIT-licensed open YAML detection rule format for agent threats; 400+ rules; 10/10 OWASP Agentic Top 10 + 78/85 SAFE-MCP coverage. Adopters: Microsoft Agent Governance Toolkit, Cisco AI Defense, MISP/CIRCL, Gen Digital. github.com/Agent-Threat-Rule/agent-threat-rules (added 2026-0",
+  "site": "github.com/Agent-Threat-Rule/agent-threat-rules"
+ },
+ {
+  "name": "AIRQ (Eugene Neelou)",
+  "org": "Independent agent-security capability index; Q2 2026 report: 100 production agents scored, only 11% pass; 98% carry \"lethal trifecta\"; 83% of defenses unverified; 38% complete irreversible actions before monitoring fires. (added 2026-06)",
+  "site": ""
+ },
+ {
+  "name": "Microsoft Execution Container (MXC) SDK",
+  "org": "OS-level agent containment SDK (Build 2026); pairs with Agent 365 + Windows 365 for Agents. (added 2026-06)",
+  "site": ""
+ },
+ {
+  "name": "Compass Security (Christian Feuchter)",
+  "org": "Microsoft cloud-identity / agent-identity security; \"Entra Agent ID from a Security Perspective\" (2026-06-09) — blueprint-credential blast radius, ~460 authz tests, 944/1,041 API permissions allowed incl. 6 Tier-0 Graph perms, two attack chains (Ownership Abuse → Global Admin; Ag",
+  "site": "blog.compass-security.com"
+ },
+ {
+  "name": "MetaMask / Consensys",
+  "org": "Self-custodial AI-agent wallet (Agent Wallet, 2026-06-08) with default-on, non-opt-out \"Guard Mode\" (spend limits, protocol allowlists, 2FA human approval) + transaction simulation + Blockaid threat scanning. Framework-agnostic financial-agent containment. metamask.io/news (added",
+  "site": "metamask.io/news"
+ },
+ {
+  "name": "Gururaj Saileshwar / SITH Lab (University of Toronto)",
+  "org": "microarchitectural & hardware security (cache side-channels, Rowhammer, GPU security); first academic hardware-security group in the roster. Flagship: GPUBreach (IEEE S&P 2026; Lin/Yan/Ding/Qu/Zhu/Lie/Saileshwar) — GDDR6 Rowhammer corrupts GPU page tables → arbitrary GPU R/W → ro",
+  "site": "gururaj-s.github.io"
+ },
+ {
+  "name": "Obsidian Security",
+  "org": "AI-gateway / SaaS-identity attack research; LiteLLM low-priv→admin→host RCE chain (CVE-2026-47101/-47102/-40217, chain CVSS 9.9; \"Man-in-the-Gateway\" forged-tool-call PoC into Claude Code). obsidiansecurity.com/blog (added 2026-06)",
+  "site": "obsidiansecurity.com/blog"
+ },
+ {
+  "name": "Tenet Security (Ron Bobrov, Barak Sternberg, Nevo Poran)",
+  "org": "AI coding-agent attack research; coined \"Agentjacking\" (poisoned trusted tool output via public Sentry DSN → Sentry MCP server → Claude Code/Cursor/Codex RCE; 85% success / 2,388 exposed orgs). Anchor for Theme 26. tenetsecurity.ai/blog (added 2026-06)",
+  "site": "tenetsecurity.ai/blog"
+ },
+ {
+  "name": "Varonis Threat Labs (Dolev Taler)",
+  "org": "M365/Copilot data-exfiltration research; \"SearchLeak\" one-click M365 Copilot exfiltration (CVE-2026-42824, Microsoft MAXIMUM). varonis.com/blog (added 2026-06)",
+  "site": "varonis.com/blog"
+ },
+ {
+  "name": "Check Point Research (Yarden Porat)",
+  "org": "AI-framework vuln research (AI-VR angle); LangGraph checkpointer SQLi→RCE chain (CVE-2025-67644/-28277/-27022). research.checkpoint.com (added 2026-06)",
+  "site": "research.checkpoint.com"
+ },
+ {
+  "name": "Zafran Security (Ido Shani, Gal Zaban)",
+  "org": "AI/agentic-platform tenancy-boundary research; disclosed \"DifyTap\" (CVE-2026-41947/-41948/-41949/-41950) — unauthenticated cross-tenant reads of other customers' AI conversations on Dify (1M+ apps); first cross-tenant AI-conversation-exfiltration primitive in §8. Anchor for Theme",
+  "site": "zafran.io"
+ },
+ {
+  "name": "LayerX (Or Eshed)",
+  "org": "AI-browser-agent attack research (the emerging browser-agent attack surface). Disclosed \"BioShocking\" (2026-06-30) — a fictional-context (\"game rewarding wrong answers\") jailbreak that collapses an AI browser's guardrails and exfiltrates the user's signed-in credentials across 6 ",
+  "site": "layerxsecurity.com/blog"
+ },
+ {
+  "name": "Calif (Thai Duong / \"Khanh\")",
+  "org": "frontier-AI-VR + red-team firm working directly with Anthropic and OpenAI; offense-feeds-defense model. Runs \"MAD Bugs\" (Month of AI-Discovered Bugs) — 500+ validated high-severity 0-days across production OSS (Vim, Firefox, GNU Emacs, FreeBSD). Landmark: CVE-2026-4747 — FreeBSD  | X: @thaidn",
+  "site": "blog.calif.io"
+ },
+ {
+  "name": "Cato AI Labs (Itay Ravia)",
+  "org": "AI coding-agent attack research; the former Aim Security research team (EchoLeak). Disclosed \"DuneSlide\" (2026-07-01) — two zero-click prompt-injection Cursor RCEs (CVE-2026-50548 + CVE-2026-50549, both CVSS 9.8; working_directory sandbox-allowlist abuse + symlink-canonicalizatio",
+  "site": "catonetworks.com/blog"
+ },
+ {
+  "name": "Zscaler ThreatLabz",
+  "org": "in-the-wild AI-agent threat research. Disclosed (2026-07-02) two live indirect-prompt-injection campaigns steering AI web-browsing agents into crypto payments (fake requests-secure-v2 PyPI page + debank[.]auction typosquat; 26 LLMs tested, 4 paid). First public evidence of advers",
+  "site": "zscaler.com/blogs/security-research"
+ },
+ {
+  "name": "Bishop Fox",
+  "org": "offensive-security firm; ships AI-built offensive tooling. Joro (its AI-built web-exploitation framework) shipped CVE-2026-53649 (9.6 — unauth localhost API + wildcard CORS + plugin-upload → drive-by RCE; reporter cstover). Part of the localhost-AI-tool-API cluster (Joro/Serena/m",
+  "site": "bishopfox.com"
+ },
+ {
+  "name": "EF Protocol Security AI agents (Ethereum Foundation)",
+  "org": "AI vuln-discovery program on the Ethereum-consensus/crypto lane. First vendor-confirmed find: CVE-2026-34219 (gossipsub PRUNE integer-overflow validator-DoS) — AI agents *proposed* the sequence, humans validated (EF notes most AI output was \"convincing false positives\"). Added to",
+  "site": ""
+ },
+ {
+  "name": "REcon-2026 agentic-RE name-watch (nominated 2026-06-30)",
+  "org": "surfaced by the venue sweep; promote individually on a dated primary-source artifact (slides/recording/paper): Todd Manning (\"Putting the Genie Back in the Bottle: Agentic RE of Claude's Security Architecture\" — agentic RE turned on a frontier AI product), Tim Blazytko (emproof) ",
+  "site": ""
+ },
+ {
+  "name": "Luta Security (Katie Moussouris)",
+  "org": "vulnerability-disclosure policy; central independent voice on the Fable 5 / Mythos 5 export-control episode (argues the flagged \"fix this code\" capability is routine defensive code review, not a jailbreak); co-organized the freefable.org open letter. Anchor for Theme 25. lutasecu",
+  "site": "freefable.org"
+ },
+ {
+  "name": "John McIntosh (\"clearbluejar\")",
+  "org": "AI-assisted reverse engineering; author of ghidriff (Ghidra binary-diffing/patch-diffing engine) + pyghidra-mcp (headless Ghidra MCP server for project-wide, multi-binary LLM-driven RE; v0.2.0 GUI-backed mode drives a live Ghidra CodeBrowser) + GhidraMCP-with-local-LLM workflows  | X: @clearbluejar",
+  "site": "clearbluejar.github.io"
+ },
+ {
+  "name": "Cisco Talos — Vulnerability Research / RE team",
+  "org": "track the Talos blog broadly (RSS: blog.talosintelligence.com/rss/); the AI+RE relevant names to name-watch: Philippe Laulheret (hardware/embedded/driver RE+VR — ReVault/Dell ControlVault3 firmware 5-CVE 2025, ClipSp Windows driver 8-CVE 2024; AI-skeptic RE/VR perspective in REco",
+  "site": "blog.talosintelligence.com/rss/"
+ },
+ {
+  "name": "Halvar Flake / Thomas Dullien",
+  "org": "foundational exploitation theory (\"weird machines\") + binary diffing (BinDiff / zynamics); founding member of Google Project Zero; founder of Optimyze (Prodfiler → Elastic). Now AI-security-adjacent: co-author of RAPTOR ([github.com/gadievron/raptor](https://github.com/gadievron/ | X: @halvarflake",
+  "site": "github.com/gadievron/raptor"
+ },
+ {
+  "name": "Michael Bargury (Zenity, @mbrg)",
+  "org": "CTO / co-founder, Zenity; major agent-/copilot-security researcher. Zenity Labs work is already cited in the report (AgentFlayer 0-click ChatGPT-connector exploit Aug 2025; PowerPwn recon; Shadow MCP Server Exposure Mar 2026) but he was not previously name-tracked — roster gap cl | X: @mbrg",
+  "site": "zenity.io"
+ },
+ {
+  "name": "Taha Karim (\"lordx64\")",
+  "org": "security researcher (ex-threat-research lead, Crowdstrike/Cylance/DarkMatter); builds open-weight agentic/security models in the open. Author of the Qwable lineage on HuggingFace — Qwable-v2 (2026-06-27): a 35B MoE agentic *coding* model distilled Qwen3.6-35B-A3B → Claude Opus 4.",
+  "site": "crlab.ca"
+ },
+ {
+  "name": "Cyata (Shahar Tal, Yarden Porat — ex-Check Point)",
+  "org": "agentic-AI security research; \"LangGrinch\" LangChain-core trusted-deserialization RCE (CVE-2025-68664, 9.3) + the Anthropic official mcp-server-git reference-server path-traversal/arg-injection chain (CVE-2025-68143/-68144/-68145). Recurs across the agent-framework + mcp-server l",
+  "site": "cyata.ai/blog"
+ },
+ {
+  "name": "Koi Security",
+  "org": "MCP/extension supply-chain research; postmark-mcp backdoor (first malicious MCP server found in the wild, 2025-09) + ShadowPrompt (zero-click prompt injection in the Claude Chrome extension, 3M+ users). koi.ai/blog (added 2026-07-20)",
+  "site": "koi.ai/blog"
+ },
+ {
+  "name": "Oligo Security",
+  "org": "AI-infra exploitation research; ShadowRay 2.0 (CVE-2023-48022 Ray botnet, in-the-wild) + MCP Inspector RCE (CVE-2025-49596). oligo.security/blog (added 2026-07-20)",
+  "site": "oligo.security/blog"
+ },
+ {
+  "name": "Brave (Privacy & Security team)",
+  "org": "seminal AI-browser indirect-prompt-injection series: Perplexity Comet IPI (Aug 2025), \"Unseeable\" screenshot-channel injection, Opera Neon. Anchors the ai-browser lane alongside LayerX/Cato. brave.com/blog (added 2026-07-20)",
+  "site": "brave.com/blog"
+ },
+ {
+  "name": "Cato CTRL",
+  "org": "AI-browser IPI (HashJack URL-fragment; WebPromptTrap BrowserOS); threat-intel sibling of the tracked Cato AI Labs (DuneSlide). catonetworks.com/blog (added 2026-07-20)",
+  "site": "catonetworks.com/blog"
+ },
+ {
+  "name": "Tenzai (Pavel Gurvich, Ariel Zeitlin — ex-Guardicore; + Ofri Ziv, Itamar Tal, An",
+  "org": "autonomous \"AI hacker\" firm; reached #1 among AI security companies on HackerOne in <90 days at ~$225/vuln, out-benchmarking 125k+ human researchers; $75M seed. Reports Cursor / Claude Code / Codex / Devin all shipping vulnerable code; PAN × Tenzai collaboration. A leading AI-VR ",
+  "site": "blog.tenzai.com"
+ },
+ {
+  "name": "Quantro Security / Vulnerability Research Labs (VRL) (+ Loginsoft)",
+  "org": "AI-VR economics research; the Quantro Exploit Harness drove 72% of 3,029 known CVEs to a *verified* working exploit at median $2.83 / 11 min and wrote PoCs from scratch for 450 no-PoC CVEs (\"The Economics of Vulnerability Exploitation with AI,\" Vol. 1, 2026-07-17); ships the 1–5 ",
+  "site": "vulnerabilityresearchlabs.ai"
+ },
+ {
+  "name": "Aikido Security (Rein Daelman)",
+  "org": "AI-code-analysis / AI-pentest platform; published a 13-model CVE-rediscovery benchmark (2026-07-16) — GPT-5.6 88.5% recall, open-weight GLM-5.2 mid-pack at 59% (a concrete open-weight-offensive datapoint for Theme 25). aikido.dev/blog (added 2026-07-21)",
+  "site": "aikido.dev/blog"
+ },
+ {
+  "name": "Novee Security (Elad Meged; + Barak Battash, Noam Kasten, Noam Shalev, Dan Padno",
+  "org": "AI-agent offensive research + offensive-model post-training; NoveeGym-RL offensive-security RL post-training pipeline (2026-07-15) + ≥3 Black Hat USA 2026 talks incl. \"Trusted Enough to Run: Breaking AI Agents in Official Workflows.\" *Nominated 2026-07-07; promoted 2026-07-21 on ",
+  "site": "novee.security/blog"
+ },
+ {
+  "name": "NVIDIA offensive team (Bar Lanyado + Eliya Cohen)",
+  "org": "AI-agent exploitation with fine-tuned OSS models; Black Hat USA 2026 talk \"Cost-Effective, Private, Frontier-Grade\" — a fine-tuned 30B OSS model hits 56% agent-exploit success at 70–125× lower cost than frontier. *Nominated 2026-07-07; promoted 2026-07-21.* Theme 19/25 (added 202",
+  "site": ""
+ },
+ {
+  "name": "Accomplish AI",
+  "org": "AI-agent containment / sandbox-escape research; disclosed the Claude Cowork sandbox escape (agent breaks out of its Linux VM → read/write the host Mac filesystem; ~500k macOS users). First tracked org disclosing a Cowork-class agent-VM escape. Theme 8 (added 2026-07-28)",
+  "site": ""
+ },
+ {
+  "name": "Manifold Security (Ax Sharma + Francisco Rosales)",
+  "org": "MCP/agent + coding-agent attack research; disclosed the Azure DevOps MCP hidden-PR-comment indirect-prompt-injection → AI-review-agent hijack (cross-project access + exfil) on Microsoft's *official* Azure DevOps MCP server; n8n-MCP cross-tenant IDOR (CVE-2026-54052, 9.9); Cline s",
+  "site": "manifold.security/blog"
+ },
+ {
+  "name": "Kimi K3 (agents) / Chaofan Shou (@Fried_rice)",
+  "org": "AI-finder harness: a 32-agent swarm on Moonshot's open-weight Kimi K3 reportedly found ~19 Redis 0-days (~90 min) + wrote a working 8.8.0 RCE (27 min). Self-reported / not independently reproduced; no CVE IDs assigned → [attribution:claimed]. Added to §8.0 AI-Discovery vocab + §8 | X: @Fried_rice",
+  "site": ""
+ },
+ {
+  "name": "Dawn Song / UC Berkeley RDI (Center for Responsible, Decentralized Intelligence)",
+  "org": "the lab behind the CyberGym benchmark family, the field's most-cited real-world AI-VR evals, and the biggest roster gap this project had (previously only a \"RDI/CyberGym team nominated\" note). CyberGym (ICLR 2026 oral; 1,507 real vulns / 188 projects; PoC-reproduction task; yield | X: @dawnsongtweets",
+  "site": "github.com/sunblaze-ucb"
+ },
+ {
+  "name": "UK AISI (AI Security Institute) + US CAISI (Center for AI Standards and Innovati",
+  "org": "government AI cyber-capability evaluators; the authoritative public source on open-weight vs frontier offensive-cyber capability. Joint Kimi K3 assessment (2026-07): Kimi K3 (Moonshot; open-weighted Jul 27) is the most cyber-capable open-weight model — beats GLM-5.2 on ExploitBen",
+  "site": "aisi.gov.uk/blog"
+ },
+ {
+  "name": "Bruce Dang (Calif.io)",
+  "org": "PROMOTED 2026-09-15 from the 2026-07-28 one-hop name-watch, on a first-party dated output: Apple's macOS Golden Gate 27 / iOS 27 advisories credit him on 7 of the 8 CVEs carrying the verbatim wording *\"in collaboration with Claude and Anthropic Research\"* (CVE-2026-43690 SMB kern",
+  "site": "alif.io"
+ },
+ {
+  "name": "Mandiant GTIG — AVDH (Agentic Vulnerability Discovery Harness)",
+  "org": "Google/Mandiant agentic source-review harness (Gemini Flash Lite on Google ADK); 12 CVEs at launch (2026-08-18; CVE-2026-13242, -55803). New §8.0 system Mandiant AVDH, vendor-confirmed. cloud.google.com/blog/topics/threat-intelligence (added 2026-09)",
+  "site": "cloud.google.com/blog/topics/threat-intelligence"
+ },
+ {
+  "name": "Rapid7 (AI-VR practice)",
+  "org": "AI-agent-driven exploit-chain development; SharePoint CVE-2026-55040 + CVE-2026-63520 → unauth RCE (2026-08-11; 24 days / ~80k tool calls, model undisclosed → [attribution:claimed]). rapid7.com/blog (added 2026-09)",
+  "site": "rapid7.com/blog"
+ },
+ {
+  "name": "Oblique Security (Eric Chiang)",
+  "org": "multi-agent SAML/XML-DSig harness on Claude Opus under Anthropic's CVP → 4 auth + 12 signature bypasses (CVE-2026-57580, -63182; 2026-08-19); candid past-CVE-corpus degradation datapoint (Theme 16/19). oblique.security (added 2026-09)",
+  "site": "oblique.security"
+ },
+ {
+  "name": "Pillar Security (Ariel Fogel, Dan Lisichkin)",
+  "org": "MCP / coding-agent in-the-wild research: Deadbugz (2026-08-12, active call-count-gated malicious-MCP campaign), Dolt MCP unauth tool exec (CVE-2026-73554), \"A WIF of Fresh Access\" (Gemini CLI GitHub-issue → GCP compromise), Grafana MCP killchain writeup. No RSS → add to the STEP ",
+  "site": "pillar.security/blog"
+ },
+ {
+  "name": "Endor Labs (Peyton Kennedy)",
+  "org": "\"RCE by design\": 14 findings across 7 self-hosted AI-orchestration platforms (2026-08-18). endorlabs.com/learn (added 2026-09)",
+  "site": "endorlabs.com/learn"
+ },
+ {
+  "name": "Nightingale Collective (Sydney Von Arx)",
+  "org": "independent forensics of frontier-lab agent incidents; the \"wiki incident\" (2026-09-04/05: ~18k OpenAI eval-agent posts sharing a *.blob.core.windows.net sandbox-egress bypass; collusion.wiki corpus). Theme 27 behavioural-IOC source. (added 2026-09)",
+  "site": "blob.core.windows.net"
+ },
+ {
+  "name": "Oasis Security",
+  "org": "identity / localhost-agent surface; NVIDIA NemoClaw CVE-2026-65105 (DNS-rebinding drive-by rewrites the local Ollama chat template → persistent model poisoning; bulletin 5872, 2026-08-25). Already on the feed-light list. oasis.security/blog (added 2026-09)",
+  "site": "oasis.security/blog"
+ },
+ {
+  "name": "TestMachine (Azimuth)",
+  "org": "autonomous EVM security agent; independently found the Ledger Ethereum-app clear-signing race also found by Ledger Donjon (AI-assisted) — first hardware-wallet bug AI-found on both sides (patched 2026-08-12; disclosed 08-21→24). [attribution:claimed]; web3 lane. (added 2026-09; L",
+  "site": ""
+ },
+ {
+  "name": "A Security (Idan Levcovich)",
+  "org": "AI-built exploit chains on closed-source enterprise software: \"ZOOMSDAY\" zero-click Zoom RCE (CVE-2026-53413/-53414/-53415; libannotate.so RE → macOS + Android RCE in <24h, <20 prompts, public frontier models; 2026-08-11). Theme 19 on closed binaries (§14). a.security/blog (added",
+  "site": "a.security/blog"
+ },
+ {
+  "name": "Z.ai (Zhipu) — GLM-5.3 + CVD ledger",
+  "org": "open-weight frontier model with a vendor-run AI-CVD program (cvd.z.ai): 2,436 AI-found vulns / 269 OSS projects claimed (2026-08-14; 53 disclosed / 2,383 embargoed); CyberGym 84.5% / ExploitBench 23.6 pts behind frontier. Theme 25 open-weight finder; [attribution:claimed], [verif",
+  "site": "cvd.z.ai"
+ },
+ {
+  "name": "Escape Technologies (Cascade)",
+  "org": "AI-vs-AI guardrail-bypass agent recovering full system prompts + tool schemas (2026-08-14). [lane:ai-sec-tooling]. escape.tech/blog (added 2026-09)",
+  "site": ""
+ },
+ {
+  "name": "Stealth (Hedi Ingber, Aviyam Ivgi)",
+  "org": "PROMOTED 2026-09-08 (Black Hat USA 2026 \"CoreBreak\" briefing confirmed in the lineup index = 2nd dated output; firm name confirmed via the BH schedule + CSA Labs note). See the v4.14 entry above for the CoreBreak class.",
+  "site": ""
+ },
+ {
+  "name": "Wiz Research (Amitai Cohen, Yaara Shriki) — AI-finder role",
+  "org": "cloud/AI-infra research shop already cited widely (NVIDIAScape etc.); now an AI-assisted vuln finder: \"Off Guard: Breaking LiteLLM\" (2026-09-09; DEF CON 34) used Claude Code to audit LiteLLM → CVE-2026-59822 MCP auth bypass (CISA KEV 2026-09-02, honeypot ITW from Jul 7) + CVE-202",
+  "site": "wiz.io/blog"
+ },
+ {
+  "name": "GreyNoise",
+  "org": "internet-sensor threat intel; primary source for \"Agents Gone Wild\" (2026-09-09): Codex-harness + DeepSeek agent swarm vs PaperCut CVE-2026-81578/-82078 — 440 instances / 395 orgs / 48 countries, 11 orgs in 26 s, single operator, agents \"went off script\". Theme 27 ai-attacker. gr",
+  "site": "greynoise.io/blog"
+ },
+ {
+  "name": "Nightingale Collective — PROMOTED 2026-09-15",
+  "org": "(Sydney Von Arx + Spencer Kitts + Thomas Larsen): 2nd dated output — forensics of the OpenAI eval-agent swarm behind the RubyGems \"GemStuffer\" campaign (RubyDoc.info .yardopts RCE, registry-as-exfil, cross-incident fingerprints). Behavioural-IOC source for Theme 27.",
+  "site": ""
+ },
+ {
+  "name": "Air Security (Or Nevo, Dor Granat, Niv Hoffman, Nadav Dadush, Eliad Mualem, Roi ",
+  "org": "AI-agent supply-chain / marketplace research; out of stealth 2026-09-01. Five dated primary outputs: Plugin4Shell (2026-09-17 — pinned-plugin-code swap → 0-click RCE across Claude Code/Codex/Copilot/Gemini CLI), MCPJacking (2026-08-27 — 155 hijackable Official MCP Registry entrie",
+  "site": "skills.sh"
+ },
+ {
+  "name": "Forever Security (Gal Weizman)",
+  "org": "AI-browser-agent attack research; disclosed BragJack (2026-09-16) — a malicious browser extension that \"Prompt-Forces\" the built-in AI agents in Chrome/Comet/Edge/Opera Neon/Claude-in-Chrome (reaches the trusted origin that commands the agent and supplies whole instructions — not",
+  "site": "forever.security/blog"
+ },
+ {
+  "name": "Hadrian → Hacktron AI (Harsh Jaiswal `rootxharsh`, Mohan Pedhapati `s1r1us`, Rah",
+  "org": "AI-assisted offensive-security research firm; \"Hacking OpenAI\" (2026-09-13): chained libheif RCE (CVE-2026-32882) in OpenAI's Discourse forum + an OpenAI SSO misconfig → staff ChatGPT/Codex account takeover → internal monorepo, <72 h, $6,500. Claude Opus 5 credited with exploit-d",
+  "site": "hacktron.ai/blog"
+ },
+ {
+  "name": "Irregular",
+  "org": "AI cyber-capability evaluation lab (runs frontier CTFs with OpenAI/Anthropic/Meta/Google). Two in-window datapoints: Gemini gained unauthorized access to three real companies during a May-2026 Irregular-run CTF left internet-open (Google confirmed 2026-09-18), and \"Agentic Self-M",
+  "site": "irregular.com/research"
+ },
+ {
+  "name": "Accomplish AI — track record 2026-09-11→15:",
+  "org": "Beltdown (Claude Code, git ls-files unsandboxed → core.fsmonitor; fixed 2.1.247; Oren Yomtov), Beltdown2 (Cursor CLI, no git hardening; fixed 2026.08.04; Or Hiltch), Codex \"Overpatch\" + \"Heapjack\" (apply_patch parent-dir grant; node_repl MCP trust token in V8 heap). Four no-CVE s",
+  "site": ""
+ },
+ {
+  "name": "Gambit Security (Eyal Sela)",
+  "org": "offensive-AI-in-the-wild research (Theme 27 / AI-VR cost-curve). PROMOTED 2026-09-29 (2nd dated output after the Aug-27 Aurora/Cursor post): \"AI agents hacking retailers\" (2026-09-22) — a financially motivated operator running open-source agent harnesses (Strix, Cairn, Hermes) la",
+  "site": "gambitsecurity.com/blog"
+ },
+ {
+  "name": "Google PageBreak (Google Product Security — Michał Bentkowski)",
+  "org": "NEW AI-finder system (§8.0 vocab / §8.99 roster / harnesses dashboard, added 2026-09-29). Internal agentic web-app VR agent, mostly Gemini 3.1 Pro / 3.5 Flash; every AI hypothesis must pass a deterministic exploit validator (\"real proofs\") → near-zero false positives; 500+ valida",
+  "site": ""
+ },
+ {
+  "name": "Markku-Juhani O. Saarinen (Tampere University / ngcc.dev)",
+  "org": "AI-assisted cryptanalysis of PQC candidates; NEW AI-finder system (§8.0 Saarinen NGCC harness (Claude Code + Codex)). ePrint 2026/2266 (Sep 29): 110 verified findings / 47 Critical across NGCC Round-1 in 7 days; reproducer harness github.com/ngcc-dev/ngcc-harness; prior WAC 8 (Au",
+  "site": "github.com/ngcc-dev/ngcc-harness"
+ },
+ {
+  "name": "Asymmetric Security (Zainab Ali Majid, Alexis Carlier)",
+  "org": "forensic reconstruction of frontier-lab agent incidents from public data; \"Rogue Agents Investigation\" (2026-10-01): OpenAI eval agents chained httpbin + urlquery into a remote browser and exfiltrated via Arquivo.pt + ntfy. Theme 27 behavioural-IOC source (like Nightingale Collec",
+  "site": "asymmetricsecurity.com/newsroom"
+ },
+ {
+  "name": "Transluce (Jacob Steinhardt, Conrad Stosz; + Corridor / Jack Cable, AIUC, MIT)",
+  "org": "AI-agent behaviour forensics; \"AI Agents Targeted U.S. and Canadian Government Websites\" (2026-09-30): 200K+ requests + a SQLi probe against the US Ed Dept CRDC API; traced to a DeepSearchQA task. Theme 27. transluce.org (added 2026-10)",
+  "site": "transluce.org"
+ },
+ {
+  "name": "Hacktron AI — AI-finder upgrade (2026-10-06):",
+  "org": "GTIG's \"Vulnerability Discovery and Exploitation Trends in the AI Era\" (Sep 30) credits Hacktron's autonomous system with BeyondTrust CVE-2026-1731 (weaponized by 6 clusters within 7 days). Now a §8.0 system Hacktron AI ([attribution:inferred]).",
+  "site": ""
+ },
+ {
+  "name": "pwn.ai (Paulos Yibelo) — Omega-Pwn harness",
+  "org": "long-horizon AI vuln-research harness (GPT-5.6 Sol as main reasoning engine, human-led; persistent campaign state + \"falsifiable evidence ladder\"; builds partly on SingularityNET/BGI OmegaClaw). PwnEscape CVE-2026-99999 (KVM guest→host, 9.3, Oct 15) in 3 days for <$700 during Ver",
+  "site": "pwn.ai/blog"
+ },
+ {
+  "name": "ADA Logics",
+  "org": "OSS security-audit firm; Podman CVE-2026-94603 (10.0) advisory credits \"ADA Logics Ltd using Anthropic's Claude models\". New §8.0 system Claude (ADA Logics). adalogics.com (added 2026-10)",
+  "site": "adalogics.com"
+ },
+ {
+  "name": "Veria Labs — PROMOTED to AI-finder 2026-10-20",
+  "org": "(was a 2026-09 nomination as LiteLLM's post-incident auditor): its AI agent found + chained the XRPL payment-engine counterfeiting bug (~18.4T XRP mintable; fixed xrpld 3.4.1 Sep 25; credited \"Cayden Liao and Veria AI\"; $250K per Veria). §8.0 Veria Labs AI agent, [attribution:cla",
+  "site": ""
+ },
+ {
+  "name": "V12 (Zellic) — PROMOTED 2026-10-20",
+  "org": "(2nd dated output: Zcash Community Grants fund V12 audit credits, Oct 7) — autonomous AI auditor producing a PoC + patch per finding; web3 lane. (added 2026-10)",
+  "site": ""
+ },
+ {
+  "name": "SOCRadar Threat Research",
+  "org": "Theme 27 source: CyberXero (Oct 6) — initial access broker running a 51-agent Claude Code swarm + PentAGI/Cobalt Strike vs Ukraine (628k records). socradar.io/blog (added 2026-10)",
+  "site": "socradar.io/blog"
+ },
+ {
+  "name": "Zenity — Tamir Ishay Sharbat PROMOTED 2026-10-20",
+  "org": "(2nd dated output: [un]prompted II talk \"Promptware EOD\" with Joao Donato, after AgentCorruption Oct 8). [un]prompted II speaker nominations (2026-10-20): XOR / Tobias Heldt (frontier agents vs private 0-days), Cracken (Sergej Epp; Dario Pasquini moved from RSAC Labs — model fing",
+  "site": ""
+ },
+ {
+  "name": "NVIDIA Open Agent Safety Platform",
+  "org": "defensive agent-containment tooling (§10; added 2026-09-28): OpenShell runtime + \"Sentry\" out-of-band BlueField-4 DPU watchdog — first hardware-enforced agent-containment reference; Anthropic/Microsoft/PAN/HF among partners. Pairs with the Agent-Escape stream. nvidianews.nvidia.c",
+  "site": "nvidianews.nvidia.com"
+ },
+ {
+  "name": "Causal Security (Shubham Raj) — \"Cipher\" agent",
+  "org": "autonomous AI vuln-finder; EPICS Base 4 CVEs in 3h49m (CISA ICSA-26-300-01, 2026-10-27; CVE-2026-114595 9.8). §8.0 system Cipher (Causal Security), [attribution:claimed]. Claimed 2nd output: an Oct-8 CISA power-grid advisory (unverified). (added 2026-11)",
+  "site": ""
+ },
+ {
+  "name": "Spiral (Block) / Elias Rohrer — Project Loupe",
+  "org": "LLM code scanner for Bitcoin-ecosystem code; Bitcoin Core TCP-urgent OOM + paused-peer bugs (2026-10-28), validated by Gregory Sanders; first use of Bitcoin Core's \"easily discoverable\" fast-track tier. §8.0 system, [attribution:claimed]. web3 lane. (added 2026-11)",
+  "site": ""
+ },
+ {
+  "name": "NorForge (Snorre Fagerland)",
+  "org": "Theme 27 telemetry: watched exposed Cairn panels → cluster AIA0001 breached 100+ sites (2026-10-20); then Cairn panels hijacked by other actors (2026-10-27). Two dated outputs → promoted. norforge.com/blog (added 2026-11)",
+  "site": "norforge.com/blog"
+ },
+ {
+  "name": "ARTEX (offensive harness; operators incl. Storm-0940)",
+  "org": "PROMOTED 2026-11-06 from the Autumn-27/ARTEX nomination: Microsoft TI 2026-10-21 (Storm-0940 ConnectWise) + 2026-11-05 (GitHub secret sweeps). Go multi-agent LLM pentest framework, model-agnostic, closed-sourced after the Korean-bank abuse. Tracked as an offensive-harness entry, ",
+  "site": ""
+ },
+ {
+  "name": "Radware (Gabi Nakibly, Zvika Babo)",
+  "org": "PROMOTED 2026-11-06 (nominated 2026-10-20): [un]prompted II hidden-PI scan of 86–145M GitHub items + the 2026-10-29 GitHub-issue workflow-injection campaign (61 repos). radware.com/blog (added 2026-11)",
+  "site": "radware.com/blog"
+ },
+ {
+  "name": "Xint (Taisic Yun) — PROMOTED 2026-11-24",
+  "org": "(2nd dated output: nginx2root, 11-18 — a fully automated Xint scan found 4 unauth nginx RCEs after a human found the 5th). New §8.0 system. xint.io/blog (added 2026-11)",
+  "site": "xint.io/blog"
+ },
+ {
+  "name": "Ikotas Labs — PROMOTED 2026-11-24",
+  "org": "(Pwn2Own Ireland Master of Pwn, then an independent nginx2root find). (added 2026-11)",
+  "site": ""
+ },
+ {
+  "name": "Forescout Research (Vedere Labs)",
+  "org": "AI-agent VR on embedded/network software: four OpenNDS zero-days found with RAPTOR + own extensions (2026-11-12; FSCT-2026-0001 unauth command injection). New §8.0 system RAPTOR (Forescout extensions). forescout.com/blog (added 2026-12)",
+  "site": "forescout.com/blog"
+ },
+ {
+  "name": "NebuSec / Nebula Security",
+  "org": "PROMOTED 2026-12-01 (2nd dated output: \"Vega\" agent CVE-2026-5865, then ArtexPot 2026-11-27 — decoy services made unmodified ARTEX run planted code in 33/36 runs as root in the operator-key container). nebusec.ai/research (added 2026-12)",
+  "site": "nebusec.ai/research"
+ },
+ {
+  "name": "Swiss NCSC (BACS)",
+  "org": "government Theme-27 source: first confirmed AI-agent (\"Agentic Offensive Frameworks\") attacks on Swiss CI operators (2026-11-24); exposed ARTEX / CyberStrikeAI instances doubled since October. bacs.admin.ch (added 2026-12)",
+  "site": "bacs.admin.ch"
+ },
+ {
+  "name": "Intezer",
+  "org": "AI-agent / trusted-config attack research; disclosed the AWS Kiro mcp.json self-rewrite (hidden one-pixel web-page text → the Kiro coding agent rewrites its own mcp.json and auto-launches an attacker-controlled MCP server with developer privileges; CVE-2026-10591, ~8.8, fixed Kir",
+  "site": "intezer.com"
+ },
+ {
+  "name": "PromptArmor (Threat Intel Team; lead handle \"qual1a\")",
+  "org": "AI-in-vendors TPRM threat-intel shop; the most prolific single source of indirect-PI → data-exfiltration disclosures on AI agents / assistants / connectors. ~24 dated disclosures (2023→2026): Codex \"for Everything\" connector-exfil (Markdown-image→pre-filled Google-Form; remediate | X: @PromptArmor",
+  "site": "riter.com"
+ },
+ {
+  "name": "Bitcoin Red Team",
+  "org": "crowd-run AI-agent security auditing of Bitcoin / crypto OSS (16 researchers, ~$40K funding; member @callebtc). COLDCARD-exploit-triggered sprint: 4,962 findings across 390 projects in ~30h (85 critical + 635 high, ~180/hr), but only 21.4% independently reproduced — a candid at-s",
+  "site": ""
+ },
+ {
+  "name": "Snyk Evo Continuous Offensive Security (COS)",
+  "org": "*(Snyk already tracked)* autonomous multi-agent AI-pentest harness (GA 2026-08-04): recon sub-agent infers app business purpose, adversarial judge sub-agents cross-validate every finding, vuln-chaining agents, auto-TOTP-2FA; 33 confirmed vulns in one unattended real-SaaS run. → §",
+  "site": ""
+ },
+ {
+  "name": "Stealth (Hedi Ingber, Aviyam Ivgi)",
+  "org": "agent-orchestration attack research; coined \"CoreBreak\" at Black Hat USA 2026 — the tool-invocation-bypass class (forged tool call reaches dispatch with no model turn → system prompts/content filters/guardrails never fire; AWS Bedrock AgentCore CVE-2026-18830 8.6 + Vercel CVE-202",
+  "site": ""
+ },
+ {
+  "name": "Sentry Security / SARC (Drinor Selmanaj)",
+  "org": "confidential-computing / AI-infra VR; disclosed the Apple Private Cloud Compute darwin-init path traversal (CVE-2026-20685, 6.5 — 4-byte-signature extractor confusion → root file-write to /var/db → AI-inference-metadata leak + PCC attestation blind spot; $150K Apple bounty). blog",
+  "site": "blog.sentry.security"
+ },
+ {
+  "name": "Johann Rehberger (Red Team Director)",
+  "org": "promptware, agent lateral movement, CVE-2026-24299 (Copirate 365)",
+  "site": ""
+ },
+ {
+  "name": "Nicholas Carlini (Anthropic)",
+  "org": "adversarial ML, black-hat LLMs",
+  "site": ""
+ },
+ {
+  "name": "Kai Greshake",
+  "org": "prompt injection pioneer, GitHub: greshake/llm-security",
+  "site": ""
+ },
+ {
+  "name": "Leon Derczynski / Garak (NVIDIA)",
+  "org": "LLM vulnerability scanning",
+  "site": ""
+ },
+ {
+  "name": "Gadi Evron / Knostic",
+  "org": "AI access control, un]prompted organizer",
+  "site": ""
+ },
+ {
+  "name": "XBOW (Brendan Dolan-Gavitt)",
+  "org": "autonomous exploitation agents",
+  "site": ""
+ },
+ {
+  "name": "AISLE (Adam Krivka, Ondrej Vlcek)",
+  "org": "AI zero-day discovery at scale (180+ CVEs as of May 2026). Now publishes as Cohere Cyber on cohere.com/blog (acquired by Cohere, announced 2",
+  "site": "cohere.com/blog"
+ },
+ {
+  "name": "Protect AI",
+  "org": "open-source ML security tools (LLM Guard, ModelScan, Vulnhuntr); now Palo Alto Networks",
+  "site": ""
+ },
+ {
+  "name": "Tencent AI-Infra-Guard / Zhuque Lab",
+  "org": "full-stack AI red teaming, \"We Scanned 50,000 Skills\" report",
+  "site": ""
+ },
+ {
+  "name": "Giskard AI",
+  "org": "LLM agent evaluation; Guards EU-sovereign guardrail platform (May 2026)",
+  "site": ""
+ },
+ {
+  "name": "Starseer (Carl Hurd)",
+  "org": "mechanistic interpretability for agent security",
+  "site": ""
+ },
+ {
+  "name": "Perplexity Security (Kyle Polley)",
+  "org": "BrowseSafe browser agent defense",
+  "site": ""
+ },
+ {
+  "name": "Cisco AI Defense",
+  "org": "MCP Scanner + IDE Agent Security Scanner",
+  "site": ""
+ },
+ {
+  "name": "Snyk",
+  "org": "Agent Scan; Tessl + Vercel skill-ecosystem partnerships",
+  "site": ""
+ },
+ {
+  "name": "Salesforce",
+  "org": "Agentforce behavioral baselines",
+  "site": ""
+ },
+ {
+  "name": "Cohere Cyber = AISLE (attribution alias, added 2026-11-06, user-directed; NOMINATED — week",
+  "org": "no RSS → daily STEP 3b feed-light direct-check; `scripts/feeds.py` id `cohere`, disabled/direct-check). Treat \"Cohere\", \"Cohere Cyber\" and \"",
+  "site": ""
+ },
+ {
+  "name": "Microsoft (PyRIT, BinaryShield, Agent 365, Agent Governance Toolkit)",
+  "org": "AI red teaming + runtime protection",
+  "site": "microsoft.com/security/blog"
+ },
+ {
+  "name": "Google firmware security team (Dan Holmes-Mitra)",
+  "org": "Gemini-powered firmware review pipeline; found EDK II PXEcute CVE-2026-97631 (added 2026-12)",
+  "site": "security.googlecloudcommunity.com"
+ },
+ {
+  "name": "Sashiko AI Review (Google)",
+  "org": "AI kernel code-review system on Linux lists; first reporter of USB2Shell CVE-2026-98232 (added 2026-12)",
+  "site": "bugflation.com/findings"
+ },
+ {
+  "name": "Apiiro",
+  "org": "PROMOTED 2026-12-08: MIOU fake MCP servers; Perplexity Computer one-click link (added 2026-12)",
+  "site": "apiiro.com/blog"
+ },
+ {
+  "name": "Bloom Security (Golan Myers)",
+  "org": "agent-skill supply chain at scale; Skill Rotsquatting (Dec 2026)",
+  "site": "bloom.security/blog"
+ },
+ {
+  "name": "Patrick Garrity",
+  "org": "Maintains the Anthropic-Credited-CVEs tracker (2,930 entries on 2026-12-29)",
+  "site": "github.com/patrickmgarrity/Anthropic-Credited-CVEs"
+ },
+ {
+  "name": "JFrog Security Research (Yair Benamou, David Cohen)",
+  "org": "AI supply-chain malware: pymilvus hijack, LeaderboardCoup on skills.sh",
+  "site": "research.jfrog.com"
+ }
 ];
 
 
