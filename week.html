@@ -122,11 +122,11 @@
 // Window of the current week — RESET on weekly run for new cycle
 var WEEK_START = "2026-12-22";       // YYYY-MM-DD (start of new cycle = today)
 var WEEK_END   = "2026-12-29";       // next weekly-run date (resets this view)
-var LAST_UPDATED = "2026-12-28 07:45 EST";
-var CACHE_AGE_HOURS = 417;
+var LAST_UPDATED = "2026-12-29 07:45 EST";
+var CACHE_AGE_HOURS = 440;
 
 // One entry per daily scan run — reset for new cycle
-var DAILY_SCANS = [{"date": "2026-12-23", "criticals": 3, "highs": 11, "others": 4, "status": "critical", "note": "pymilvus 3.0.6 hijack; RSS cache stale since 12-11"}, {"date": "2026-12-24", "criticals": 3, "highs": 14, "others": 3, "status": "critical", "note": "Milvus unauthenticated config write; RSS cache stale since 12-11"}, {"date": "2026-12-25", "criticals": 1, "highs": 6, "others": 4, "status": "critical", "note": "AdalFlow PyPI hijack; RSS cache stale since 12-11"}, {"date": "2026-12-26", "criticals": 1, "highs": 8, "others": 3, "status": "critical", "note": "PaperCut zero-day chains, no patch until 12-28; RSS cache stale since 12-11"}, {"date": "2026-12-27", "criticals": 1, "highs": 8, "others": 2, "status": "critical", "note": "dots.ocr re-rated critical (CVE-2026-160205, no fix); RSS cache stale since 12-11"}, {"date": "2026-12-28", "criticals": 6, "highs": 9, "others": 4, "status": "critical", "note": "LiteLLM and SGLang catch-up from late framework drops; OpenCOOP new; RSS cache stale since 12-11"}];
+var DAILY_SCANS = [{"date": "2026-12-23", "criticals": 3, "highs": 11, "others": 4, "status": "critical", "note": "pymilvus 3.0.6 hijack; RSS cache stale since 12-11"}, {"date": "2026-12-24", "criticals": 3, "highs": 14, "others": 3, "status": "critical", "note": "Milvus unauthenticated config write; RSS cache stale since 12-11"}, {"date": "2026-12-25", "criticals": 1, "highs": 6, "others": 4, "status": "critical", "note": "AdalFlow PyPI hijack; RSS cache stale since 12-11"}, {"date": "2026-12-26", "criticals": 1, "highs": 8, "others": 3, "status": "critical", "note": "PaperCut zero-day chains, no patch until 12-28; RSS cache stale since 12-11"}, {"date": "2026-12-27", "criticals": 1, "highs": 8, "others": 2, "status": "critical", "note": "dots.ocr re-rated critical (CVE-2026-160205, no fix); RSS cache stale since 12-11"}, {"date": "2026-12-28", "criticals": 6, "highs": 9, "others": 4, "status": "critical", "note": "LiteLLM and SGLang catch-up from late framework drops; OpenCOOP new; RSS cache stale since 12-11"}, {"date": "2026-12-29", "criticals": 2, "highs": 9, "others": 3, "status": "critical", "note": "PaperCut patch out; UI-TARS MCP servers reported exploited; RSS cache stale since 12-11"}];
 
 // Findings + alerts — reset for new cycle (repopulated by the next daily scan)
 var ITEMS = [
@@ -1869,10 +1869,275 @@ var ITEMS = [
    "vr-harness"
   ],
   "note": "CATCH-UP, taken from the drop's abstract notes. 31782: prompt injection that hides where recovery cannot reach. 36131: deleted prompt text keeps its influence through notes and KV cache. 26154: evidence map of LLM bug finding."
+ },
+ {
+  "date": "2026-12-29",
+  "severity": "Critical",
+  "id": "CVE-2026-160620",
+  "title": "[AI-found in part] PaperCut NG/MF: fixes out for 7 flaws, attacks confirmed",
+  "component": "PaperCut NG/MF, all versions before 26.0.8 / 25.0.15",
+  "source_name": "PaperCut",
+  "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/",
+  "category": "Agent ecosystem",
+  "ai_discovered": true,
+  "ai_system": "Claude (Anthropic security / Anthropic Research)",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "ai-finder",
+   "ai-attacker"
+  ],
+  "note": "IN THE WILD, PATCH OUT. UPDATE of the 12-26 row PAPERCUT-2026-12-29. Fixed in 26.0.8 and 25.0.15; no fix for 24.x or older. CVE-2026-160619 (9.2, MF, code execution through Java deserialization; the attacker must first be able to write a file; credit Aharon Shuvax), -160620 (9.2, a look-alike Unicode username gets admin rights), -160621 (7.5), -160616 (7.1), -160617 (7.1), -150054 (6.3), -160618 (5.9). -160620 and -160617: 'Anthropic Threats team, assisted by Claude' [attribution:vendor-confirmed]. PaperCut says attacks chained up to 4 flaws but not which. Not an AI product; the category is a placeholder."
+ },
+ {
+  "date": "2026-12-28",
+  "severity": "Critical",
+  "id": "CVE-2026-81735",
+  "title": "UI-TARS MCP servers: now reported exploited, npm still ships the flaw",
+  "component": "mcp-http-server 1.2.0 to 1.2.4; @agent-infra/mcp-server-commands and -filesystem 1.2.0 to 1.2.29 (npm)",
+  "source_name": "Pluto Security",
+  "url": "https://pluto.security/blog/cvss-10-in-bytedance/",
+  "category": "MCP",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "configuration-review",
+  "domain_tags": [
+   "mcp-server",
+   "mcp",
+   "tool-attack",
+   "agent"
+  ],
+  "note": "STATUS CHANGE, IN THE WILD per VulnCheck KEV (listed 12-26, canary network; no attack counts or IOCs; not in CISA KEV as of 12-23). CVSS 10.0. The bug is already in the report as GHSA-p68p-fq8j-3639, without the CVE id. In HTTP mode the servers listen on every interface with no login and run commands. NO NPM FIX: we unpacked mcp-http-server 1.2.4, still the latest on npm, and it still defaults to '::'. GitHub was fixed 07-01 under the same version number, so version checks do not help. Second bug GHSA-h392-jwjc-v348 (DNS rebinding, 9.6) has no fix anywhere, per Pluto. Credit: Pluto Security; no AI tool named."
+ },
+ {
+  "date": "2026-12-28",
+  "severity": "High",
+  "id": "CVE-2026-161184",
+  "title": "[AI-found in part] OpenSSH 10.7: a very large batch of fixes, many from Anthropic's scanner",
+  "component": "OpenSSH before 10.7",
+  "source_name": "OpenSSH",
+  "url": "https://www.openssh.org/txt/release-10.7",
+  "category": "AI infra",
+  "ai_discovered": true,
+  "ai_system": "Claude (Anthropic security / Anthropic Research)",
+  "technique": "ai-assisted-scanning",
+  "domain_tags": [
+   "ai-finder",
+   "vr-harness",
+   "cloud-infra"
+  ],
+  "note": "NEW. About 50 CVEs, mostly Low or Medium. The release notes say the volume 'is due to reports from a large number of community members and to Anthropic's OSS scanner' [attribution:vendor-confirmed for the release, not per CVE]. MLQ counts 274 ANT-2026 ids; not recounted here. Top items: -161184 (8.2, Kerberos ticket substitution; needs an attacker between server and KDC plus a valid login; Adrian Martinez and Anthropic), -161179 (6.8, client use-after-free, only in the non-default '-O proxy' mode; five outside parties and Anthropic), -161186 (Low, LDNS host spoofing). OpenSSH will release more often because AI-found bugs keep being rediscovered. Not an AI product; the category is a placeholder."
+ },
+ {
+  "date": "2026-12-24",
+  "severity": "High",
+  "id": "MISTRAL-VIBE-2026-11",
+  "title": "Mistral Vibe: an intruder reached customers' cloud coding sandboxes",
+  "component": "Mistral Vibe hosted sandboxes active on 2026-11-03 and 11-04",
+  "source_name": "ActuIA / Neowin",
+  "url": "https://www.actuia.com/en/news/mistral-ai-warns-some-vibe-users-of-an-intrusion-in-early-november/",
+  "category": "Coding agent / IDE",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "coding-agent",
+   "agent",
+   "cloud-infra"
+  ],
+  "note": "SERVICE BREACH, NOT A PRODUCT CVE. NEW to the log; emails went out 12-24. Mistral confirmed 'unauthorised access by an unidentified third party to a limited number of Vibe sandboxes' and cannot say what was copied. Source code, uploads, session history and any secrets left there may be exposed. Cause and customer count not given. No sign that an agent escaped, so not tagged agent-escape. Mistral's email was read only as quoted by the press; no public advisory found. If you used Vibe on those days, replace the keys and passwords that were in it."
+ },
+ {
+  "date": "2026-12-29",
+  "severity": "High",
+  "id": "CVE-2026-161362",
+  "title": "Langroid: seven advisories, including code execution past the pandas sandbox",
+  "component": "langroid before 0.71.10",
+  "source_name": "GHSA repo-level / VulnCheck",
+  "url": "https://github.com/langroid/langroid/security/advisories/GHSA-8rx2-q5mm-83f6",
+  "category": "Agent ecosystem",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "agent-framework",
+   "agent",
+   "tool-attack",
+   "mcp"
+  ],
+  "note": "NEW CVE plus CATCH-UP from 12-20 to 12-27. GHSA-8rx2 (8.8, no CVE) bypasses the 12-24 fix for GHSA-r38g (8.8): a pandas expression writes a file and runs code in a default install. CVE-2026-161362 (8.1): a chat user enables a tool the developer switched off, through a sub-agent; GHSA-r36p (8.1) gets past that fix. GHSA-579v (7.7): a user-typed model name sends the server's OpenAI key to any host. GHSA-qw9h (7.1): a hostile MCP server makes the host fetch URLs while loading tools. GHSA-5v53 (7.1) and GHSA-f38q (6.8): writes get past the SELECT-only rule. 0.71.10 covers all of them. No AI credit in the parts read."
+ },
+ {
+  "date": "2026-12-29",
+  "severity": "High",
+  "id": "CVE-2026-161350",
+  "title": "Cua: code inside the agent sandbox can move and read host files",
+  "component": "trycua/cua before 0.36.5",
+  "source_name": "VulnCheck / NVD",
+  "url": "https://www.vulncheck.com/advisories/cua-before-0.36.5-path-traversal-via-cua-volume-vfs-rename-source-name",
+  "category": "Agent core",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "agent",
+   "container",
+   "agent-escape:P2"
+  ],
+  "note": "NEW. CVSS 7.9. The shared-volume rename call does not check the source name, so '..' reaches host files. Tagged P2 on our reading: other names were checked, the rename source was not. Sibling CVE-2026-161349 (8.8): a hostile container image runs commands on the host while the disk is built; not an agent, so not an escape row. Fixed in 0.36.5 and 0.36.3. No exploitation reported. No finder named."
+ },
+ {
+  "date": "2026-12-28",
+  "severity": "High",
+  "id": "CVE-2026-160881",
+  "title": "NanoClaw: a chat attachment's file name can write files on the host",
+  "component": "nanocoai/nanoclaw 2.0.0 to before 2.0.15",
+  "source_name": "VulnCheck / NVD",
+  "url": "https://www.vulncheck.com/advisories/nanoclaw-2.0.0-before-2.0.15-path-traversal-via-inbound-attachment-filename",
+  "category": "Agent core",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "agent",
+   "tool-attack"
+  ],
+  "note": "NEW CVE for an old fix (commit dated 04-28). CVSS 7.5. '../' in the attachment name leaves the session inbox. A remote sender, not the agent, crosses the boundary, so not tagged agent-escape. Also not yet in the report: GHSA-j39m-796j-gjm3 (9.0, 11-17), agent containers can log in to the host's OneCLI database with a default password."
+ },
+ {
+  "date": "2026-12-29",
+  "severity": "High",
+  "id": "CVE-2026-161333",
+  "title": "MCPHub Desktop: the private key that signs updates is public",
+  "component": "skrstop/MCPHub-Desktop up to 26.11.25",
+  "source_name": "VulnCheck / NVD",
+  "url": "https://www.vulncheck.com/advisories/mcphub-desktop-through-26.11.25-update-signature-forgery-via-committed-signing-key",
+  "category": "MCP",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "manual-code-review",
+  "domain_tags": [
+   "mcp",
+   "tool-attack"
+  ],
+  "note": "NEW, NO FIX. CVSS 7.5. The update-signing key is in the repository with an empty password, so anyone can sign an update the app will accept. The attacker still has to get that update to the user. The issue was still open when read. Credit: Teycir. A different project from samanhappy/mcphub."
+ },
+ {
+  "date": "2026-12-28",
+  "severity": "High",
+  "id": "GHSA-c582-j33c-cgm3",
+  "title": "LiteLLM: seven more advisories; stdio MCP servers now off by default",
+  "component": "BerriAI/litellm before 1.104.0",
+  "source_name": "HW-INTEL-2026-12-28 / GHSA repo-level",
+  "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-c582-j33c-cgm3",
+  "category": "AI infra",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "llm-serving",
+   "mcp-server",
+   "guardrail-bypass",
+   "agent-framework"
+  ],
+  "note": "NEW, no CVEs. c582 (7.2, reported through ZDI): the command allowlist added with the CVE-2026-42271 fix 'is not a security control'; only proxy admins can use the feature. From 1.104.0 stdio needs LITELLM_ENABLE_MCP_STDIO=true. 42mp (4.3): users can exempt their own keys from default guardrails; fixed in 1.104.0. cg6f (5.4): callers can forge x-litellm identity headers to agents; fixed in 1.102.0. Also 63cq (6.3), 9phw (5.7), 9g8j (4.3), prcw (4.2). Separate from the December takeover cluster logged 12-28."
+ },
+ {
+  "date": "2026-12-29",
+  "severity": "High",
+  "id": "CVE-2026-161353",
+  "title": "langchain4j-aideepin: workflow HTTP node reaches internal services",
+  "component": "langchain4j-aideepin before 3.34.0",
+  "source_name": "VulnCheck / NVD",
+  "url": "https://github.com/moyangzhan/langchain4j-aideepin/security/advisories/GHSA-f242-p6hx-jxv5",
+  "category": "Agent ecosystem",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "agent-framework",
+   "tool-attack"
+  ],
+  "note": "NEW CVE (advisory 12-16). CVSS 8.5 in the CVE record, 7.7 from the maintainer. Any logged-in user can build a workflow that fetches internal URLs and shows the answer. Fixed in 3.34.0."
+ },
+ {
+  "date": "2026-12-28",
+  "severity": "High",
+  "id": "CVE-2026-160846",
+  "title": "CellProfiler: a crafted classifier file runs code when loaded",
+  "component": "CellProfiler up to 4.2.9",
+  "source_name": "VulnCheck / NVD",
+  "url": "https://www.vulncheck.com/advisories/cellprofiler-through-4.2.9-code-execution-via-filterobjects-classifier-model-file",
+  "category": "Model / multimodal",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "ml-sec"
+  ],
+  "note": "NEW, NO FIX seen (the issue is still open). CVSS 7.8. Classifier files go to joblib.load unchecked. The user has to load the attacker's pipeline or model file."
+ },
+ {
+  "date": "2026-12-28",
+  "severity": "Medium",
+  "id": "CVE-2026-160849",
+  "title": "Aggregate: agent, MCP and ML products",
+  "component": "various",
+  "source_name": "GHSA / NVD / HW-INTEL-2026-12-28",
+  "url": "https://github.com/browser-use/browser-use/issues/6723",
+  "category": "Agent ecosystem",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "ai-browser",
+   "mcp-server",
+   "mcp",
+   "agent-framework",
+   "llm-serving",
+   "vllm",
+   "ml-sec"
+  ],
+  "note": "browser-use -160849 (4.3): wildcard domain rules accept good.com.evil.com; patched in the code 12-25, no release newer than 1.0.12 yet. MCP TypeScript SDK -160880 (7.5, High): new CVE id for GHSA-f897-62hf-6gxq, already in the report; fixed in 1.30.1 and 2.1.0. FastMCP GHSA-fv6q-rxqh-729h (5.3): second fix for refresh tokens sent to the wrong login server; 4.2.12 and 3.4.18. MLflow -161336 (6.5): 3.18.1. Apache Answer -113376: AI search shows hidden posts; 2.0.4. TranslateBooksWithLLMs -160959. Low: ccglass -160871, jcodemunch-mcp -160869, ORBIT GHSA-x2xx-7grm-xppm. vLLM PR 78428 (engine crash through video input) is open with no advisory. mistral.rs -160493 was logged yesterday."
+ },
+ {
+  "date": "2026-12-28",
+  "severity": "Low",
+  "id": "GHSA-7p5w-wx8g-cgwv",
+  "title": "Malware aggregate: bb-browser and bitget-wallet-skill copies, WhatsApp library clones",
+  "component": "@id-verne/bb-browser, bitget-wallet-skill, @mnemon-dev/mneko, ai-persona-sdk (npm)",
+  "source_name": "GHSA malware",
+  "url": "https://github.com/advisories/GHSA-7p5w-wx8g-cgwv",
+  "category": "Skills / plugins",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "not-disclosed",
+  "domain_tags": [
+   "agent",
+   "web3",
+   "mcp"
+  ],
+  "note": "MALICIOUS PACKAGES, NOT A VULN. 75 malware advisories since 12-28 00:00 UTC, read by name; four with AI-looking names are listed. Many of the rest are clones of the Baileys WhatsApp library. No hijacked official package seen. The advisories do not say what the payloads do."
+ },
+ {
+  "date": "2026-12-27",
+  "severity": "Low",
+  "id": "CLAUDE-DESKTOP-UMBER-FINCH",
+  "title": "Claude Desktop: undisclosed device check, now switched off",
+  "component": "Claude Desktop (Windows 20.3155.1 tested; a macOS copy also reported)",
+  "source_name": "Decrypt",
+  "url": "https://decrypt.co/385700/claude-desktop-spyware-keystrokes-scan-pc-anthropic",
+  "category": "Agent ecosystem",
+  "ai_discovered": false,
+  "ai_system": "",
+  "technique": "re-symbolic-taint",
+  "domain_tags": [
+   "agent"
+  ],
+  "note": "PRIVACY DISPUTE, NO CVE. The LiteLoaderCC developers found an encrypted module that collects device details and counts key and mouse events over 5 seconds. Headlines say 'trojan' or 'spyware'. Anthropic engineer Addy Osmani: 'a test on some Claude Desktop accounts to help us catch account farms', and 'It didn't read your chats and we've turned off the test'. What was uploaded and how long it is kept has not been stated. Disclosure: this scan runs on an Anthropic model."
  }
 ];
 
-var ALERTS = [{"date": "2026-12-23 1335", "title": "pymilvus 3.0.6 hijacked on PyPI", "drive_url": "https://docs.google.com/document/d/1k2QPENH9blGUU8PNmMmXqFvdAhdHL3jNtmiD0YIFmpc/edit"}, {"date": "2026-12-24 0856", "title": "Milvus CVE-2026-158813: unauthenticated config write", "drive_url": "https://docs.google.com/document/d/1bswHIACqQg2-TKTESDepBdOJOJdloPa-uejNjTA_Vq4/edit"}, {"date": "2026-12-25 0741", "title": "AdalFlow 1.1.5-1.1.13 hijacked on PyPI", "drive_url": "https://docs.google.com/document/d/1N3T-XigI5DZ8dfwrzQCYaSE7vvgWkOZPSrAgkU9Psuw/edit"}, {"date": "2026-12-26 0739", "title": "PaperCut NG/MF zero-day chains, no patch until 12-28", "drive_url": "https://docs.google.com/document/d/107L49uJytUSd8eKpdhwNzUE4I8csnVcL02JeAlNtD8A/edit"}, {"date": "2026-12-27 0738", "title": "dots.ocr CVE-2026-160205 re-rated critical, no fix", "drive_url": "https://docs.google.com/document/d/1znCJarO3uOKl4eWjpNxaMHnsYC904xb96RL0GGbyP28/edit"}, {"date": "2026-12-28 0755", "title": "LiteLLM admin takeover, SGLang RCE, OpenCOOP CVE-2026-160567", "drive_url": "https://docs.google.com/document/d/1cDat8vaqygW7a4F97N3qjgl7I48oDejrV_K1IEMBfbs/edit"}];
+var ALERTS = [{"date": "2026-12-23 1335", "title": "pymilvus 3.0.6 hijacked on PyPI", "drive_url": "https://docs.google.com/document/d/1k2QPENH9blGUU8PNmMmXqFvdAhdHL3jNtmiD0YIFmpc/edit"}, {"date": "2026-12-24 0856", "title": "Milvus CVE-2026-158813: unauthenticated config write", "drive_url": "https://docs.google.com/document/d/1bswHIACqQg2-TKTESDepBdOJOJdloPa-uejNjTA_Vq4/edit"}, {"date": "2026-12-25 0741", "title": "AdalFlow 1.1.5-1.1.13 hijacked on PyPI", "drive_url": "https://docs.google.com/document/d/1N3T-XigI5DZ8dfwrzQCYaSE7vvgWkOZPSrAgkU9Psuw/edit"}, {"date": "2026-12-26 0739", "title": "PaperCut NG/MF zero-day chains, no patch until 12-28", "drive_url": "https://docs.google.com/document/d/107L49uJytUSd8eKpdhwNzUE4I8csnVcL02JeAlNtD8A/edit"}, {"date": "2026-12-27 0738", "title": "dots.ocr CVE-2026-160205 re-rated critical, no fix", "drive_url": "https://docs.google.com/document/d/1znCJarO3uOKl4eWjpNxaMHnsYC904xb96RL0GGbyP28/edit"}, {"date": "2026-12-28 0755", "title": "LiteLLM admin takeover, SGLang RCE, OpenCOOP CVE-2026-160567", "drive_url": "https://docs.google.com/document/d/1cDat8vaqygW7a4F97N3qjgl7I48oDejrV_K1IEMBfbs/edit"}, {"date": "2026-12-29 0741", "title": "PaperCut patch out; UI-TARS MCP servers exploited", "drive_url": "https://docs.google.com/document/d/17yzSWW7SnXYcc3PfysEs_f4asBkUQcOXg9R2LuSFBaE/edit"}];
 
 // Controlled §8 category vocabulary (CLAUDE.md → "Controlled Vocabularies (SOURCE OF TRUTH)" item 5).
 // RESTORED 2026-08-15: this const and FULL_DASHBOARD_URL below were referenced by buildFilters()/init()
